@@ -10,5 +10,14 @@ https://docs.github.com/de/get-started/getting-started-with-git/setting-your-use
 Git Docu:
 https://git-scm.com/docs/git-push
 
-Git Branching - Branching Workflows
+Git Branching - Branching Workflows:
 https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows
+
+Getting Started - First-Time Git Setup:
+https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup
+
+global user:
+git config --global user.name "John Doe"
+
+global email:
+git config --global user.email johndoe@example.com
