@@ -1,0 +1,8 @@
+Grundlagen:
+https://wiki.thm.de/Git-basierte_kollaborative_Entwicklung_von_Webanwendungen_(GitHub/GitLab)
+
+Generieren eines neuen SSH-Schlüssels und Hinzufügen des Schlüssels zum ssh-agent:
+https://docs.github.com/de/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
+
+Git-Benutzername festlegen
+https://docs.github.com/de/get-started/getting-started-with-git/setting-your-username-in-git
