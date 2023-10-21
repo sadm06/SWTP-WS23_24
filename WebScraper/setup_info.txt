@@ -1,8 +1,6 @@
 run the commands:
 
-- for virtual env:
-
-python -m venv virtualEnV
+- activate virtual env:
 
 virtualEnV\Scripts\activate
 
