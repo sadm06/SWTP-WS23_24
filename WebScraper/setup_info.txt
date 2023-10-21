@@ -1,4 +1,4 @@
-run the commands:
+run the commands in swtp-ws23_24-team-1\WebScraper:
 
 - activate virtual env:
 
