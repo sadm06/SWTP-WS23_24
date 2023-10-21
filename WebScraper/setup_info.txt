@@ -1,0 +1,14 @@
+run the commands:
+
+- for virtual env:
+
+python -m venv virtualEnV
+
+virtualEnV\Scripts\activate
+
+- used python modules (no need to install, shoulb be in virtual env):
+pip install beautifulsoup4
+pip install install requests
+
+- to run scraper:
+python webScraper.py
