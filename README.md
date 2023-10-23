@@ -1,6 +1,6 @@
 # SWTP WS23_24 Team 1
 
-
+# Study Trackr App                                                           
 
 ## Code Repository für das Modul Softwaretechnik Projekt im Wintersemester 2023
 
