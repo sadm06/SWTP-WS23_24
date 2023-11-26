@@ -47,6 +47,20 @@ cursor.execute('''
         FOREIGN KEY (grade_id) REFERENCES Grade(grade_id)
     )
 ''')
+# Tabelle Grade erstellen
+cursor.execute('''
+    CREATE TABLE IF NOT EXISTS Grade (
+        grade_id INTEGER PRIMARY KEY NOT NULL,
+        module_id INTEGER NOT NULL,
+        grade_point_average_id INTEGER NOT NULL,
+        grade_points INTEGER,
+        grade_percentage INTEGER,
+        passed_flag INTEGER,
+        date DATE,
+        FOREIGN KEY (module_id) REFERENCES Module(module_id),
+        FOREIGN KEY (grade_point_average_id) REFERENCES Grade_point_average(grade_average_id)
+    )
+''')
 
 # Tabelle Grade_point_average erstellen
 cursor.execute('''
@@ -109,9 +123,6 @@ cursor.execute('''
         FOREIGN KEY (university_id) REFERENCES University(university_id)
     )
 ''')
-
-# Weiterer Teil des Codes für die Tabellenerstellung
-# ...
 
 # Tabelle Module erstellen
 cursor.execute('''
