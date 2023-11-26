@@ -1,7 +1,7 @@
 import sqlite3
 
 # Verbindung zur SQLite-Datenbank herstellen
-conn = sqlite3.connect('Studytrackr.db')  # Ersetze 'Studytrackr.db' durch den tatsächlichen Namen deiner Datenbankdatei
+conn = sqlite3.connect('Studytrackr.db')  
 cursor = conn.cursor()
 
 # SQL-Befehl, um alle Tabellennamen abzurufen
