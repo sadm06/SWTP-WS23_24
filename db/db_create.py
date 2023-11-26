@@ -33,6 +33,28 @@ cursor.execute('''
     )
 ''')
 
+# Tabelle User_Module erstellen
+cursor.execute('''
+    CREATE TABLE IF NOT EXISTS User_Module (
+        user_id INTEGER NOT NULL,
+        module_id INTEGER NOT NULL,
+        PRIMARY KEY (user_id, module_id),
+        FOREIGN KEY (user_id) REFERENCES User(user_id),
+        FOREIGN KEY (module_id) REFERENCES Grade(module_id)
+    )
+''')
+
+# Tabelle User_Course_of_study erstellen
+cursor.execute('''
+    CREATE TABLE IF NOT EXISTS User_Course_of_study (
+        user_id INTEGER NOT NULL,
+        course_of_study_id INTEGER NOT NULL,
+        PRIMARY KEY (user_id, course_of_study_id),
+        FOREIGN KEY (user_id) REFERENCES User(user_id),
+        FOREIGN KEY (course_of_study_id) REFERENCES Course(course_of_study_id)
+    )
+''')
+
 # Tabelle StudyPlan erstellen
 cursor.execute('''
     CREATE TABLE IF NOT EXISTS StudyPlan (
@@ -186,7 +208,6 @@ cursor.execute('''
         FOREIGN KEY (module_id) REFERENCES Module(module_id)
     )
 ''')
-
 
 # Datenbankänderungen speichern und Verbindung schließen
 conn.commit()
