@@ -63,6 +63,7 @@ cursor.execute('''
         course_of_study_id INTEGER NOT NULL,
         user_id INTEGER NOT NULL,
         grade_id INTEGER NOT NULL,
+        is_theoretical INTEGER,
         FOREIGN KEY (module_id) REFERENCES Grade(module_id),
         FOREIGN KEY (course_of_study_id) REFERENCES Course(course_of_study_id),
         FOREIGN KEY (user_id) REFERENCES User(user_id),
