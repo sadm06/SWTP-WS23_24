@@ -1,10 +1,8 @@
 import requests
 import json
 
-
 # Basis-URL für den Abruf der Daten
 base_url = "https://www.thm.de/organizer/de/?option=com_organizer&view=Subjects&programID={studiengang}&format=json&organizationID=14"
-
 
 # Liste von verschiedenen Werten für den Parameter "studiengang"
 studiengang_list = [1]  # Hier kann man die verschiedenen Module von Studiengängen hinzufügen

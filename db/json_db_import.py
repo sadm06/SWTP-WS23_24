@@ -10,7 +10,7 @@ conn = sqlite3.connect('Studytrackr.db')
 cursor = conn.cursor()
 
 #############only for testing############
-# fall NOT NULL muss Wert geschrieben werden
+# falls NOT NULL muss Wert geschrieben werden
 course_of_study_id = 1
 module_requirements_id = 1
 studyPlan_id = 1
