@@ -10,8 +10,18 @@ base_url = "https://www.thm.de/organizer/de/?option=com_organizer&view=Subjects&
 conn = sqlite3.connect('Studytrackr.db') 
 cursor = conn.cursor()
 
-# Andere Variablen
-# ... (deine anderen Variablen)
+#############only for testing############
+# falls NOT NULL muss Wert geschrieben werden
+course_of_study_id = 1
+module_requirements_id = 1
+studyPlan_id = 1
+user_id = 1
+grade_id = 1
+ss_flag = 1 
+ws_flag = 1
+sws = 1
+#date = '2023-12-31'  # Beispiel-Datumsformat: 'YYYY-MM-DD'
+#############only for testing############
 
 studiengang_list = [1]  # BA Informatik PO 210
 for studiengang in studiengang_list:
