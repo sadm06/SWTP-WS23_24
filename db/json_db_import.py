@@ -66,8 +66,8 @@ for studiengang in studiengang_list:
                         print(f"Module ID {module_id} bereits vorhanden.")
 
         # JSON-Daten auf der Konsole ausgeben
-           # print(f"JSON-Daten für Studiengang {studiengang}:")
-           # print(json.dumps(json_data, indent=4))  # Pretty Print für bessere Lesbarkeit
+                print(f"JSON-Daten für Studiengang {studiengang}:")
+                print(json.dumps(json_data, indent=4))  # Pretty Print für bessere Lesbarkeit
 
         else:
             print(f"Fehler beim Abrufen der Daten für Studiengang {studiengang}. Statuscode: {response.status_code}")
