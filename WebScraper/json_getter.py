@@ -20,16 +20,16 @@ for studiengang in studiengang_list:
             json_data = response.json()
 
              # Filtern von name und id für alle Einträge in der Response
-        for entry_key, entry_value in json_data.items():
-            name = entry_value.get('name')
-            module_id = entry_value.get('id')
+        # for entry_key, entry_value in json_data.items():
+        #     name = entry_value.get('name')
+        #     module_id = entry_value.get('id')
 
-            if name and module_id:
-                print(f"ID: {module_id}, Name: {name}")
+        #     if name and module_id:
+        #         print(f"ID: {module_id}, Name: {name}")
 
             # JSON-Daten auf der Konsole ausgeben
-            #print(f"JSON-Daten für Studiengang {studiengang}:")
-            #print(json.dumps(json_data, indent=4))  # Pretty Print für bessere Lesbarkeit
+            print(f"JSON-Daten für Studiengang {studiengang}:")
+            print(json.dumps(json_data, indent=4))  # Pretty Print für bessere Lesbarkeit
 
         else:
             print(f"Fehler beim Abrufen der Daten für Studiengang {studiengang}. Statuscode: {response.status_code}")
