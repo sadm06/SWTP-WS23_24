@@ -18,7 +18,6 @@ user_id = 1
 grade_id = 1
 ss_flag = 1 
 ws_flag = 1
-ects = 1
 sws = 1
 date = '2023-12-31'  # Beispiel-Datumsformat: 'YYYY-MM-DD'
 #############only for testing############
@@ -41,8 +40,14 @@ for studiengang in studiengang_list:
 
             #filtert name & modul id aus den Json-Objekten
             for entry_key, entry_value in json_data.items():
-                name = entry_value.get('name')
                 module_id = entry_value.get('id')
+                name = entry_value.get('name')
+                moduleCode = entry_value.get('code')
+                ects = entry_value.get('creditPoints')
+                profSurname = entry_value.get('surname')
+                profForename = entry_value.get('forename')
+                profTitle = entry_value.get('title')
+                
 
                 if name and module_id:
                     # Überprüfen, ob die module_id bereits in der Tabelle existiert
@@ -54,11 +59,11 @@ for studiengang in studiengang_list:
                         cursor.execute('''
                             INSERT INTO Module (
                                 module_id, module_name, course_of_study_id, module_requirements_id,
-                                studyPlan_id, user_id, grade_id, ss_flag, ws_flag, ects, sws, date
-                            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                studyPlan_id, user_id, grade_id, ss_flag, ws_flag, ects, sws, date, profForename, profSurname, profTitle, moduleCode
+                            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                         ''', (
                             module_id, name, course_of_study_id, module_requirements_id, studyPlan_id,
-                            user_id, grade_id, ss_flag, ws_flag, ects, sws, date
+                            user_id, grade_id, ss_flag, ws_flag, ects, sws, date, profForename, profSurname, profTitle, moduleCode
                         ))
 
                         conn.commit()
