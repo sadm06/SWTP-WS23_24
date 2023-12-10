@@ -8,12 +8,12 @@ sys.path.append(module_path)
 from insert_StudyPlan import insert_into_studyplan
 
 # Beispielwerte
-studyPlan_id = 3
+#studyPlan_id = 0
 module_id = 3
 course_of_study_id = 1
 user_id = 1
 grade_id = 1
-is_theoretical = 1  # Beispielwert für is_theoretical (kann ein Integer oder Boolean sein)
-
+is_theoretical = 1  # Beispielwert für is_theoretical (Integer erstzt Boolean)
+number_of_plan = 1
 # Aufruf der Funktion mit den Beispielwerten
-insert_into_studyplan(studyPlan_id, module_id, course_of_study_id, user_id, grade_id, is_theoretical)
+insert_into_studyplan(module_id, course_of_study_id, user_id, grade_id, is_theoretical, number_of_plan)

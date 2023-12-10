@@ -1,7 +1,7 @@
 import sqlite3
 import os
 
-def insert_into_studyplan(studyPlan_id, module_id, course_of_study_id, user_id, grade_id, is_theoretical):
+def insert_into_studyplan(module_id, course_of_study_id, user_id, grade_id, is_theoretical, number_of_plan):
     db_path = os.path.join('..', 'db', 'Studytrackr.db')
 
     try:
@@ -10,9 +10,9 @@ def insert_into_studyplan(studyPlan_id, module_id, course_of_study_id, user_id, 
 
         cursor.execute('''
             INSERT INTO Studyplan (
-                studyPlan_id, module_id, course_of_study_id, user_id, grade_id, is_theoretical
+                module_id, course_of_study_id, user_id, grade_id, is_theoretical, number_of_plan
             ) VALUES (?, ?, ?, ?, ?, ?)
-        ''', (studyPlan_id, module_id, course_of_study_id, user_id, grade_id, is_theoretical))
+        ''', (module_id, course_of_study_id, user_id, grade_id, is_theoretical, number_of_plan))
 
         conn.commit()
         conn.close()

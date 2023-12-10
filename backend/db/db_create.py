@@ -64,12 +64,14 @@ cursor.execute('''
         user_id INTEGER NOT NULL,
         grade_id INTEGER NOT NULL,
         is_theoretical INTEGER,
+        number_of_plan INTEGER, 
         FOREIGN KEY (module_id) REFERENCES Grade(module_id),
         FOREIGN KEY (course_of_study_id) REFERENCES Course(course_of_study_id),
         FOREIGN KEY (user_id) REFERENCES User(user_id),
         FOREIGN KEY (grade_id) REFERENCES Grade(grade_id)
     )
 ''')
+
 # Tabelle Grade erstellen
 cursor.execute('''
     CREATE TABLE IF NOT EXISTS Grade (
