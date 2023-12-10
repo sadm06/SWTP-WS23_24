@@ -1,0 +1,87 @@
+html, body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #f7f4ee;
+    font-family: 'Fredoka', sans-serif;
+}
+
+.container {
+    position: relative;
+    height: 100vh;
+}
+
+.logo-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #f7f4ee; /* Set your background color */
+    animation: swerveLogo 4s ease-in-out forwards;
+}
+
+.logo {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.login-register-container {
+    position: absolute;
+    top: 25%;
+    bottom: 30%;
+    left: 40%;
+    opacity: 0;
+    animation: fadeIn 1s ease-in-out 4s forwards;
+}
+
+.login-register p {
+    text-align: center;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 50px;
+}
+
+.login-register .btn {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 400;
+    background-color: #618BB2;
+    color: #f7f4ee;
+}
+
+.login-register #buttons p {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    text-align: center;
+}
+
+@keyframes swerveLogo {
+    0% {
+        transform: translate(-50%, -50%) translateX(0);
+    }
+    50% {
+        transform: translate(-50%, -50%) translateX(0);
+    }
+    100% {
+        transform: translate(-50%, -50%) translateX(-200%);
+    }
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .logo-container {
+        display: none;
+    }
+
+    .login-register-container {
+        opacity: 1;
+        left: 5%;
+    }
+}
