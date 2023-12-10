@@ -12,3 +12,4 @@ studyPlan_id = '2'
 
 # Aufruf der Funktion delete_from_studyplan mit der entsprechenden entry_id
 delete_from_studyplan(studyPlan_id)
+ 
