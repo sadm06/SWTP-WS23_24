@@ -1,0 +1,68 @@
+import sys
+import os
+
+# Pfadeinstellungen anpassen
+module_path = os.path.abspath(os.path.join('..', 'db_interface'))  
+sys.path.append(module_path)
+
+from print_all_modlues_of_prof import get_module_info_by_prof_surname
+
+# Beispiel-Array von Professoren-Nachnamen
+prof_surnames = [
+    'Bartsch',
+    'Beckmann',
+    'Bienhaus',
+    'Bock',
+    'Cemic',
+    'Czekansky',
+    'Dominik',
+    'Dworschak',
+    'Franzen',
+    'Geisse',
+    'Ghobadi',
+    'Gogol-Döring',
+    'Gundlach',
+    'Herzberg',
+    'Hohmann',
+    'Just',
+    'Kammer',
+    'Keller',
+    'Kneisel',
+    'Kreutzer',
+    'Magdeburg',
+    'Meyer',
+    'Müller',
+    'Philipp',
+    'Priefer',
+    'Quibeldey-Cirkel',
+    'Recker',
+    'Rein',
+    'Renz',
+    'Ritz',
+    'Rudigkeit',
+    'Rupp',
+    'Schauer',
+    'Schmalen',
+    'Schneider',
+    'Schumann',
+    'Siepermann',
+    'Süß',
+    'Vaupel',
+    'von Zabiensky',
+    'Wagenknecht',
+    'Weigel',
+    'Welzel'
+]
+
+# Funktionsaufruf, um Informationen zu einem bestimmten Nachnamen abzurufen
+for prof_surname in prof_surnames:
+    print(f"Informationen für Professor {prof_surname}:")
+    module_info = get_module_info_by_prof_surname(prof_surname)
+
+    # Ausgabe der abgerufenen Informationen
+    for module_name, modules_info in module_info.items():
+        print(f"Module Name: {module_name}")
+        print("Modules and Professors:")
+        for module_code, professor_name in modules_info:
+            print(f"Module Code: {module_code}, Professor: {professor_name}")
+        print()
