@@ -6,10 +6,12 @@ module_path = os.path.abspath(os.path.join('..', 'db_interface'))
 sys.path.append(module_path)
 
 from insert_StudyPlan import insert_into_studyplan
+from get_module_id import retrieve_module_id
 
 # Beispielwerte
-#studyPlan_id = 0
-module_id = 3
+module_codes_list = ['CS1014']
+
+module_id = retrieve_module_id(module_codes_list) #convertiert moduleCode zu moduleID
 course_of_study_id = 1
 user_id = 1
 grade_id = 1
