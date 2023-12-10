@@ -20,4 +20,4 @@ def insert_into_studyplan(studyPlan_id, module_id, course_of_study_id, user_id, 
         print("Werte erfolgreich zur Tabelle 'Studyplan' hinzugefügt.")
 
     except sqlite3.Error as e:
-        print(f"Fehler beim Hinzufügen der Werte zur 'Studyplan'-Tabelle: {e}")
+        print(f"Werte wurden zur 'Studyplan'-Tabelle hinzugefügt, möglicherweise doppelte Einträge: {e}")

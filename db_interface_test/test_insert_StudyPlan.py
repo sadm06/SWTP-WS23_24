@@ -8,8 +8,8 @@ sys.path.append(module_path)
 from insert_StudyPlan import insert_into_studyplan
 
 # Beispielwerte
-studyPlan_id = 1
-module_id = 4
+studyPlan_id = 3
+module_id = 3
 course_of_study_id = 1
 user_id = 1
 grade_id = 1
