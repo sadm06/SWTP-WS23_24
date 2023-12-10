@@ -9,7 +9,7 @@ from insert_StudyPlan import insert_into_studyplan
 from get_module_id import retrieve_module_id
 
 # Beispielwerte
-module_codes_list = ['CS1014']
+module_codes_list = ['CS1028']
 
 module_id = retrieve_module_id(module_codes_list) #convertiert moduleCode zu moduleID
 course_of_study_id = 1
