@@ -1,8 +1,36 @@
-html, body {
+html,
+body {
     margin: 0;
     overflow: hidden;
     background-color: #f7f4ee;
     font-family: 'Fredoka', sans-serif;
+}
+
+.dropdown-menu {
+    background-color: #2c2e43;
+}
+
+.dropdown-menu .dropdown-item.active {
+    background-color: #618BB2;
+}
+
+.dropdown .btn {
+    background-color: transparent;
+    border: none;
+}
+
+.dropdown .btn::after {
+    display: none;
+}
+
+.fa-globe {
+    color: #2c2e43;
+}
+
+.fa-toggle-on {
+    position: fixed;
+    top: 10px;
+    right: 10px;
 }
 
 .container {
@@ -12,11 +40,10 @@ html, body {
 
 .logo-container {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background-color: #f7f4ee; /* Set your background color */
-    animation: swerveLogo 4s ease-in-out forwards;
+    top: 35%;
+    left: 15%;
+    background-color: #f7f4ee;
+    /* animation: swerveLogo 4s ease-in-out forwards; */
 }
 
 .logo {
@@ -24,13 +51,29 @@ html, body {
     max-height: 100%;
 }
 
-.login-register-container {
+#impressum {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    color: #2c2e43;
+    text-decoration: none;
+}
+
+#datenschutz {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    color: #2c2e43;
+    text-decoration: none;
+}
+
+.login-register-buttons {
     position: absolute;
     top: 25%;
     bottom: 30%;
     left: 40%;
     opacity: 0;
-    animation: fadeIn 1s ease-in-out 4s forwards;
+    animation: fadeIn 1s ease-in-out 0.5s forwards;
 }
 
 .login-register p {
@@ -54,22 +97,41 @@ html, body {
     text-align: center;
 }
 
-@keyframes swerveLogo {
+#loginContainer {
+    display: none;
+    position: absolute;
+    top: 25%;
+    bottom: 30%;
+    left: 40%;
+}
+
+#registerContainer {
+    display: none;
+    position: absolute;
+    top: 25%;
+    bottom: 30%;
+    left: 40%;
+}
+
+/* @keyframes swerveLogo {
     0% {
         transform: translate(-50%, -50%) translateX(0);
     }
+
     50% {
         transform: translate(-50%, -50%) translateX(0);
     }
+
     100% {
         transform: translate(-50%, -50%) translateX(-200%);
     }
-}
+} */
 
 @keyframes fadeIn {
     0% {
         opacity: 0;
     }
+
     100% {
         opacity: 1;
     }
