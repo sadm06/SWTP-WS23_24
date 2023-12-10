@@ -2,7 +2,7 @@ import sys
 import os
 
 # Pfadeinstellungen anpassen
-module_path = os.path.abspath(os.path.join('..', 'db_interface'))  # Passe den Pfad entsprechend an
+module_path = os.path.abspath(os.path.join('..', 'db_interface'))  
 sys.path.append(module_path)
 
 from print_sem_Cmodule import retrieve_module_names
