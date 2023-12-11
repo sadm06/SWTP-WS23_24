@@ -10,55 +10,89 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 
+    <!-- Font Awesome (icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
     <!-- Fredoka font family -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka&display=swap" rel="stylesheet">
 
+    <!-- Import CSS -->
     <link href="css/styles.css" rel="stylesheet">
 
     <title>studyTrackr</title>
 </head>
 
 <body>
+    <!-- Dropdown language -->
+    <div class="dropdown">
+        <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fa-solid fa-globe"></i>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-dark">
+            <li><a class="dropdown-item active" href="#">Deutsch</a></li>
+            <li><a class="dropdown-item" href="#">Englisch</a></li>
+        </ul>
+    </div>
+
+    <!-- Dark Mode Toggle (soon will be implemented with real one) -->
+    <i class="fa-solid fa-toggle-on"></i>
+
     <div class="container">
+        <!-- Logo -->
         <div class="logo-container" id="logo-container">
             <img class="logo" src="resources/logo.png" style="width: 200px; height: 200px;" alt="Your Logo">
         </div>
-        <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                var logoContainer = document.getElementById('logo-container');
-                var hasAnimationPlayed = sessionStorage.getItem('hasAnimationPlayed');
 
-                // Check if the animation has already played
-                if (!hasAnimationPlayed) {
-                    // Play the animation
-                    logoContainer.style.animation = 'swerveLogo 4s ease-in-out forwards';
+        <!-- Impressum and Datenschutz -->
+        <div class="impressum-datenschutz-container">
+            <a href="#" id="impressum">Impressum</a>
+            <a href="#" id="datenschutz">Datenschutz</a>
+        </div>
 
-                    // Set a flag indicating that the animation has played
-                    sessionStorage.setItem('hasAnimationPlayed', 'true');
-                }
-            });
-        </script>
-        <div class="login-register-container">
+        <!-- Login and Register Buttons -->
+        <div class="login-register-buttons" id="login-register-buttons">
             <div class="login-register">
-                <!-- Your login/register content goes here -->
                 <p>so kriegst du dein Studium organisiert.</p>
-
-                <!-- Other form elements, buttons, etc. -->
                 <div class="d-grid gap-2 col-6 mx-auto" id="buttons">
-                    <button class="btn" type="button">anmelden</button>
+                    <button class="btn" type="button" onclick="showLoginContainer()">anmelden</button>
                     <p>bist du neu hier?</p>
-                    <button class="btn" type="button">registrieren</button>
+                    <button class="btn" type="button" onclick="showRegisterContainer()">registrieren</button>
+                    <p>oder <a href="#">als Gast fortfahren</a></p>
                 </div>
             </div>
         </div>
+
+        <!-- Login Form -->
+        <div id="loginContainer">
+            <!-- Login form content goes here -->
+            <h2>Login</h2>
+            <form>
+                <!-- Login form fields go here -->
+            </form>
+        </div>
+
+        <!-- Register Form -->
+        <div id="registerContainer">
+            <!-- Register form content goes here -->
+            <h2>Register</h2>
+            <form>
+                <!-- Register form fields go here -->
+            </form>
+        </div>
+
     </div>
+
     <!-- JS Bootstrap Bundle with Popper -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
         crossorigin="anonymous"></script>
+
+    <!-- Import JS -->
+    <script src="js/script.js" defer></script>
+
 </body>
 
 </html>
