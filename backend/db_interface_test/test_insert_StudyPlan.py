@@ -15,7 +15,7 @@ module_id = retrieve_module_id(module_codes_list) #convertiert moduleCode zu mod
 course_of_study_id = 1
 user_id = 1
 grade_id = 1
-is_theoretical = 1  # Beispielwert für is_theoretical (Integer erstzt Boolean)
+is_theoretical = 0  # Beispielwert für is_theoretical (Integer erstzt Boolean)
 number_of_plan = 1
 # Aufruf der Funktion mit den Beispielwerten
 insert_into_studyplan(module_id, course_of_study_id, user_id, grade_id, is_theoretical, number_of_plan)
