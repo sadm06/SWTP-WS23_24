@@ -108,9 +108,9 @@ body {
 #registerContainer {
     display: none;
     position: absolute;
-    top: 25%;
+    top: 18%;
     bottom: 30%;
-    left: 40%;
+    left: 50%;
 }
 
 /* @keyframes swerveLogo {
@@ -142,8 +142,8 @@ body {
         display: none;
     }
 
-    .login-register-container {
-        opacity: 1;
-        left: 5%;
+    .login-register-buttons {
+        left: 10%;
+        right: 5%;
     }
 }

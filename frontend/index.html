@@ -77,9 +77,28 @@
         <!-- Register Form -->
         <div id="registerContainer">
             <!-- Register form content goes here -->
-            <h2>Register</h2>
+            <h2>Konto erstellen</h2>
             <form>
                 <!-- Register form fields go here -->
+                <div class="mb-3">
+                    <label for="inputUsername" class="form-label">Benutzername</label>
+                    <input type="username" class="form-control" id="inputUsername" aria-describedby="inputUsername">
+                </div>
+                <div class="mb-3">
+                    <label for="inputEmail" class="form-label">E-Mail-Adresse</label>
+                    <input type="email" class="form-control" id="inputEmail" aria-describedby="inputEmail">
+                    <div id="emailHelp" class="form-text">wir geben Ihre E-Mail-Adresse niemals an Dritte weiter.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="inputPassword" class="form-label">Passwort</label>
+                    <input type="password" class="form-control" id="inputPassword">
+                </div>
+                <div class="mb-3">
+                    <label for="confirmPassword" class="form-label">bestätige das Passwort</label>
+                    <input type="password" class="form-control" id="confirmPassword">
+                </div>
+                <button type="submit" class="btn btn-primary" onclick="submitRegistrationForm(event)">Registrieren</button>
+                <a href="#" onclick="showLoginForm()">Zurück zum Login</a>
             </form>
         </div>
 
