@@ -2,6 +2,9 @@
     "python.analysis.extraPaths": [
         "./db_interface",
         "./db_interface",
-        "./backend/db_interface"
+        "./backend/db_interface",
+        "./backend/logic",
+        "./backend/logic",
+        "./backend/logic/password"
     ]
 }

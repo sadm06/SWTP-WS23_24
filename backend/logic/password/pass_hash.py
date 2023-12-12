@@ -1,0 +1,15 @@
+import hashlib
+
+def hash_password(password):
+    # Überprüfe, ob das Passwort die maximale Länge von 200 Zeichen nicht überschreitet
+    if len(password) <= 200:
+        # Konvertiere das Passwort in Bytes, bevor es gehasht wird
+        password_bytes = password.encode('utf-8')
+        
+        # Erstelle den SHA-256-Hash des Passworts
+        hashed_password = hashlib.sha256(password_bytes).hexdigest()
+        
+        # Gebe den Hash-Wert auf der Konsole aus
+        print("SHA-256 Hash des Passworts:", hashed_password)
+    else:
+        print("Das Passwort ist zu lang. Bitte geben Sie ein Passwort mit maximal 200 Zeichen ein.")
