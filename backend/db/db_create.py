@@ -16,9 +16,11 @@ cursor.execute('''
         gender CHAR(30),
         bachelor_flag INTEGER,
         master_flag INTEGER,
+        pass_hash CHAR(200) NOT NULL,
         FOREIGN KEY (studyPlan_id) REFERENCES StudyPlan(studyPlan_id),
         FOREIGN KEY (course_of_study) REFERENCES Course(course_of_study_id),
-        FOREIGN KEY (module) REFERENCES Grade(module_id)
+        FOREIGN KEY (module) REFERENCES Grade(module_id),
+        FOREIGN KEY (pass_hash) REFERENCES User_password(pass_hash)
     )
 ''')
 
@@ -215,6 +217,18 @@ cursor.execute('''
         FOREIGN KEY (module_id) REFERENCES Module(module_id)
     )
 ''')
+
+# Tabelle User_password erstellen
+cursor.execute('''
+    CREATE TABLE IF NOT EXISTS User_password (
+        pass_hash CHAR(200) PRIMARY KEY NOT NULL,
+        user_id INT NOT NULL,
+        date DATE NOT NULL,
+        valid_flag INT NOT NULL,
+        FOREIGN KEY (user_id) REFERENCES User(user_id)
+    )
+''')
+
 
 # Datenbankänderungen speichern und Verbindung schließen
 conn.commit()
