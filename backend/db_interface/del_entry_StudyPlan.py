@@ -1,3 +1,8 @@
+#The code defines a function, delete_from_studyplan, that deletes an entry from a table named 'Studyplan' in the 'Studytrackr.db' database. 
+#It first establishes a connection to the database and checks if the entry exists based on the provided studyPlan_id. 
+#If the entry exists, it gets deleted, and a success message is displayed. If not found, it raises a ValueError. 
+#Error handling is in place for potential database errors during the deletion process.
+
 import sqlite3
 import os
 
