@@ -2,10 +2,10 @@ import sqlite3
 import os
 from datetime import date
 
+# TODO: db_path need to be adjusted
 
-def insert_user_password(pass_hash, user_id, valid_flag):
-    db_path = os.path.join('..', 'db', 'Studytrackr.db')
-    
+def insert_user_password(pass_hash, user_id, valid_flag,db_path):
+    #db_path = os.path.join('..', 'db', 'Studytrackr.db')
     try:
         connection = sqlite3.connect(db_path)
         cursor = connection.cursor()
