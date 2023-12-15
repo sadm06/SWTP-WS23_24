@@ -1,0 +1,149 @@
+html,
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #f7f4ee;
+    font-family: 'Fredoka', sans-serif;
+}
+
+.dropdown-menu {
+    background-color: #2c2e43;
+}
+
+.dropdown-menu .dropdown-item.active {
+    background-color: #618BB2;
+}
+
+.dropdown .btn {
+    background-color: transparent;
+    border: none;
+}
+
+.dropdown .btn::after {
+    display: none;
+}
+
+.fa-globe {
+    color: #2c2e43;
+}
+
+.fa-toggle-on {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+}
+
+.container {
+    position: relative;
+    height: 100vh;
+}
+
+.logo-container {
+    position: absolute;
+    top: 35%;
+    left: 15%;
+    background-color: #f7f4ee;
+    /* animation: swerveLogo 4s ease-in-out forwards; */
+}
+
+.logo {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+#impressum {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    color: #2c2e43;
+    text-decoration: none;
+}
+
+#datenschutz {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    color: #2c2e43;
+    text-decoration: none;
+}
+
+.login-register-buttons {
+    position: absolute;
+    top: 25%;
+    bottom: 30%;
+    left: 40%;
+    opacity: 0;
+    animation: fadeIn 1s ease-in-out 0.5s forwards;
+}
+
+.login-register p {
+    text-align: center;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 50px;
+}
+
+.login-register .btn {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 400;
+    background-color: #618BB2;
+    color: #f7f4ee;
+}
+
+.login-register #buttons p {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    text-align: center;
+}
+
+#loginContainer {
+    display: none;
+    position: absolute;
+    top: 25%;
+    bottom: 30%;
+    left: 40%;
+}
+
+#registerContainer {
+    display: none;
+    position: absolute;
+    top: 18%;
+    bottom: 30%;
+    left: 50%;
+}
+
+/* @keyframes swerveLogo {
+    0% {
+        transform: translate(-50%, -50%) translateX(0);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) translateX(0);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) translateX(-200%);
+    }
+} */
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .logo-container {
+        display: none;
+    }
+
+    .login-register-buttons {
+        left: 10%;
+        right: 5%;
+    }
+}
