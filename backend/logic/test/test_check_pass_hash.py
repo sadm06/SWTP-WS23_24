@@ -7,7 +7,7 @@ sys.path.append(module_path)
 
 from check_hash_UserPass import check_user_password
 
-# Hier kannst du deine Benutzereingaben erhalten, um sie an die Funktion zu übergeben
+#Benutzereingaben, um sie an die Funktion zu übergeben
 password = "99test99"
 user_id = 3
 
