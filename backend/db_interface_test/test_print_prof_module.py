@@ -6,7 +6,7 @@ module_path = os.path.abspath(os.path.join('..', 'db_interface'))
 sys.path.append(module_path)
 
 # Importiere die Funktion aus module_info.py
-from pint_prof_module import get_module_info
+from print_prof_module import get_module_info
 
 # Rufe die Funktion auf, um Informationen zu einem bestimmten Modulcode abzurufen
 module_code = 'CS1013'  # Hier den gewünschten Modulcode angeben

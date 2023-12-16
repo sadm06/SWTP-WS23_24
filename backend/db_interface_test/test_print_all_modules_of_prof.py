@@ -5,7 +5,7 @@ import os
 module_path = os.path.abspath(os.path.join('..', 'db_interface'))  
 sys.path.append(module_path)
 
-from print_all_modlues_of_prof import get_module_info_by_prof_surname
+from print_all_modules_of_prof import get_module_info_by_prof_surname
 
 # Beispiel-Array von Professoren-Nachnamen
 prof_surnames = [
