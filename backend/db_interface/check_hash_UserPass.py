@@ -26,7 +26,7 @@ def check_user_password(password, user_id):
             SELECT pass_hash, user_id
             FROM User_password
             WHERE pass_hash = ? AND user_id = ?
-        ''', (hashed_password, user_id))  # Änderung hier: hashed_password und user_id als Platzhalter
+        ''', (hashed_password, user_id))  
 
         rows = cursor.fetchall()
 
