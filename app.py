@@ -5,13 +5,13 @@ from flask import Flask, request, render_template, url_for, redirect
 basedir = os.getcwd()
 
 # DB Directory
-db_path = os.path.abspath(os.path.join(basedir, os.pardir, 'backend', 'db', 'Studytrackr.db'))
+db_path = os.path.abspath(os.path.join(basedir, 'backend', 'db', 'Studytrackr.db'))
 
 #DB_Interface Directory
-db_interface_path = os.path.abspath(os.path.join(basedir, os.pardir, 'backend', 'db_interface'))
+db_interface_path = os.path.abspath(os.path.join(basedir, 'backend', 'db_interface'))
 
 #Directory for Password_Functions
-password_path = os.path.abspath(os.path.join(basedir, os.pardir, 'backend', 'logic', 'password'))
+password_path = os.path.abspath(os.path.join(basedir, 'backend', 'logic', 'password'))
 
 #sys.path.append(db_interface_path)
 #sys.path.append(password_path)
@@ -33,6 +33,7 @@ def index():
 # TODO: from @jane login.html 
 @app.route("/login") 
 def login(): 
+    
     return render_template('index.html') 
   
 # register.html
@@ -46,15 +47,15 @@ def register():
         password = request.form['password']
         email = request.form['email']
 
-        # print(password)
+        print(password)
         hashed_pass = hash_password(password=password)
-        # print(hashed_pass)
+        print(hashed_pass)
         #db_path???
-        insert_user_password(hashed_pass, 9, 1)
-
-        return redirect(url_for('login'))
+        print(db_path)
+        insert_user_password(hashed_pass, 10, 1,db_path)
+        #return redirect(url_for('login'))
     
-    return render_template('index.html')
+    return render_template("index.html")
 
   
 if __name__ == '__main__':

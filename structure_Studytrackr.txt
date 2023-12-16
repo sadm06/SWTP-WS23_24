@@ -49,4 +49,3 @@ Studytrackr/
 				pass_hash.py
 			test/
 				[tests.py]
-
