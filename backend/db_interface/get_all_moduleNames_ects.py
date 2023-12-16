@@ -4,7 +4,7 @@ import sqlite3
 import os
 
 def get_module_info():
-    db_path = os.path.join('..', 'db', 'Studytrackr.db')  # Passe den Pfad entsprechend an
+    db_path = os.path.join('..', 'db', 'Studytrackr.db')  # Pfad zur Datenbank 
 
     try:
         conn = sqlite3.connect(db_path)

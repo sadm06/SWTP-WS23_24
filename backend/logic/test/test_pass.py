@@ -5,7 +5,7 @@ import os
 module_path = os.path.abspath(os.path.join('..', 'password'))  
 sys.path.append(module_path)
 
-from password import hash_pwd, check_pwd
+from chash import hash_pwd, check_pwd
 
 password_input = input("Geben Sie Ihr Passwort ein: ")
 

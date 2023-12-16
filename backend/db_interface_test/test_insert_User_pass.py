@@ -13,7 +13,7 @@ from insert_User_pass import insert_user_password
 from pass_hash import hash_password
 
 # Beispielaufruf der Funktion aus database_operations.py
-Passwort = hash_password("12343")
+Passwort = hash_password("99test99")
 pass_hash =  Passwort
 user_id = 3
 valid_flag = 1
