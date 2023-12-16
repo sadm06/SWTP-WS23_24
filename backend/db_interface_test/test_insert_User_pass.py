@@ -1,19 +1,22 @@
 import sys
 import os
 
-# Pfad 1 zum Interface-Modul
-module_path = os.path.abspath(os.path.join('..', 'db_interface'))  
-sys.path.append(module_path)
+basedir = os.getcwd()
 
-# Pfad 2 zum Logic-Modul
-module_path_2 = os.path.abspath(os.path.join('..', 'Logic', 'password'))  
-sys.path.append(module_path_2)
+# Pfad zum `interface`-Verzeichnis hinzufügen
+db_inter_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db_interface'))
+sys.path.append(db_inter_path)
+
+#Directory for Password_Functions
+password_path = os.path.abspath(os.path.join(basedir, os.pardir, 'logic', 'password'))
+sys.path.append(password_path)
 
 from insert_User_pass import insert_user_password
 from pass_hash import hash_password
 
+
 # Beispielaufruf der Funktion aus database_operations.py
-Passwort = hash_password("99test99")
+Passwort = hash_password("999test999")
 pass_hash =  Passwort
 user_id = 3
 valid_flag = 1

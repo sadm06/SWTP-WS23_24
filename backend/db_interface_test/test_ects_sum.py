@@ -2,8 +2,11 @@ import sys
 import os
 
 # Pfadeinstellungen anpassen
-module_path = os.path.abspath(os.path.join('..', 'db_interface'))  # Passe den Pfad entsprechend an
-sys.path.append(module_path)
+basedir = os.getcwd()
+
+# Pfad zum `interface`-Verzeichnis hinzufügen
+db_inter_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db_interface'))
+sys.path.append(db_inter_path)
 
 # Importiere die Funktion aus dem Modul
 from ects_sum import get_ects_sum  
