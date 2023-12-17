@@ -1,9 +1,14 @@
 function showLoginContainer() {
+
+    getUrl('/login')
+
     document.getElementById("login-register-buttons").style.display = "none";
     document.getElementById("loginContainer").style.display = "block";
 }
 
 function showRegisterContainer() {
+    
+    getUrl('/register')
 
     document.getElementById("login-register-buttons").style.display = "none";
     document.getElementById("registerContainer").style.display = "block";
@@ -16,11 +21,11 @@ function showLoginForm() {
 }
 
 function submitRegistrationForm(event) {
-    event.preventDefault();
+    //event.preventDefault();
 
-    var username = document.getElementById('inputUsername').value;
-    var email = document.getElementById('inputEmail').value;
-    var password = document.getElementById('inputPassword').value;
+    var username = document.getElementById('username').value;
+    var email = document.getElementById('email').value;
+    var password = document.getElementById('password').value;
     var confirmPassword = document.getElementById('confirmPassword').value;
 
     if (password !== confirmPassword) {
@@ -34,4 +39,18 @@ function submitRegistrationForm(event) {
     console.log('Email:', email);
 
     document.getElementById('registrationForm').reset();
+}
+
+async function getUrl(url) {
+    try {
+        var response = await fetch(url);
+
+        if (response.ok) {
+            console.log(url);
+        } else {
+            console.error('Failed to fetch data:', response.statusText);
+        }
+    } catch (error) {
+        console.error('Error during API request:', error);
+    }
 }
