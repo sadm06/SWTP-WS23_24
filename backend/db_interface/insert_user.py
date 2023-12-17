@@ -1,5 +1,3 @@
-# insert user data to table User
-
 import sqlite3
 
 def insert_users(user_data, db_path):
@@ -12,8 +10,9 @@ def insert_users(user_data, db_path):
         insert_query = '''
             INSERT INTO User (
                 user_id, studyPlan_id, course_of_study, module,
-                name, first_name, gender, bachelor_flag, master_flag, pass_hash
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                name, first_name, gender, bachelor_flag, master_flag, pass_hash,
+                username, user_email
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         '''
 
         # Daten einfügen

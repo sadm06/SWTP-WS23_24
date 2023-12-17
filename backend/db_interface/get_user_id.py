@@ -1,6 +1,6 @@
 import sqlite3
 
-def get_user_id_by_first_name(first_name, db_path):
+def get_user_id_by_first_name(username, db_path):
     try:
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
@@ -9,9 +9,9 @@ def get_user_id_by_first_name(first_name, db_path):
         query = '''
             SELECT user_id
             FROM User
-            WHERE first_name = ?
+            WHERE username = CAST(? AS CHAR(3))
         '''
-        cursor.execute(query, (first_name,))
+        cursor.execute(query, (username,))
         user_id = cursor.fetchone()
 
         # Wenn ein Datensatz gefunden wurde, gebe die user_id zurück, sonst None

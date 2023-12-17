@@ -14,6 +14,8 @@ cursor.execute('''
         name CHAR(30),
         first_name CHAR(30),
         gender CHAR(30),
+        username CHAR(30),
+        user_email CHAR(30),              
         bachelor_flag INTEGER,
         master_flag INTEGER,
         pass_hash CHAR(200) NOT NULL,
