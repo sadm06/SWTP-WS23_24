@@ -1,15 +1,9 @@
+#  Methode, um die Gesamtzahl der ECTS-Punkte für zwei spezifische Module aus der 
+#  SQLite-Datenbank abzurufen
+
 import sqlite3
-import os
-import sys
 
-# actual sys-directory
-basedir = os.getcwd()
-
-# db path
-db_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db', 'Studytrackr.db'))
-sys.path.append(db_path)
-
-def get_ects_sum(module_code_entry1, module_code_entry2):
+def get_ects_sum(module_code_entry1, module_code_entry2, db_path):
     #db_path = os.path.join('..', 'db', 'Studytrackr.db')  # Pfad zur SQLite-Datenbank
     try:
         conn = sqlite3.connect(db_path)
