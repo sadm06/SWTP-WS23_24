@@ -1,9 +1,16 @@
 import sys
 import os
 
-# Pfadeinstellungen anpassen
-module_path = os.path.abspath(os.path.join('..', 'db_interface'))  
-sys.path.append(module_path)
+# actual sys-directory
+basedir = os.getcwd()
+
+# db path
+db_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db', 'Studytrackr.db'))
+
+# db interface path
+db_interface_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db_interface'))
+sys.path.append(db_interface_path)
+
 
 from print_all_modules_of_prof import get_module_info_by_prof_surname
 
@@ -57,7 +64,7 @@ prof_surnames = [
 # Funktionsaufruf, um Informationen zu einem bestimmten Nachnamen abzurufen
 for prof_surname in prof_surnames:
     print(f"Informationen für Professor {prof_surname}:")
-    module_info = get_module_info_by_prof_surname(prof_surname)
+    module_info = get_module_info_by_prof_surname(prof_surname, db_path)
 
     # Ausgabe der abgerufenen Informationen
     for module_name, modules_info in module_info.items():

@@ -1,8 +1,9 @@
+# Zugriff auf den Namen des Moduls und die Namen der Professoren, 
+# die dieses Modul unterrichten, basierend auf dem übergebenen Modulcode. 
 import sqlite3
-import os
 
-def get_module_info(module_code_entry):
-    db_path = os.path.join('..', 'db', 'Studytrackr.db')  # Pfad zur SQLite-Datenbank
+def get_module_info(module_code_entry, db_path):
+   
     try:
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()

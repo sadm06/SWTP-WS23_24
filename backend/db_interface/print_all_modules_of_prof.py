@@ -1,8 +1,11 @@
-import sqlite3
-import os
+# Ermöglicht den Zugriff auf Informationen zu Modulen 
+# basierend auf dem Nachnamen eines Professors in der SQLite-Datenbank.
 
-def get_module_info_by_prof_surname(prof_surname):
-    db_path = os.path.join('..', 'db', 'Studytrackr.db')  # Pfad zur SQLite-Datenbank
+
+import sqlite3
+
+def get_module_info_by_prof_surname(prof_surname, db_path):
+    
     try:
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()

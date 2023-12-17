@@ -3,12 +3,11 @@
 # Es handelt sich um eine grundlegende Funktion zur Überprüfung von Passwörtern in einer SQLite-Datenbank.
 
 import sqlite3
-import os
 import hashlib
 from datetime import date
 
-def check_user_password(password, user_id):
-    db_path = os.path.join('..', '..', 'db', 'Studytrackr.db')
+def check_user_password(password, user_id, db_path):
+    
     #get hash of pass
     # Konvertiere das Passwort in Bytes, bevor es gehasht wird
     password_bytes = password.encode('utf-8')

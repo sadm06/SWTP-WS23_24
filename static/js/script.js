@@ -1,6 +1,6 @@
 function showLoginContainer() {
 
-    getUrl('/to_login')
+    getUrl('/login')
 
     document.getElementById("login-register-buttons").style.display = "none";
     document.getElementById("loginContainer").style.display = "block";
@@ -8,7 +8,7 @@ function showLoginContainer() {
 
 function showRegisterContainer() {
     
-    getUrl('/to_register')
+    getUrl('/register')
 
     document.getElementById("login-register-buttons").style.display = "none";
     document.getElementById("registerContainer").style.display = "block";

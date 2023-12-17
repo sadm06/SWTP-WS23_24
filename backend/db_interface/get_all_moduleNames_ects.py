@@ -1,11 +1,9 @@
-# get_module_info.py
-
+# Funktion get_module_info, die Informationen zu Modulnamen und ihren ECTS-Punkten 
+# aus einer SQLite-Datenbank abruft.
 import sqlite3
-import os
 
-def get_module_info():
-    db_path = os.path.join('..', 'db', 'Studytrackr.db')  # Pfad zur Datenbank 
-
+def get_module_info(db_path):
+   
     try:
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()

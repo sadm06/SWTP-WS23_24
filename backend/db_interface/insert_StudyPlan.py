@@ -1,8 +1,10 @@
-import sqlite3
-import os
+# Hinzufügen von Datensätzen in die Tabelle "Studyplan" der SQLite-Datenbank 
+# und gibt eine Bestätigung aus, wenn die Werte erfolgreich 
+# eingefügt wurden, oder gibt einen Fehler aus, wenn Probleme aufgetreten sind.
 
-def insert_into_studyplan(module_id, course_of_study_id, user_id, grade_id, is_theoretical, number_of_plan):
-    db_path = os.path.join('..', 'db', 'Studytrackr.db')
+import sqlite3
+
+def insert_into_studyplan(module_id, course_of_study_id, user_id, grade_id, is_theoretical, number_of_plan, db_path):
 
     try:
         conn = sqlite3.connect(db_path)
