@@ -6,10 +6,11 @@ from datetime import date
 basedir = os.getcwd()
 
 # db path
-db_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db', 'Studytrackr.db'))
+db_path = os.path.abspath(os.path.join(basedir, os.pardir, 'backend', 'db', 'Studytrackr.db'))
+
 
 def insert_user_password(pass_hash, user_id, valid_flag):
-    #db_path = os.path.join('..', 'db', 'Studytrackr.db')
+    connection = None  # Initialisiere connection 
     try:
         connection = sqlite3.connect(db_path)
         cursor = connection.cursor()
