@@ -4,7 +4,7 @@
 import sqlite3
 
 def get_ects_sum(module_code_entry1, module_code_entry2, db_path):
-    #db_path = os.path.join('..', 'db', 'Studytrackr.db')  # Pfad zur SQLite-Datenbank
+   
     try:
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
