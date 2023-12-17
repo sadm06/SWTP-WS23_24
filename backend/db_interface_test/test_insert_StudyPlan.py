@@ -8,10 +8,8 @@ basedir = os.getcwd()
 db_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db', 'Studytrackr.db'))
 
 # db interface path
-
-# Pfadeinstellungen anpassen
-module_path = os.path.abspath(os.path.join('..', 'db_interface'))  
-sys.path.append(module_path)
+db_interface_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db_interface'))
+sys.path.append(db_interface_path)
 
 from insert_StudyPlan import insert_into_studyplan
 from get_module_id import retrieve_module_id

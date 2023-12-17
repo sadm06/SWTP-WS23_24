@@ -7,12 +7,6 @@ import os
 import hashlib
 from datetime import date
 
-# actual sys-directory
-basedir = os.getcwd()
-
-# db path
-#db_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db', 'Studytrackr.db'))
-
 def check_user_password(password, user_id, db_path):
     
     #get hash of pass

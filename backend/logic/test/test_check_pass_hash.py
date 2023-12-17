@@ -12,10 +12,6 @@ db_path = os.path.abspath(os.path.join(basedir, os.pardir, os.pardir, 'db', 'Stu
 db_interface_path = os.path.abspath(os.path.join(basedir,os.pardir, os.pardir, 'db_interface'))
 sys.path.append(db_interface_path)
 
-# add path of password module to sys-path
-#module_path = os.path.abspath(os.path.join('..', '..', 'db_interface'))  
-#sys.path.append(module_path)
-
 from check_hash_UserPass import check_user_password
 
 #Benutzereingaben, um sie an die Funktion zu übergeben

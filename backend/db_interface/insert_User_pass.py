@@ -2,11 +2,6 @@ import sqlite3
 import os
 from datetime import date
 
-# actual sys-directory
-basedir = os.getcwd()
-
-# db path
-db_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db', 'Studytrackr.db'))
 
 def insert_user_password(pass_hash, user_id, valid_flag, db_path):
     #db_path = os.path.join('..', 'db', 'Studytrackr.db')
