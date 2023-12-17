@@ -49,7 +49,7 @@ def register():
 #                        userdata: user_id, studyPlan_id, course_of_study, module,
 #                        name, first_name, gender, bachelor_flag, master_flag, pass_hash 
 #                        *in this order see test_insert_user.py
-#       2) get user_id   
+#       2) get user_id  -> user_id = get_user_id_by_first_name(first_name, db_path) 
 @app.route('/submit', methods=['POST', 'GET']) 
 def submit(): 
     if request.method == 'POST':
