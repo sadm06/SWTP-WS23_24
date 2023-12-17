@@ -1,10 +1,12 @@
+# Passwort-Hash und zugehörige Informationen 
+# in eine SQLite-Datenbanktabelle "User_password" einzufügen.
+
 import sqlite3
-import os
 from datetime import date
 
 
 def insert_user_password(pass_hash, user_id, valid_flag, db_path):
-    #db_path = os.path.join('..', 'db', 'Studytrackr.db')
+    
     try:
         connection = sqlite3.connect(db_path)
         cursor = connection.cursor()
