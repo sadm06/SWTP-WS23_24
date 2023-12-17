@@ -19,9 +19,9 @@ from pass_hash import hash_password
 
 
 # Beispielaufruf der Funktion aus database_operations.py
-Passwort = hash_password("9993test39499")
+Passwort = hash_password("test1")
 pass_hash =  Passwort
-user_id = 3
+user_id = 100
 valid_flag = 1
 
 insert_user_password(pass_hash, user_id, valid_flag, db_path)
