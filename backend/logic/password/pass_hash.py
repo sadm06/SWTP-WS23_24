@@ -1,6 +1,6 @@
 import hashlib
 
-# TODO: Checking password here can lead to server errors, wouldn't it be better to do this from the frontend?
+# # TODO: Checking password here can lead to server errors, wouldn't it be better to do this from the frontend?
 
 def hash_password(password):
     # Überprüft ob das Passwort die maximale Länge von 200 Zeichen nicht überschreitet
