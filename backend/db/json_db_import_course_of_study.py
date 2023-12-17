@@ -4,21 +4,19 @@ import sqlite3
 # Basis-URL für den Abruf der Daten
 base_url = "https://www.thm.de/organizer/?option=com_organizer&view=CategoryOptions&format=json&organizationID=14"
 
-user_id = 1 ### for testing
-module_id = 1 ### for testing
-university_id = 1 ## for testing
-course_of_study_id_parent = 1 ### for testing
-#degree = 'Bachelor of Science'### for testing
-etc_total = 180 ### for testing
-number_modules_value = 10 ### for testing 
+user_id = 1  # für Tests
+module_id = 1  # für Tests
+university_id = 1  # für Tests
+course_of_study_id_parent = 1  # für Tests
+number_modules_value = 10  # für Tests
 
 def replace_degree(degree_text):
     if 'B.Sc.' in degree_text:
-        return 'Bachelor of Science'
+        return 'Bachelor of Science', 180
     elif 'M.Sc.' in degree_text:
-        return 'Master of Science'
+        return 'Master of Science', 120
     else:
-        return 'None'
+        return 'None', 1
 
 # Liste von verschiedenen Werten für den Parameter "studiengang"
 studiengang_list = [1]  # Hier kann man die verschiedenen Module von Studiengängen hinzufügen
@@ -26,7 +24,7 @@ for studiengang in studiengang_list:
     try:
         # Aktuelle URL mit dem aktuellen Studiengang erstellen
         current_url = base_url.format(studiengang=studiengang)
-        
+
         # JSON-Daten von der aktuellen URL abrufen
         response = requests.get(current_url)
 
@@ -35,7 +33,7 @@ for studiengang in studiengang_list:
             # JSON-Daten aus der Antwort extrahieren
             json_data = response.json()
 
-            conn = sqlite3.connect('Studytrackr.db') 
+            conn = sqlite3.connect('Studytrackr.db')
             cursor = conn.cursor()
 
             # Wenn die Daten in Form einer Liste zurückkommen
@@ -44,9 +42,10 @@ for studiengang in studiengang_list:
                     if 'value' in entry and 'text' in entry:
                         value = entry['value']
                         text = entry['text']
-                        #Überprüfung und Wertzuweisung für degree
-                        new_degree = replace_degree(text)
-                        
+
+                        # Überprüfung und Wertzuweisung für degree und etc_total
+                        new_degree, new_etc_total = replace_degree(text)
+
                         insert_query = '''
                             INSERT INTO Course_of_study (
                                 course_of_study_id, user_id, module_id, university_id,
@@ -55,9 +54,9 @@ for studiengang in studiengang_list:
                             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                         '''
                         # Daten einfügen, einschließlich module_id und dem überprüften degree
-                        cursor.execute(insert_query,(
+                        cursor.execute(insert_query, (
                             value, user_id, module_id, university_id,
-                            course_of_study_id_parent, text, new_degree, etc_total, number_modules_value
+                            course_of_study_id_parent, text, new_degree, new_etc_total, number_modules_value
                         ))
 
                         print(f"Eingefügt: ID: {value}, Studiengang: {text}")
