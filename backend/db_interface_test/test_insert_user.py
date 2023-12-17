@@ -14,7 +14,7 @@ sys.path.append(db_interface_path)
 user_data = [
              (1, 1, 1, 1, 'Max', 'Mustermann', 'Male', 1, 0, 'hash1', 'microsoft', 'microsoft@microsoft.com'),
              (2, 2, 2, 2, 'Anna', 'Schmidt', 'Female', 1, 0, 'hash2', 'facebook', 'facebook@facebook.com'),
-             #(3, 2, 2, 2, 'THM', 'GI', 'Female', 1, 0, 'hash3', 'google', 'google@google.com')
+             (3, 2, 2, 2, 'THM', 'GI', 'Female', 1, 0, 'hash3', 'google', 'google@google.com')
              ]
 
 
