@@ -1,10 +1,8 @@
+#Zugriff auf die Namen von Modulen basierend auf ihren Modulcodes 
 import sqlite3
-import os
 
-def retrieve_module_names(module_codes):
-    # Database path relative to the current working directory of the script
-    db_path = os.path.join('..', 'db', 'Studytrackr.db')  # Adjust the path accordingly
-
+def retrieve_module_names(module_codes, db_path):
+    
     try:
         # Establish connection to the SQLite database
         conn = sqlite3.connect(db_path)
