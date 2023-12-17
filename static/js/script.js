@@ -7,7 +7,7 @@ function showLoginContainer() {
 }
 
 function showRegisterContainer() {
-    
+
     getUrl('/register')
 
     document.getElementById("login-register-buttons").style.display = "none";
@@ -21,25 +21,44 @@ function showLoginForm() {
 }
 
 function submitRegistrationForm(event) {
-    //event.preventDefault();
+    event.preventDefault();
 
     var username = document.getElementById('username').value;
     var email = document.getElementById('email').value;
     var password = document.getElementById('password').value;
     var confirmPassword = document.getElementById('confirmPassword').value;
 
-    if (password !== confirmPassword) {
-        alert('Password and Confirm Password must match.');
-        return;
+    // Check if any input is blank
+    if (username === '' || email === '' || password === '' || confirmPassword === '') {
+        alert('Bitte füllen Sie vor dem Absenden alle Felder aus.');
+    }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert('E-Mail-Adresse ist ungultig.');
+    }
+    // Check if passwords match
+    else if (password !== confirmPassword) {
+        alert('Passwörter stimmen nicht überein.');
+    }
+    // Check if password meets requirements
+    else if (password.length < 8) {
+        alert('Passwort muss mindestens 8 Zeichen lang sein');
+    }
+    else if (!/[A-Z]/.test(password)) {
+        alert('Passwort muss mindestens einen Großbuchstaben enthalten');
+    }
+    else if (!/\d/.test(password)) {
+        alert('Passwort muss mindestens eine Zahl enthalten');
+    }
+    else if (!/[!@#$%^&*()_+{}\[\]:;<>,.?~\\/-]/.test(password)) {
+        alert('Passwort muss mindestens ein Symbol enthalten');
     }
 
-    // Logic goes here
-    console.log('Username:', username);
-    console.log('Password:', password);
-    console.log('Email:', email);
-
-    document.getElementById('registrationForm').reset();
+    // All checks passed
+    else {
+        document.querySelector('form').submit();
+    }
 }
+
 
 async function getUrl(url) {
     try {

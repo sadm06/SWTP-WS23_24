@@ -146,4 +146,14 @@ body {
         left: 10%;
         right: 5%;
     }
+
+    #loginContainer {
+        left: 10%;
+        right: 5%;
+    }
+    
+    #registerContainer {
+        left: 10%;
+        right: 5%;
+    }
 }

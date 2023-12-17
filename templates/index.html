@@ -83,13 +83,15 @@
             <!-- 
                 TODO: -to check if input is blank
                       -to check whether password meets the requirements
-                      
+                TODO finished, all scripts are written in script.js
             -->
+
             <form action="{{url_for('submit')}}" method="POST">
                 <!-- Register form fields go here -->
                 <div class="mb-3">
                     <label for="inputUsername" class="form-label">Benutzername</label>
-                    <input type="username" class="form-control" id="username" name="username" aria-describedby="inputUsername">
+                    <input type="username" class="form-control" id="username" name="username"
+                        aria-describedby="inputUsername">
                 </div>
                 <div class="mb-3">
                     <label for="inputEmail" class="form-label">E-Mail-Adresse</label>
@@ -104,7 +106,8 @@
                     <label for="confirmPassword" class="form-label">bestätige das Passwort</label>
                     <input type="password" class="form-control" id="confirmPassword" name="confirmPassword">
                 </div>
-                <button type="submit" class="btn btn-primary" onclick="submitRegistrationForm(event)">Registrieren</button>
+                <button type="submit" class="btn btn-primary"
+                    onclick="submitRegistrationForm(event)">Registrieren</button>
                 <a href="#" onclick="showLoginForm()">Zurück zum Login</a>
         </div>
 
