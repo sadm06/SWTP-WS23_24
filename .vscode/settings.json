@@ -5,6 +5,7 @@
         "./backend/db_interface",
         "./backend/logic",
         "./backend/logic",
-        "./backend/logic/password"
+        "./backend/logic/password",
+        "./backend/db"
     ]
 }
