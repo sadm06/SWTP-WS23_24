@@ -38,7 +38,10 @@ def login():
   
 # register.html
 # TODO: from @william
-#       1) user insert
+#       1) user insert -> insert_users(user_data, db_path) 
+#                        userdata: user_id, studyPlan_id, course_of_study, module,
+#                        name, first_name, gender, bachelor_flag, master_flag, pass_hash 
+#                        *in this order see test_insert_user.py
 #       2) get user_id   
 @app.route('/register', methods=['POST', 'GET']) 
 def register(): 
