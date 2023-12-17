@@ -1,5 +1,5 @@
 import sys, os
-from flask import Flask, request, render_template, url_for, redirect
+from flask import Flask, request, render_template, url_for, redirect, jsonify
 
 # actual sys-directory
 basedir = os.getcwd()
@@ -25,36 +25,42 @@ from backend.logic.password.pass_hash import hash_password
 app = Flask(__name__)
 
 # index.html
-@app.route("/") 
+@app.route('/') 
 def index():
+    print('/home')
     return render_template('index.html') 
 
 # login.html
 # TODO: from @jane login.html 
-@app.route("/login") 
+@app.route('/login') 
 def login(): 
-    
+    print('/login')
     return render_template('index.html') 
-  
+
+
+@app.route('/register')
+def register():
+    print('/register')
+    return render_template('index.html') 
+
 # register.html
 # TODO: from @william
 #       1) user insert
 #       2) get user_id   
-@app.route('/register', methods=['POST', 'GET']) 
-def register(): 
+@app.route('/submit', methods=['POST', 'GET']) 
+def submit(): 
     if request.method == 'POST':
-        username = request.form['username']
-        password = request.form['password']
-        email = request.form['email']
+        username = request.form.get('username')
+        password = request.form.get('password')
+        email = request.form.get('email')
 
-        print(password)
         hashed_pass = hash_password(password=password)
         print(hashed_pass)
-        #db_path???
         print(db_path)
         insert_user_password(hashed_pass, 10, 1,db_path)
-        #return redirect(url_for('login'))
-    
+
+        return redirect(url_for('login'))
+        
     return render_template("index.html")
 
   
