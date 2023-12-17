@@ -3,6 +3,9 @@ import os
 
 basedir = os.getcwd()
 
+# db path
+db_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db', 'Studytrackr.db'))
+
 # Pfad zum `interface`-Verzeichnis hinzufügen
 db_inter_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db_interface'))
 sys.path.append(db_inter_path)
@@ -21,4 +24,4 @@ pass_hash =  Passwort
 user_id = 3
 valid_flag = 1
 
-insert_user_password(pass_hash, user_id, valid_flag)
+insert_user_password(pass_hash, user_id, valid_flag, db_path)
