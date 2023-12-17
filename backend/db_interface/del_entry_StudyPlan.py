@@ -6,9 +6,9 @@
 import sqlite3
 import os
 
-def delete_from_studyplan(studyPlan_id):
-    db_path = os.path.join('..', 'db', 'Studytrackr.db')
-
+def delete_from_studyplan(studyPlan_id,db_path):
+   
+    connection = None  # Initialisiere connection außerhalb des try-Blocks
     try:
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()

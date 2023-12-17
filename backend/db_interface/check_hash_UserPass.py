@@ -3,7 +3,6 @@
 # Es handelt sich um eine grundlegende Funktion zur Überprüfung von Passwörtern in einer SQLite-Datenbank.
 
 import sqlite3
-import os
 import hashlib
 from datetime import date
 

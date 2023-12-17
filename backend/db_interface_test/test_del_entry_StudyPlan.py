@@ -1,9 +1,15 @@
 import sys
 import os
 
-# Pfadeinstellungen anpassen
-module_path = os.path.abspath(os.path.join('..', 'db_interface'))  # Passe den Pfad entsprechend an
-sys.path.append(module_path)
+# actual sys-directory
+basedir = os.getcwd()
+
+# db path
+db_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db', 'Studytrackr.db'))
+
+# db interface path
+db_interface_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db_interface'))
+sys.path.append(db_interface_path)
 
 from del_entry_StudyPlan import delete_from_studyplan
 
@@ -11,5 +17,5 @@ from del_entry_StudyPlan import delete_from_studyplan
 studyPlan_id = '1'
 
 # Aufruf der Funktion delete_from_studyplan mit der entsprechenden entry_id
-delete_from_studyplan(studyPlan_id)
+delete_from_studyplan(studyPlan_id, db_path)
  
