@@ -1,6 +1,14 @@
 import sys
 import os
 
+# actual sys-directory
+basedir = os.getcwd()
+
+# db path
+db_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db', 'Studytrackr.db'))
+
+# db interface path
+
 # Pfadeinstellungen anpassen
 module_path = os.path.abspath(os.path.join('..', 'db_interface'))  
 sys.path.append(module_path)
@@ -18,4 +26,4 @@ grade_id = 1
 is_theoretical = 0  # Beispielwert für is_theoretical (Integer erstzt Boolean)
 number_of_plan = 1
 # Aufruf der Funktion mit den Beispielwerten
-insert_into_studyplan(module_id, course_of_study_id, user_id, grade_id, is_theoretical, number_of_plan)
+insert_into_studyplan(module_id, course_of_study_id, user_id, grade_id, is_theoretical, number_of_plan, db_path)

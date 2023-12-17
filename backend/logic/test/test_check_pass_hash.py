@@ -9,7 +9,6 @@ db_path = os.path.abspath(os.path.join(basedir, os.pardir, os.pardir, 'db', 'Stu
 # actual sys-directory
 
 # interface path
-
 db_interface_path = os.path.abspath(os.path.join(basedir,os.pardir, os.pardir, 'db_interface'))
 sys.path.append(db_interface_path)
 

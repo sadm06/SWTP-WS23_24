@@ -11,7 +11,7 @@ from datetime import date
 basedir = os.getcwd()
 
 # db path
-db_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db', 'Studytrackr.db'))
+#db_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db', 'Studytrackr.db'))
 
 def check_user_password(password, user_id, db_path):
     

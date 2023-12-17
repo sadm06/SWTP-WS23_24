@@ -1,8 +1,15 @@
 import sqlite3
 import os
 
-def insert_into_studyplan(module_id, course_of_study_id, user_id, grade_id, is_theoretical, number_of_plan):
-    db_path = os.path.join('..', 'db', 'Studytrackr.db')
+# actual sys-directory
+#basedir = os.getcwd()
+
+# db path
+#db_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db', 'Studytrackr.db'))
+
+
+def insert_into_studyplan(module_id, course_of_study_id, user_id, grade_id, is_theoretical, number_of_plan, db_path):
+    #db_path = os.path.join('..', 'db', 'Studytrackr.db')
 
     try:
         conn = sqlite3.connect(db_path)
