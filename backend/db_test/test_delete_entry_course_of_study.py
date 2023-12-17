@@ -13,6 +13,6 @@ sys.path.append(db_func_path)
 
 from delete_entry_course_of_study import delete_course_by_value
 
-value_to_delete = 11  #Wert, den man löschen möchte
+value_to_delete = 456  #Wert, den man löschen möchte
 
 delete_course_by_value(value_to_delete, db_path)

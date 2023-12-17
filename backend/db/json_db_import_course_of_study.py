@@ -8,9 +8,17 @@ user_id = 1 ### for testing
 module_id = 1 ### for testing
 university_id = 1 ## for testing
 course_of_study_id_parent = 1 ### for testing
-degree = 'Bachelor of Science'### for testing
+#degree = 'Bachelor of Science'### for testing
 etc_total = 180 ### for testing
 number_modules_value = 10 ### for testing 
+
+def replace_degree(degree_text):
+    if 'B.Sc.' in degree_text:
+        return 'Bachelor of Science'
+    elif 'M.Sc.' in degree_text:
+        return 'Master of Science'
+    else:
+        return 'None'
 
 # Liste von verschiedenen Werten für den Parameter "studiengang"
 studiengang_list = [1]  # Hier kann man die verschiedenen Module von Studiengängen hinzufügen
@@ -36,20 +44,21 @@ for studiengang in studiengang_list:
                     if 'value' in entry and 'text' in entry:
                         value = entry['value']
                         text = entry['text']
+                        #Überprüfung und Wertzuweisung für degree
+                        new_degree = replace_degree(text)
                         
                         insert_query = '''
-                INSERT INTO Course_of_study (
-                    course_of_study_id, user_id, module_id, university_id,
-                    course_of_study_id_parent, name, degree, etc_total, number_modules
-                )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-            '''
-                        # Daten einfügen, einschließlich module_id
+                            INSERT INTO Course_of_study (
+                                course_of_study_id, user_id, module_id, university_id,
+                                course_of_study_id_parent, name, degree, etc_total, number_modules
+                            )
+                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        '''
+                        # Daten einfügen, einschließlich module_id und dem überprüften degree
                         cursor.execute(insert_query,(
-                    value, user_id, module_id, university_id,
-                    course_of_study_id_parent, text, degree,etc_total, number_modules_value
-                )
-            )
+                            value, user_id, module_id, university_id,
+                            course_of_study_id_parent, text, new_degree, etc_total, number_modules_value
+                        ))
 
                         print(f"Eingefügt: ID: {value}, Studiengang: {text}")
 

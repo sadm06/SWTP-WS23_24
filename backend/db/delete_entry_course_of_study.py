@@ -11,10 +11,13 @@ def delete_course_by_value(value, db_path):
         '''
 
         cursor.execute(delete_query, (value,))
-        conn.commit()
+        if cursor.rowcount == 0:  # Überprüfen, ob ein Datensatz gelöscht wurde
+            print(f"Datensatz mit course_of_study_id {value} existiert nicht und konnte nicht gelöscht werden.")
+        else:
+            conn.commit()
+            print(f"Daten mit course_of_study_id {value} wurden erfolgreich gelöscht.")
+
         conn.close()
-        
-        print(f"Daten mit course_of_study_id {value} wurden erfolgreich gelöscht.")
 
     except sqlite3.Error as e:
         print(f"Fehler beim Löschen der Daten: {e}")
