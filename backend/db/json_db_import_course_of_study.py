@@ -8,7 +8,7 @@ user_id = 1  # für Tests
 module_id = 1  # für Tests
 university_id = 1  # für Tests
 course_of_study_id_parent = 1  # für Tests
-number_modules_value = 10  # für Tests
+number_modules_value = 30  # für Tests
 
 def replace_degree(degree_text):
     if 'B.Sc.' in degree_text:
