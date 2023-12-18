@@ -1,7 +1,7 @@
 import sys, os
 from flask import Flask, request, render_template, url_for, redirect, jsonify
 
-from backend.logic.create_user_account import create_account
+from backend.logic.test.create_user_account import create_account
 
 app = Flask(__name__)
 
