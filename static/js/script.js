@@ -22,7 +22,7 @@ function showLoginForm() {
 
 function submitRegistrationForm(event) {
     event.preventDefault();
-
+ 
     var username = document.getElementById('username').value;
     var email = document.getElementById('email').value;
     var password = document.getElementById('password').value;
@@ -56,7 +56,24 @@ function submitRegistrationForm(event) {
         alert('Passwort darf die maximale Länge von 200 Zeichen nicht überschreitet');
     }
     // All checks passed
+    
     else {
+        const form = document.getElementById('regForm');
+        const formData = new FormData(form);
+
+        fetch('/submit', { 
+            method: 'POST', 
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            console.log(data);
+                // Optionally, update the UI or perform additional actions based on the server response
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        }); 
+
         document.querySelector('form').submit();
     }
 }
