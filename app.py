@@ -1,7 +1,9 @@
 import sys, os
 from flask import Flask, request, render_template, url_for, redirect, jsonify
 
-from backend.logic.test.create_user_account import create_account
+#from backend.logic.test.create_user_account import create_account
+
+import backend.logic.create_user_account as cac
 
 # actual sys-directory
 basedir = os.getcwd()
@@ -15,8 +17,8 @@ db_interface_path = os.path.abspath(os.path.join(basedir, 'backend', 'db_interfa
 #Password_Functions Directory
 password_path = os.path.abspath(os.path.join(basedir, 'backend', 'logic', 'password'))
 
-sys.path.append(db_interface_path)
-sys.path.append(password_path)
+#sys.path.append(db_interface_path)
+#sys.path.append(password_path)
 
 '''
 from insert_user import insert_users
@@ -54,17 +56,17 @@ def register():
 #                         (in that order) see also test_insert_user.py  
 #      
 #       2) get user_id  -> user_id = get_user_id_by_first_name(first_name, db_path) 
-@app.route('/submit', methods=['POST', 'GET']) 
-def submit(): 
+@app.route('/submit', methods=['POST']) 
+def submit():
     if request.method == 'POST':
 
-        user_data = dict(request.form)
+        form_data = request.form.to_dict()       
+        print(form_data) 
+        cac.create_account(form_data)
+        return jsonify({'message': 'Form data received successfully'}) 
 
-        create_account(user_data, db_path)
-
-        return redirect(url_for('login'))
         
-    return render_template("index.html")
+    
 
   
 if __name__ == '__main__':
