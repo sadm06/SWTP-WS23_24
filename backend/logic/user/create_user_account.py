@@ -37,7 +37,7 @@ def create_account(user_data):
     hashed_pass = ph.hash_password(password)
     print(hashed_pass)
     
-    user_info = [(1000,4,454,57,last_name,first_name,gender,1,0,hashed_pass,username,email)]
+    user_info = [(1001,5,455,58,last_name,first_name,gender,1,0,hashed_pass,username,email)]
     print(user_info)
     iu.insert_users(user_info, db_path)
     
