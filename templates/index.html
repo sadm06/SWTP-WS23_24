@@ -99,7 +99,7 @@
             <!-- TODO #2: Configure form action for sending data to database -->
 
             <div class="scrollable-container">
-                <form action="{{url_for('submit')}}" method="POST">
+                <form action="{{ url_for('submit') }}" method="POST">
                     <!-- Register form fields go here -->
                     <div class="mb-3">
                         <label for="name" class="form-label">Name:</label>
@@ -115,6 +115,13 @@
                             <option value="male">Männlich</option>
                             <option value="female">Weiblich</option>
                             <option value="other">Andere</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="diploma" class="form-label">Abschluss:</label>
+                        <select id="diploma" class="form-control" name="diploma">
+                            <option value="bachelor">Bachelor</option>
+                            <option value="master">Master</option>
                         </select>
                     </div>
                     <div class="mb-3">
