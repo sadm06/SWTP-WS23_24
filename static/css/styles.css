@@ -97,12 +97,19 @@ body {
     text-align: center;
 }
 
+.scrollable-container {
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 15px;
+}
+
+
 #loginContainer {
     display: none;
     position: absolute;
-    top: 25%;
+    top: 27%;
     bottom: 30%;
-    left: 40%;
+    left: 50%;
 }
 
 #registerContainer {

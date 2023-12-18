@@ -52,7 +52,9 @@ function submitRegistrationForm(event) {
     else if (!/[!@#$%^&*()_+{}\[\]:;<>,.?~\\/-]/.test(password)) {
         alert('Passwort muss mindestens ein Symbol enthalten');
     }
-
+    else if (password.length > 200) {
+        alert('Passwort darf die maximale Länge von 200 Zeichen nicht überschreitet');
+    }
     // All checks passed
     else {
         document.querySelector('form').submit();
