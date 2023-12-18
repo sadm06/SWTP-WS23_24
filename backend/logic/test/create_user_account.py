@@ -10,13 +10,11 @@ basedir = os.getcwd()
 db_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db', 'Studytrackr.db'))
 
 # interface path
-db_interface_path = os.path.abspath(os.path.join(basedir,os.pardir, 'db_interface'))
+db_interface_path = os.path.abspath(os.path.join(basedir,os.pardir,os.pardir, 'db_interface'))
 sys.path.append(db_interface_path)
 
 #Password_Functions Directory
-password_path = os.path.abspath(os.path.join(basedir, 'password'))
-
-sys.path.append(db_interface_path)
+password_path = os.path.abspath(os.path.join(basedir,os.pardir, 'password'))
 sys.path.append(password_path)
 
 from insert_user import insert_users
