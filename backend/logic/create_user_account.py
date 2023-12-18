@@ -1,4 +1,8 @@
 import sys, os
+import backend.db_interface.insert_user as iu
+import backend.db_interface.insert_User_pass as iup
+import backend.logic.password.pass_hash as ph
+import backend.db_interface.get_user_id as guid
 
 SUCCESS = 0
 ERROR = -1
@@ -7,24 +11,8 @@ ERROR = -1
 basedir = os.getcwd()
 
 # DB Directory
-db_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db', 'Studytrackr.db'))
+db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 
-#DB_Interface Directory
-db_interface_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db_interface'))
-
-#Password_Functions Directory
-password_path = os.path.abspath(os.path.join(basedir, 'password'))
-
-'''
-sys.path.append(db_interface_path)
-sys.path.append(password_path)
-
-
-from insert_user import insert_users
-from get_user_id import get_user_id_by_first_name
-from insert_User_pass import insert_user_password
-from pass_hash import hash_password
-'''
 # TODO: from @william
 #       user_id, studyPlan_id, module, pass_hash
 #       success_code from functions
@@ -33,7 +21,7 @@ from pass_hash import hash_password
 #       from @jane
 #       bacholar_flag, master_flag
 
-def create_account(user_data, db_path):
+def create_account(user_data):
 
     first_name = user_data['name']
     last_name = user_data['vorname']
@@ -43,15 +31,19 @@ def create_account(user_data, db_path):
     password = user_data['password']
     email = user_data['email']
 
-    hashed_pass = hash_password(password)
+    print(basedir)
+    print(db_path)
+    print(user_data)
+    hashed_pass = ph.hash_password(password)
+    print(hashed_pass)
     
-    user_info = list(user_id,999,study_course,453,last_name,first_name,gender,1,0,hashed_pass,username,email)
-
-    insert_users(user_info, db_path)
+    user_info = [(999,3,453,56,last_name,first_name,gender,1,0,hashed_pass,username,email)]
+    print(user_info)
+    iu.insert_users(user_info, db_path)
     
-    user_id = get_user_id_by_first_name(username, db_path)
-
-    insert_user_password(hashed_pass, user_id, 88, db_path)
+    user_id = guid.get_user_id_by_first_name(username, db_path)
+    print(user_id)
+    iup.insert_user_password(hashed_pass, user_id, 88, db_path)
 
     return SUCCESS
 
