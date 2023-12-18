@@ -15,15 +15,16 @@ db_interface_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db_interfa
 #Password_Functions Directory
 password_path = os.path.abspath(os.path.join(basedir, 'password'))
 
+'''
 sys.path.append(db_interface_path)
 sys.path.append(password_path)
+
 
 from insert_user import insert_users
 from get_user_id import get_user_id_by_first_name
 from insert_User_pass import insert_user_password
 from pass_hash import hash_password
-
-
+'''
 # TODO: from @william
 #       user_id, studyPlan_id, module, pass_hash
 #       success_code from functions
@@ -32,7 +33,7 @@ from pass_hash import hash_password
 #       from @jane
 #       bacholar_flag, master_flag
 
-def create_account(user_data):
+def create_account(user_data, db_path):
 
     first_name = user_data['name']
     last_name = user_data['vorname']
@@ -44,13 +45,13 @@ def create_account(user_data):
 
     hashed_pass = hash_password(password)
     
-    user_info = list(user_id,studyPlan_id,study_course,module,last_name,first_name,gender,bachelor_flag,master_flag,hashed_pass,username,email)
+    user_info = list(user_id,999,study_course,453,last_name,first_name,gender,1,0,hashed_pass,username,email)
 
     insert_users(user_info, db_path)
     
-    user_id = get_user_id_by_first_name(first_name, db_path)
+    user_id = get_user_id_by_first_name(username, db_path)
 
-    insert_user_password(hashed_pass, user_id, 1, db_path)
+    insert_user_password(hashed_pass, user_id, 88, db_path)
 
     return SUCCESS
 
