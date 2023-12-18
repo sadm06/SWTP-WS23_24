@@ -1,26 +1,7 @@
 import sys, os
 from flask import Flask, request, render_template, url_for, redirect, jsonify
 
-# actual sys-directory
-basedir = os.getcwd()
-
-# DB Directory
-db_path = os.path.abspath(os.path.join(basedir, 'backend', 'db', 'Studytrackr.db'))
-
-#DB_Interface Directory
-db_interface_path = os.path.abspath(os.path.join(basedir, 'backend', 'db_interface'))
-
-#Directory for Password_Functions
-password_path = os.path.abspath(os.path.join(basedir, 'backend', 'logic', 'password'))
-
-#sys.path.append(db_interface_path)
-#sys.path.append(password_path)
-
-#from insert_User_pass import insert_user_password
-#from pass_hash import hash_password
-
-from backend.db_interface.insert_User_pass import insert_user_password
-from backend.logic.password.pass_hash import hash_password
+from backend.logic.create_user_account import create_account
 
 app = Flask(__name__)
 
@@ -55,14 +36,10 @@ def register():
 @app.route('/submit', methods=['POST', 'GET']) 
 def submit(): 
     if request.method == 'POST':
-        username = request.form.get('username')
-        password = request.form.get('password')
-        email = request.form.get('email')
 
-        hashed_pass = hash_password(password=password)
-        print(hashed_pass)
-        print(db_path)
-        insert_user_password(hashed_pass, 10, 1,db_path)
+        user_data = dict(request.form)
+
+        create_account(user_data)
 
         return redirect(url_for('login'))
         
