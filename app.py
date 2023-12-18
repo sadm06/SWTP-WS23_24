@@ -3,6 +3,27 @@ from flask import Flask, request, render_template, url_for, redirect, jsonify
 
 from backend.logic.test.create_user_account import create_account
 
+# actual sys-directory
+basedir = os.getcwd()
+
+# DB Directory
+db_path = os.path.abspath(os.path.join(basedir, 'backend', 'db', 'Studytrackr.db'))
+
+#DB_Interface Directory
+db_interface_path = os.path.abspath(os.path.join(basedir, 'backend', 'db_interface'))
+
+#Password_Functions Directory
+password_path = os.path.abspath(os.path.join(basedir, 'backend', 'logic', 'password'))
+
+sys.path.append(db_interface_path)
+sys.path.append(password_path)
+
+'''
+from insert_user import insert_users
+from get_user_id import get_user_id_by_first_name
+from insert_User_pass import insert_user_password
+from pass_hash import hash_password
+'''
 app = Flask(__name__)
 
 # index.html
@@ -39,7 +60,7 @@ def submit():
 
         user_data = dict(request.form)
 
-        create_account(user_data)
+        create_account(user_data, db_path)
 
         return redirect(url_for('login'))
         
