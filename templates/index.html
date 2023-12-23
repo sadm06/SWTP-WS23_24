@@ -80,7 +80,8 @@
                     <label for="passwordlogin" class="form-label">Passwort</label>
                     <input type="passwordlogin" class="form-control" id="passwordlogin" name="passwordlogin">
                 </div>
-                <button type="submit" class="btn btn-primary" onclick="">Anmelden</button>
+                <button type="submit" class="btn btn-primary" onclick="" id="logButton">Anmelden</button>
+                <!-- TODO: css bug here, margin top/bottom not working -->
                 <a href="#" onclick="showLoginForm()">Zurück zum Start</a>
             </form>
         </div>
@@ -102,15 +103,15 @@
                 <form id="regForm">
                     <!-- Register form fields go here -->
                     <div class="mb-3">
-                        <label for="name" class="form-label">Name:</label>
+                        <label for="name" class="form-label">Name</label>
                         <input type="text" class="form-control" id="name" name="name">
                     </div>
                     <div class="mb-3">
-                        <label for="vorname" class="form-label">Vorname:</label>
+                        <label for="vorname" class="form-label">Vorname</label>
                         <input type="text" class="form-control" id="vorname" name="vorname">
                     </div>
                     <div class="mb-3">
-                        <label for="gender" class="form-label">Geschlecht:</label>
+                        <label for="gender" class="form-label">Geschlecht</label>
                         <select id="gender" class="form-control" name="gender">
                             <option value="male">Männlich</option>
                             <option value="female">Weiblich</option>
@@ -118,14 +119,14 @@
                         </select>
                     </div>
                     <div class="mb-3">
-                        <label for="diploma" class="form-label">Abschluss:</label>
+                        <label for="diploma" class="form-label">Abschluss</label>
                         <select id="diploma" class="form-control" name="diploma">
                             <option value="bachelor">Bachelor</option>
                             <option value="master">Master</option>
                         </select>
                     </div>
                     <div class="mb-3">
-                        <label for="studiengang" class="form-label">Studiengang:</label>
+                        <label for="studiengang" class="form-label">Studiengang</label>
                         <input type="text" class="form-control" id="studiengang" name="studiengang">
                     </div>
                     <div class="mb-3">
@@ -148,9 +149,10 @@
                         <input type="password" class="form-control" id="confirmPassword" name="confirmPassword">
                     </div>
             </div>
-            <button type="submit" class="btn btn-primary" onclick="submitRegistrationForm(event)">Registrieren</button>
+            <button type="submit" class="btn btn-primary" onclick="submitRegistrationForm(event)"
+                id="regButton">Registrieren</button>
+            <!-- TODO: css bug here, margin top/bottom not working -->
             <a href="#" onclick="showLoginForm()">Zurück zum Start</a>
-
         </div>
 
     </div>

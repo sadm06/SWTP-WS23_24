@@ -33,6 +33,14 @@ body {
     right: 10px;
 }
 
+.fa-angle-left {
+    position: absolute;
+    cursor: pointer;
+    font-size: 24px;
+    top: 118px;
+    left: 26em;
+}
+
 .container {
     position: relative;
     height: 100vh;
@@ -65,6 +73,24 @@ body {
     right: 10px;
     color: #2c2e43;
     text-decoration: none;
+}
+
+#logButton {
+    margin-top: 15px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    background-color: #99BDA7;
+    color: #3A7F55;
+    border: 0px;
+}
+
+#regButton {
+    margin-top: 15px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    background-color: #99BDA7;
+    color: #3A7F55;
+    border: 0px;
 }
 
 .login-register-buttons {
@@ -103,6 +129,17 @@ body {
     padding: 15px;
 }
 
+.mb-3 {
+    position: relative;
+}
+
+.form-control {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    background-color: #d5a385;
+    border: 1px solid #ccc;
+}
 
 #loginContainer {
     display: none;
@@ -112,12 +149,34 @@ body {
     left: 50%;
 }
 
+#loginContainer h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+}
+
+#loginContainer a {
+    text-decoration: none;
+    margin-left: 10px;
+    margin-top: 20px;
+}
+
 #registerContainer {
     display: none;
     position: absolute;
-    top: 18%;
+    top: 15%;
     bottom: 30%;
     left: 50%;
+}
+
+#registerContainer h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+}
+
+#registerContainer a {
+    text-decoration: none;
+    margin-left: 10px;
+    margin-top: 20px;
 }
 
 /* @keyframes swerveLogo {
@@ -158,7 +217,7 @@ body {
         left: 10%;
         right: 5%;
     }
-    
+
     #registerContainer {
         left: 10%;
         right: 5%;
