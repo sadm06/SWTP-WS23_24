@@ -154,12 +154,6 @@ body {
     font-weight: 600;
 }
 
-#loginContainer a {
-    text-decoration: none;
-    margin-left: 10px;
-    margin-top: 20px;
-}
-
 #registerContainer {
     display: none;
     position: absolute;
@@ -173,10 +167,15 @@ body {
     font-weight: 600;
 }
 
-#registerContainer a {
+/* make hover version */
+#loginContainer p,
+#registerContainer p {
+    display: inline-block;
+    vertical-align: middle;
     text-decoration: none;
     margin-left: 10px;
-    margin-top: 20px;
+    margin-top: 30px;
+    cursor: pointer;
 }
 
 /* @keyframes swerveLogo {
