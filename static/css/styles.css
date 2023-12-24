@@ -121,6 +121,16 @@ body {
     font-weight: 400;
     font-size: 15px;
     text-align: center;
+    cursor: pointer;
+}
+
+.login-register #buttons a {
+    text-decoration: none;
+    color: #618bb2;
+}
+
+.login-register #buttons a:hover {
+    color: #aacfdb;
 }
 
 .scrollable-container {
@@ -174,8 +184,22 @@ body {
     vertical-align: middle;
     text-decoration: none;
     margin-left: 10px;
-    margin-top: 30px;
+    margin-top: 31px;
     cursor: pointer;
+    color: #618bb2;
+}
+
+#loginContainer p:hover,
+#registerContainer p:hover {
+    color: #aacfdb;
+}
+
+.form-control-with-icon {
+    position: relative;
+}
+
+.form-control-with-icon input {
+    padding-right: 40px;
 }
 
 /* @keyframes swerveLogo {
