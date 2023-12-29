@@ -20,6 +20,12 @@ function showLoginForm() {
     document.getElementById("login-register-buttons").style.display = "block";
 }
 
+function showSuccessRegisterContainer() {
+    document.getElementById("login-register-buttons").style.display = "none";
+    document.getElementById("registerContainer").style.display = "none";
+    document.getElementById("successRegisterContainer").style.display = "block";
+}
+
 function togglePasswordVisibility(inputId) {
     const passwordInput = document.getElementById(inputId);
     const icon = passwordInput.nextElementSibling;
@@ -83,7 +89,10 @@ function submitRegistrationForm(event) {
             .then(response => response.json())
             .then(data => {
                 console.log(data);
+                
                 // Optionally, update the UI or perform additional actions based on the server response
+                // Doesn't work yet
+                showSuccessRegisterContainer();
             })
             .catch(error => {
                 console.error('Error:', error);

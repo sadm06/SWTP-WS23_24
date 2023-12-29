@@ -177,6 +177,10 @@ body {
     font-weight: 600;
 }
 
+#successRegisterContainer {
+    display: none;
+}
+
 /* make hover version */
 #loginContainer p,
 #registerContainer p {
