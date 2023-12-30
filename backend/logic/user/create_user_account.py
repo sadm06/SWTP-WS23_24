@@ -1,11 +1,10 @@
-import sys, os
+import os
 import backend.db_interface.insert_user as iu
 import backend.db_interface.insert_User_pass as iup
 import backend.logic.password.pass_hash as ph
 import backend.db_interface.get_user_id as guid
 
-SUCCESS = 0
-ERROR = -1
+import backend.logic.constants as const
 
 # actual sys-directory
 basedir = os.getcwd()
@@ -13,8 +12,10 @@ basedir = os.getcwd()
 # DB Directory
 db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 
+# the data, that is submitted from register form, is inserted in db with db_interface modules 
+
 # TODO: from @william
-#       user_id, studyPlan_id, module, pass_hash
+#       user_id, studyPlan_id, module??, pass_hash
 #       success_code from functions
 #       insert_user return user_id
 #       user_id automatic
@@ -23,13 +24,18 @@ db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 
 def create_account(user_data):
 
+    bachelor = 1
+    master = 0
     first_name = user_data['name']
     last_name = user_data['vorname']
     gender = user_data['gender']
-    study_course = user_data['studiengang']
+    #study_course_id = get_study_course_id(user_data['studiengang'])
     username = user_data['username']
     password = user_data['password']
     email = user_data['email']
+    if(user_data['diploma'] == 'master'):
+        master = 1
+        bachelor = 0
 
     print(basedir)
     print(db_path)
@@ -37,7 +43,7 @@ def create_account(user_data):
     hashed_pass = ph.hash_password(password)
     print(hashed_pass)
     
-    user_info = [(1001,5,455,58,last_name,first_name,gender,1,0,hashed_pass,username,email)]
+    user_info = [(1001,5,455,58,last_name,first_name,gender,bachelor,master,hashed_pass,username,email)]
     print(user_info)
     iu.insert_users(user_info, db_path)
     
@@ -45,7 +51,7 @@ def create_account(user_data):
     print(user_id)
     iup.insert_user_password(hashed_pass, user_id, 1, db_path)
 
-    return SUCCESS
+    return const.DB_INSERT_SUCCESS
 
 
 
