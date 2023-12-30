@@ -1,6 +1,7 @@
 import sys, os
 from flask import Flask, request, render_template, url_for, redirect, jsonify
 import backend.logic.user.create_user_account as cac
+import backend.logic.constants as const
 
 app = Flask(__name__)
 
@@ -38,8 +39,8 @@ def submit():
 
         form_data = request.form.to_dict()       
         print(form_data) 
-        cac.create_account(form_data)
-        return jsonify({'message': 'Form data received successfully'}) 
+        if(cac.create_account(form_data)==const.DB_INSERT_SUCCESS):
+            return jsonify({'message': 'Form data received successfully'}) 
 
 if __name__ == '__main__':
     app.run(debug=True)
