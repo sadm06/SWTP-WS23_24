@@ -1,0 +1,17 @@
+# constants for return values in functions
+# it increases the readability of code
+
+ERROR = -1
+SUCCESS = 0
+
+DB_INSERT_SUCCESS = 10
+DB_INSERT_ERROR = -10
+DB_DELETE_SUCCESS = 11
+DB_DELETE_ERROR = -11
+
+PASSWORD_MATCH = 60
+PASSWORD_NO_MATCH = -60
+USERNAME_MATCH = 61
+USERNAME_NO_MATCH = -61
+EMAIL_MATCH = 62
+EMAIL_NO_MATCH = -62
