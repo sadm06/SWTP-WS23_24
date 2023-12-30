@@ -23,6 +23,7 @@ def insert_users(user_data, db_path):
         conn.close()
         
         print("Daten erfolgreich eingefügt.")
+        return 1
 
     except sqlite3.Error as e:
         print(f"Fehler beim Einfügen der Daten: {e}")
