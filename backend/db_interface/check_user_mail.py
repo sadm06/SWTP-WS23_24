@@ -1,3 +1,4 @@
+# Diese Funktion überprüft, ob eine bestimmte email in der Datenbanktabelle vorhanden ist. 
 import sqlite3
 
 def check_email_in_user_table(email, db_path):
