@@ -13,10 +13,10 @@ db_interface_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db_interfa
 sys.path.append(db_interface_path)
 
 
-from check_user_mail import check_email_in_user_table
+from check_user_email import check_email_in_user_table
 
 # E-Mail-Adresse, die zu überprüfende E-Mail-Adresse
-email_to_check = 'microssoft@microsoft.com'
+email_to_check = 'microsoft@microsoft.com'
 
 # Aufruf der Funktion
 email_exists = check_email_in_user_table(email_to_check, db_path)
