@@ -20,9 +20,11 @@ def insert_user_password(pass_hash, user_id, valid_flag, db_path):
 
         connection.commit()
         print("Eintrag erfolgreich hinzugefügt.")
+        return 0
 
     except sqlite3.Error as error:
         print("Fehler beim Einfügen des Eintrags:", error)
+        return -2
 
     finally:
         if connection:

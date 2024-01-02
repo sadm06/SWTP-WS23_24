@@ -27,3 +27,4 @@ def insert_users(user_data, db_path):
 
     except sqlite3.Error as e:
         print(f"Fehler beim Einfügen der Daten: {e}")
+        return -2

@@ -31,13 +31,16 @@ def check_user_password(password, user_id, db_path):
 
         if rows:
             print("Eintrag gefunden.")
+            return 0
             # Hier kann noch eine Flag für pass ckeck of Passwort eingefügt werden
         else:
             print("Kein entsprechender Eintrag gefunden.")
+            return -1
                # Hier kann noch eine Flag für faild ckeck of Passwort eingefügt werden
 
     except sqlite3.Error as error:
         print("Fehler beim Vergleichen der Einträge:", error)
+        return -2
      
     finally:
         if connection:
