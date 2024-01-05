@@ -18,7 +18,7 @@ from insert_User_pass import insert_user_password
 from pass_hash import hash_password
 
 
-# Beispielaufruf der Funktion aus database_operations.py
+# Beispielaufruf
 Passwort = hash_password("test1")
 pass_hash =  Passwort
 user_id = 102

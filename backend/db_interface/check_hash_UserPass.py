@@ -8,7 +8,7 @@ from datetime import date
 
 def check_user_password(password, user_id, db_path):
     
-    #get hash of pass
+    
     # Konvertiere das Passwort in Bytes, bevor es gehasht wird
     password_bytes = password.encode('utf-8')
         
@@ -31,12 +31,14 @@ def check_user_password(password, user_id, db_path):
 
         if rows:
             print("Eintrag gefunden.")
+             #Flag für pass ckeck of Passwort
             return 0
-            # Hier kann noch eine Flag für pass ckeck of Passwort eingefügt werden
+            
         else:
             print("Kein entsprechender Eintrag gefunden.")
+             #Flag für pass ckeck of Passwort
             return -1
-               # Hier kann noch eine Flag für faild ckeck of Passwort eingefügt werden
+             
 
     except sqlite3.Error as error:
         print("Fehler beim Vergleichen der Einträge:", error)

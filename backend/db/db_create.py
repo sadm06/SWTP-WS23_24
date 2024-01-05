@@ -1,3 +1,4 @@
+# Erstellt die Datenbank Studytrackr mit den angegebenen Tabellen
 import sqlite3
 
 # Verbindung zur Datenbank herstellen (oder eine neue erstellen)

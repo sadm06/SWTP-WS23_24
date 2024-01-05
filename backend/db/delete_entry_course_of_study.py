@@ -1,3 +1,4 @@
+# löschen eines Datensatzes der Course_of_study tabelle
 import sqlite3
 
 def delete_course_by_value(value, db_path):

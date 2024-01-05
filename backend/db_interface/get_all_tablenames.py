@@ -8,8 +8,6 @@ def print_tables(db_path):
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
 
-        # Führe hier deine SQL-Abfragen aus oder arbeite mit der Datenbank
-
         # Tabellen anzeigen lassen
         cursor.execute("SELECT name FROM sqlite_master WHERE type='table';")
         tables = cursor.fetchall()

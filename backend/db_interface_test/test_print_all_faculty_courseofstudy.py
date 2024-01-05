@@ -19,6 +19,6 @@ all_courses = find_all_course_names(db_path)
 if all_courses:
     print("Alle Kurse sind:")
     for course in all_courses:
-        print(course[0])  # Zugriff auf das erste Element des Tupels (der Kursname)
+        print(course[0])  # Zugriff auf das erste Element (der Kursname)
 else:
     print("Keine Kurse gefunden.")

@@ -1,3 +1,4 @@
+# gibt alle Modulenamen aus
 import sqlite3
 
 # Verbindung zur SQLite-Datenbank herstellen 

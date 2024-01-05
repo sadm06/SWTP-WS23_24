@@ -1,3 +1,4 @@
+# zählt Anzahl der DB Tabellen und gibt die Zahl aus
 import sqlite3
 
 # Verbindung zur Datenbank herstellen

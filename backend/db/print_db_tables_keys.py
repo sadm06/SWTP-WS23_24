@@ -1,3 +1,4 @@
+# Gibt alle DB Tabellen und ihren Schlüsseln aus
 import sqlite3
 
 # Verbindung zur SQLite-Datenbank herstellen

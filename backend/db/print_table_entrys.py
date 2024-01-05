@@ -1,3 +1,4 @@
+# Gibt alle Einträge aus der Tabelle User aus
 import sqlite3
 
 # Verbindung zur Datenbank herstellen

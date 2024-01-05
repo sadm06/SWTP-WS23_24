@@ -5,9 +5,9 @@ def find_courses_with_degree(db_path):
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
 
-        # Abfrage um Einträge mit dem gesuchten Abschlussgrad zu erhalten
+        # Abfrage um Einträge mit dem Abschlussgrad B.Sc. zu erhalten
         query = "SELECT name FROM Course_of_study WHERE name LIKE ?"
-        cursor.execute(query, ('%(B.Sc.)%',))  # Suche nach "(B.Sc.)" in allen Einträgen
+        cursor.execute(query, ('%(B.Sc.)%',))  
 
         # Alle passenden Einträge für die Spalte 'name' erhalten
         matching_names = cursor.fetchall()

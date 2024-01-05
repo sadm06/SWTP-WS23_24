@@ -11,7 +11,7 @@ db_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db', 'Studytrackr.db
 db_interface_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db_interface'))
 sys.path.append(db_interface_path)
 
-# Annahme: university_data und db_path wurden bereits definiert
+
 university_data = [
     (1, 'Germany', 'Public', 'Wiesenstraße 14 35390 Gießen', 'Technische Hochsule Mittelhessen'),
     (2, 'Germany', 'Public', 'Max-Planck-Straße 6 21502 Geesthacht', 'Fachhochschule Lübeck'),

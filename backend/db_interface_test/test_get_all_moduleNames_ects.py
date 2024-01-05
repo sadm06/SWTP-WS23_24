@@ -16,7 +16,7 @@ from get_all_moduleNames_ects import get_module_info
 # Funktion aufrufen und Ergebnisse erhalten
 module_info = get_module_info(db_path)
 
-# Überprüfen und mit den Werten arbeiten
+
 if module_info:
     for module_name, ects in module_info:
         print(f"{module_name} = {ects} ECTS")

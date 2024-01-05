@@ -1,3 +1,4 @@
+# import json der Einträge in die Course_of_study tabelle
 import requests
 import sqlite3
 

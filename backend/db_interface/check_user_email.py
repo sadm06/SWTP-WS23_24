@@ -18,11 +18,11 @@ def check_email_in_user_table(email, db_path):
 
         if user_data:
             # Die E-Mail-Adresse existiert in der Tabelle
-            print(f"Die E-Mail-Adresse '{email}' existiert in der Tabelle") # eingegebene E-Mail in gescheiften Klammern ausgeben
+            print(f"Die E-Mail-Adresse '{email}' existiert in der Tabelle") 
             return 0  #return True
         else:
             # Die E-Mail-Adresse existiert nicht in der Tabelle
-            print(f"Die E-Mail-Adresse '{email}' existiert nicht in der Tabelle") # eingegebene E-Mail in gescheiften Klammern ausgeben
+            print(f"Die E-Mail-Adresse '{email}' existiert nicht in der Tabelle") 
             return -1  #return False
         
     except sqlite3.Error as e:

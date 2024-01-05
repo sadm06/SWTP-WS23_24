@@ -11,7 +11,7 @@ db_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db', 'Studytrackr.db
 db_interface_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db_interface'))
 sys.path.append(db_interface_path)
 
-# ie Datensätze mit university_id 4, 5 löschen - falls vorhanden 
+# Die Datensätze mit university_id 4, 5 löschen - falls vorhanden 
 university_ids_to_delete = [4,5]
 
 from del_entry_uni import delete_university_by_id

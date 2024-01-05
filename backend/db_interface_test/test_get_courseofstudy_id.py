@@ -11,7 +11,7 @@ db_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db', 'Studytrackr.db
 db_interface_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db_interface'))
 sys.path.append(db_interface_path)
 
-# main.py
+
 from get_courseofstudy_id import get_course_id_by_name
 
 # 'course_name' ist der Name des gesuchten Studiengangs

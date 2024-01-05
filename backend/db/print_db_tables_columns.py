@@ -1,3 +1,4 @@
+# Gibt alle DB Tabellen und ihrer Spalten aus
 import sqlite3
 
 # Verbindung zur SQLite-Datenbank herstellen

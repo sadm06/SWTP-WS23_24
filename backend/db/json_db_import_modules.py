@@ -1,3 +1,5 @@
+# import json der Einträge in die Module tabelle
+
 import requests
 import json
 import sqlite3
