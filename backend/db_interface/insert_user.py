@@ -9,10 +9,10 @@ def insert_users(user_data, db_path):
         # SQL-INSERT-Anweisung für die Tabelle User
         insert_query = '''
             INSERT INTO User (
-                user_id, studyPlan_id, course_of_study, module,
-                name, first_name, gender, bachelor_flag, master_flag, pass_hash,
-                username, user_email
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                course_of_study_id,
+                name, first_name, gender, bachelor_flag,
+                username, user_email, role_id
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         '''
 
         # Daten einfügen

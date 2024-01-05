@@ -12,16 +12,14 @@ db_interface_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db_interfa
 sys.path.append(db_interface_path)
 
 from insert_StudyPlan import insert_into_studyplan
-from get_module_id import retrieve_module_id
 
 # Beispielwerte
-module_codes_list = ['CS1028']
 
-module_id = retrieve_module_id(module_codes_list) #convertiert moduleCode zu moduleID
-course_of_study_id = 1
+module_code = 'CS1028'
 user_id = 1
-grade_id = 1
-is_theoretical = 0  # Beispielwert für is_theoretical (Integer erstzt Boolean)
-number_of_plan = 1
+is_theoretical = 1  # Beispielwert für is_theoretical (Integer erstzt Boolean)
+average_point = 0.0
+average_percentage = 0
+
 # Aufruf der Funktion mit den Beispielwerten
-insert_into_studyplan(module_id, course_of_study_id, user_id, grade_id, is_theoretical, number_of_plan, db_path)
+insert_into_studyplan(user_id, is_theoretical, average_point, average_percentage, db_path)

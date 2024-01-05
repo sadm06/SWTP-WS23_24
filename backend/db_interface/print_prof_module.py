@@ -11,7 +11,7 @@ def get_module_info(module_code_entry, db_path):
         cursor.execute("""
             SELECT module_name, profTitle || ' ' || profForename || ' ' || profSurname 
             FROM Module 
-            WHERE moduleCode = ?
+            WHERE module_code = ?
         """, (module_code_entry,))
 
         rows = cursor.fetchall()

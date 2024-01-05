@@ -11,14 +11,28 @@ db_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db', 'Studytrackr.db
 db_interface_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db_interface'))
 sys.path.append(db_interface_path)
 
+# reihenfolge:
+# course_of_study_id, name, first_name, gender, bachelor_flag, username, user_email, role_id
 user_data = [
-             #(1, 1, 1, 1, 'Max', 'Mustermann', 'Male', 1, 0, 'hash1', 'microsoft', 'microsoft@microsoft.com'),
-             #(2, 2, 2, 2, 'Anna', 'Schmidt', 'Female', 1, 0, 'hash2', 'facebook', 'facebook@facebook.com'),
-             #(3, 2, 2, 2, 'THM', 'GI', 'Female', 1, 0, 'hash3', 'google', 'google@google.com'),
-             (4, 3, 3, 3, 'Max', 'Mustermann', 'Male', 1, 0, 'hash4', 'microsoft', 'microsoft@microsoft.com'),
+             #(1,'Mustermann', 'Max',  'Male', 1, 'microsoft', 'microsoft@microsoft.com', 99)
+             #(1,'Mustermann', 'Max',  'Male', 1, 'google', 'google@google.com', 99)
+             #(1,'Mustermann', 'Max',  'Male', 1, 'googlew', 'google@google.com77', 99)
+             #(1, 'Mustermann', 'Max', 'Male', 1, 'googlew', 'google@google.com77', 99),
+             (1, 'Doe', 'Jane', 'Female', 0, 'jdoe', 'jane@doe.com', 99),
+             (1, 'Smith', 'John', 'Male', 1, 'jsmith', 'john@smith.com', 99),
+             (1, 'Garcia', 'Maria', 'Female', 0, 'mgarcia', 'maria@garcia.com', 99),
+             (1, 'Kim', 'Sung', 'Male', 1, 'skim', 'sung@kim.com', 99),
+             (1, 'Lee', 'Ji Eun', 'Female', 0, 'jilee', 'ji@lee.com', 99),
+             (1, 'Johnson', 'Chris', 'Male', 1, 'cjohnson', 'chris@johnson.com', 99),
+             (1, 'Anderson', 'Emily', 'Female', 0, 'eanderson', 'emily@anderson.com', 99),
+             (1, 'Chen', 'Wei', 'Male', 1, 'wchen', 'wei@chen.com', 99),
+             (1, 'Wang', 'Li', 'Female', 0, 'lwang', 'li@wang.com', 99),
+             (1, 'Gupta', 'Raj', 'Male', 1, 'rgupta', 'raj@gupta.com', 99),
+             (1, 'Khan', 'Aisha', 'Female', 0, 'akhan', 'aisha@khan.com', 99),
+             (1, 'Müller', 'Sophie', 'Female', 0, 'smuller', 'sophie@muller.com', 99)
              ]
 
 
 from insert_user import insert_users
 
-insert_users(user_data, db_path)
+insert_users(user_data, db_path) 

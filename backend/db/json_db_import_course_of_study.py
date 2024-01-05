@@ -4,19 +4,16 @@ import sqlite3
 # Basis-URL für den Abruf der Daten
 base_url = "https://www.thm.de/organizer/?option=com_organizer&view=CategoryOptions&format=json&organizationID=14"
 
-user_id = 1  # für Tests
-module_id = 1  # für Tests
 university_id = 1  # für Tests
-course_of_study_id_parent = 1  # für Tests
 number_modules_value = 30  # für Tests
 
 def replace_degree(degree_text):
     if 'B.Sc.' in degree_text:
-        return 'Bachelor of Science', 180
+        return 'Bachelor of Science', 180, 1
     elif 'M.Sc.' in degree_text:
-        return 'Master of Science', 120
+        return 'Master of Science', 120, 0
     else:
-        return 'None', 1
+        return 'None', 1, 1
 
 # Liste von verschiedenen Werten für den Parameter "studiengang"
 studiengang_list = [1]  # Hier kann man die verschiedenen Module von Studiengängen hinzufügen
@@ -43,20 +40,20 @@ for studiengang in studiengang_list:
                         value = entry['value']
                         text = entry['text']
 
-                        # Überprüfung und Wertzuweisung für degree und etc_total
-                        new_degree, new_etc_total = replace_degree(text)
+                        # Hier werden nur die gewünschten Spalten eingefügt
+                        degree, etc_total, bachelor_flag = replace_degree(text)
 
                         insert_query = '''
                             INSERT INTO Course_of_study (
-                                course_of_study_id, user_id, module_id, university_id,
-                                course_of_study_id_parent, name, degree, etc_total, number_modules
+                                course_of_study_id, university_id, name, degree,
+                                etc_total, number_modules, bachelor_flag
                             )
-                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                            VALUES (?, ?, ?, ?, ?, ?, ?)
                         '''
-                        # Daten einfügen, einschließlich module_id und dem überprüften degree
+                        # Beispielwerte für das Einfügen in die Spalten
                         cursor.execute(insert_query, (
-                            value, user_id, module_id, university_id,
-                            course_of_study_id_parent, text, new_degree, new_etc_total, number_modules_value
+                            value, university_id, text, degree,
+                            etc_total, number_modules_value, bachelor_flag
                         ))
 
                         print(f"Eingefügt: ID: {value}, Studiengang: {text}")

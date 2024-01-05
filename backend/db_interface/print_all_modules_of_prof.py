@@ -11,7 +11,7 @@ def get_module_info_by_prof_surname(prof_surname, db_path):
         cursor = conn.cursor()
 
         cursor.execute("""
-            SELECT module_name, moduleCode, profTitle || ' ' || profForename || ' ' || profSurname 
+            SELECT module_name, module_code, profTitle || ' ' || profForename || ' ' || profSurname 
             FROM Module 
             WHERE profSurname = ?
         """, (prof_surname,))

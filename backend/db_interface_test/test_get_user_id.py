@@ -11,7 +11,7 @@ db_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db', 'Studytrackr.db
 db_interface_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db_interface'))
 sys.path.append(db_interface_path)
 
-username = 'google'
+username = 'wchen' #Suchkriterium
 
 from get_user_id import get_user_id_by_first_name
 

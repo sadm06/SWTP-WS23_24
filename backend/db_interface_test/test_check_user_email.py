@@ -16,7 +16,7 @@ sys.path.append(db_interface_path)
 from check_user_email import check_email_in_user_table
 
 # E-Mail-Adresse, die zu überprüfende E-Mail-Adresse
-email_to_check = 'microsoft@microsoft.com'
+email_to_check = 'google@google.com'
 
 # Aufruf der Funktion
 email_exists = check_email_in_user_table(email_to_check, db_path)

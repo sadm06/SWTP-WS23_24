@@ -14,7 +14,7 @@ sys.path.append(db_interface_path)
 from check_username import check_username_in_user_table
 
 # Zu überprüfender Username
-username_to_check = 'microssoft'
+username_to_check = 'google'
 
 # Aufruf der Funktion
 username_exists = check_username_in_user_table(username_to_check, db_path)

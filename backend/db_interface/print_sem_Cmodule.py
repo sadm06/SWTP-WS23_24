@@ -12,7 +12,7 @@ def retrieve_module_names(module_codes, db_path):
 
         for code in module_codes:
             # SQL query to retrieve 'module_name' based on 'moduleCode'
-            cursor.execute("SELECT module_name FROM Module WHERE moduleCode = ?", (code,))
+            cursor.execute("SELECT module_name FROM Module WHERE module_code = ?", (code,))
             module_names = cursor.fetchall()
 
             # Store module names corresponding to the specified module codes

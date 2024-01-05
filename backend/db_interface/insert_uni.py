@@ -7,8 +7,8 @@ def insert_university(university_data, db_path):
 
         insert_query = '''
             INSERT INTO University (
-                course_of_study_id, land, university_type, address, name
-            ) VALUES (?, ?, ?, ?, ?)
+                university_id, land, university_type, address, name
+            ) VALUES ( ?, ?, ?, ?, ?)
         '''
 
         cursor.executemany(insert_query, university_data)
