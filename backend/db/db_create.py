@@ -5,6 +5,8 @@ import sqlite3
 conn = sqlite3.connect('Studytrackr.db')
 cursor = conn.cursor()
 
+# TODO: user_id AUTOINCREMENT
+
 # Tabelle User erstellen
 cursor.execute('''
     CREATE TABLE IF NOT EXISTS User (
@@ -22,7 +24,9 @@ cursor.execute('''
     )
 ''')
 
-# Tabelle User_StudyPlan erstellen
+# TODO: studyPlan_id AUTOINCREMENT
+
+# Tabelle StudyPlan erstellen
 cursor.execute('''
     CREATE TABLE IF NOT EXISTS StudyPlan (
         studyPlan_id INTEGER PRIMARY KEY NOT NULL,
@@ -33,6 +37,8 @@ cursor.execute('''
         FOREIGN KEY (user_id) REFERENCES User(user_id) 
     )
 ''')
+
+# TODO: Das ist zweites Mal geschrieben und fehlt hier user_id
 
 # Tabelle StudyPlan erstellen
 cursor.execute('''
@@ -45,6 +51,8 @@ cursor.execute('''
     )
 ''')
 
+# TODO: history_id AUTOINCREMENT
+
 # Tabelle History erstellen
 cursor.execute('''
     CREATE TABLE IF NOT EXISTS History (
@@ -56,6 +64,8 @@ cursor.execute('''
     )
 ''')
 
+# TODO: role_id AUTOINCREMENT
+
 # Tabelle Role erstellen
 cursor.execute('''
     CREATE TABLE IF NOT EXISTS Role (
@@ -65,6 +75,8 @@ cursor.execute('''
         is_user INTEGER
     )
 ''')
+
+# TODO: university_id AUTOINCREMENT
 
 # Tabelle University erstellen
 cursor.execute('''
@@ -76,6 +88,7 @@ cursor.execute('''
         name CHAR(30) NOT NULL
     )
 ''')
+
 
 # Tabelle Module erstellen
 cursor.execute('''
@@ -93,6 +106,8 @@ cursor.execute('''
         profTitle CHAR(30)
     )
 ''')
+
+# TODO: module_required auch PRIMARY KEY
 
 # Tabelle Module_requirements erstellen
 cursor.execute('''
@@ -139,6 +154,8 @@ cursor.execute('''
         FOREIGN KEY (user_id) REFERENCES User(user_id)
     )
 ''')
+
+# TODO: module_code auch PRIMARY KEY
 
 # Tabelle StudyPlan_Module erstellen
 cursor.execute('''
