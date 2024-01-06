@@ -84,6 +84,7 @@ cursor.execute('''
         profTitle CHAR(30)
     )
 ''')
+# TODO: module_required auch CHAR(30)
 
 # Tabelle Module_requirements erstellen
 cursor.execute('''
