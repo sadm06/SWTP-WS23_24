@@ -89,7 +89,7 @@ cursor.execute('''
 cursor.execute('''
     CREATE TABLE IF NOT EXISTS Module_requirements (
         module_code CHAR(30) NOT NULL,
-        module_required INTEGER NOT NULL,
+        module_required CHAR(30) NOT NULL,
         PRIMARY KEY (module_code, module_required),       
         FOREIGN KEY(module_code) REFERENCES Module(module_code),
         FOREIGN KEY(module_required) REFERENCES Module(module_code)
