@@ -5,7 +5,6 @@ import sqlite3
 conn = sqlite3.connect('Studytrackr.db')
 cursor = conn.cursor()
 
-# TODO: user_id AUTOINCREMENT
 
 # Tabelle User erstellen
 cursor.execute('''
@@ -24,8 +23,6 @@ cursor.execute('''
     )
 ''')
 
-# TODO: studyPlan_id AUTOINCREMENT
-
 # Tabelle StudyPlan erstellen
 cursor.execute('''
     CREATE TABLE IF NOT EXISTS StudyPlan (
@@ -38,21 +35,6 @@ cursor.execute('''
     )
 ''')
 
-# TODO: Das ist zweites Mal geschrieben und fehlt hier user_id
-
-# Tabelle StudyPlan erstellen
-cursor.execute('''
-    CREATE TABLE IF NOT EXISTS StudyPlan (
-        studyPlan_id INTEGER PRIMARY KEY NOT NULL,
-        is_theoretical_plan_flag INTEGER,
-        average_point REAL,
-        average_percentage INTEGER,        
-        FOREIGN KEY (user_id) REFERENCES User(user_id) 
-    )
-''')
-
-# TODO: history_id AUTOINCREMENT
-
 # Tabelle History erstellen
 cursor.execute('''
     CREATE TABLE IF NOT EXISTS History (
@@ -64,8 +46,6 @@ cursor.execute('''
     )
 ''')
 
-# TODO: role_id AUTOINCREMENT
-
 # Tabelle Role erstellen
 cursor.execute('''
     CREATE TABLE IF NOT EXISTS Role (
@@ -75,8 +55,6 @@ cursor.execute('''
         is_user INTEGER
     )
 ''')
-
-# TODO: university_id AUTOINCREMENT
 
 # Tabelle University erstellen
 cursor.execute('''
@@ -107,14 +85,12 @@ cursor.execute('''
     )
 ''')
 
-# TODO: module_required auch PRIMARY KEY
-#       primary keys auch NOT NULL
-
 # Tabelle Module_requirements erstellen
 cursor.execute('''
     CREATE TABLE IF NOT EXISTS Module_requirements (
-        module_code CHAR(30) PRIMARY KEY,
-        module_required INTEGER,
+        module_code CHAR(30) NOT NULL,
+        module_required INTEGER NOT NULL,
+        PRIMARY KEY (module_code, module_required),       
         FOREIGN KEY(module_code) REFERENCES Module(module_code),
         FOREIGN KEY(module_required) REFERENCES Module(module_code)
     )
@@ -156,17 +132,17 @@ cursor.execute('''
     )
 ''')
 
-# TODO: module_code auch PRIMARY KEY
 
 # Tabelle StudyPlan_Module erstellen
 cursor.execute('''
     CREATE TABLE IF NOT EXISTS StudyPlan_Module (
-        studyplan_id INT PRIMARY KEY NOT NULL,
-        module_code CHAR(30),
+        studyplan_id INT NOT NULL,
+        module_code CHAR(30) NOT NULL,
         grade_point REAL,
         grede_percentage INTEGER,
         pass_flag INT,                     
         date DATE NOT NULL,
+        PRIMARY KEY (studyplan_id, module_code),
         FOREIGN KEY (module_code) REFERENCES Module(module_code)
     )
 ''')
