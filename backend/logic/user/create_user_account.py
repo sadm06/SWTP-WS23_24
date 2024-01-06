@@ -27,7 +27,7 @@ db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 def create_account(user_data):
 
     if(cuser.check_user(user_data['email'],3) == const.EMAIL_MATCH \
-       and cuser.check_user(user_data['username'],2) == const.USERNAME_MATCH):
+       or cuser.check_user(user_data['username'],2) == const.USERNAME_MATCH):
         return const.USER_EXIST
     else:
         # these are to test function, they will be updated in db // tables will be updated by @william
