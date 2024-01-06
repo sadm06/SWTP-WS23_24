@@ -108,6 +108,7 @@ cursor.execute('''
 ''')
 
 # TODO: module_required auch PRIMARY KEY
+#       primary keys auch NOT NULL
 
 # Tabelle Module_requirements erstellen
 cursor.execute('''
