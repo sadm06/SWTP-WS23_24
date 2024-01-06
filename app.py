@@ -2,6 +2,13 @@ import sys, os
 from flask import Flask, request, render_template, url_for, redirect, jsonify
 import backend.logic.user.create_user_account as cac
 import backend.logic.constants as const
+import backend.db_interface.print_all_faculty_courseofstudy as gallcrs
+
+# actual sys-directory
+basedir = os.getcwd()
+
+# DB Directory
+db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 
 app = Flask(__name__)
 
@@ -19,10 +26,12 @@ def login():
     return render_template('index.html') 
 
 
-@app.route('/register')
+@app.route('/register', methods=['GET'])
 def register():
     print('/register')
-    return render_template('index.html') 
+    studiengang_list = gallcrs.find_all_course_names(db_path)
+    return jsonify({'options': studiengang_list})
+    #return render_template('index.html') 
 
 # register.html
 # TODO: from @william - done

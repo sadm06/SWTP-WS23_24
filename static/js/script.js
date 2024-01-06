@@ -8,7 +8,9 @@ function showLoginContainer() {
 
 function showRegisterContainer() {
 
-    getUrl('/register')
+    //getUrl('/register')
+
+    fetchOptions('/register', '#studieng');
 
     document.getElementById("login-register-buttons").style.display = "none";
     document.getElementById("registerContainer").style.display = "block";
@@ -115,4 +117,22 @@ async function getUrl(url) {
     } catch (error) {
         console.error('Error during API request:', error);
     }
+}
+
+function fetchOptions(url, containerSelector) {
+    $.ajax({
+        url: url,
+        type: 'GET',
+        success: function(data) {
+            console.log(data)
+            var optionsSelect = $(containerSelector);
+            optionsSelect.empty();
+            $.each(data.options, function(_, option) {
+                optionsSelect.append('<option value="' + option + '">' + option + '</option>');
+            });
+        },
+        error: function() {
+            console.error('Error fetching options from the server.');
+        }
+    });
 }
