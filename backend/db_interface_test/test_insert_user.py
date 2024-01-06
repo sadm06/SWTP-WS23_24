@@ -14,10 +14,10 @@ sys.path.append(db_interface_path)
 # reihenfolge:
 # course_of_study_id, name, first_name, gender, bachelor_flag, username, user_email, role_id
 user_data = [
-             #(1,'Mustermann', 'Max',  'Male', 1, 'microsoft', 'microsoft@microsoft.com', 99)
-             #(1,'Mustermann', 'Max',  'Male', 1, 'google', 'google@google.com', 99)
-             #(1,'Mustermann', 'Max',  'Male', 1, 'googlew', 'google@google.com77', 99)
-             #(1, 'Mustermann', 'Max', 'Male', 1, 'googlew', 'google@google.com77', 99),
+             (1,'Mustermann', 'Max',  'Male', 1, 'microsoft', 'microsoft@microsoft.com', 99),
+             (1,'Mustermann', 'Max',  'Male', 1, 'google', 'google@google.com', 99),
+             (1,'Mustermann', 'Max',  'Male', 1, 'googlew', 'google55@google.com', 99),
+             (1, 'Mustermann', 'Max', 'Male', 1, 'googlew1', 'google33@google.com', 99),
              (1, 'Doe', 'Jane', 'Female', 0, 'jdoe', 'jane@doe.com', 99),
              (1, 'Smith', 'John', 'Male', 1, 'jsmith', 'john@smith.com', 99),
              (1, 'Garcia', 'Maria', 'Female', 0, 'mgarcia', 'maria@garcia.com', 99),
