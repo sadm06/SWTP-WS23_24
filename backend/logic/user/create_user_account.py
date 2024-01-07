@@ -31,22 +31,12 @@ def create_account(user_data, role):
         return const.USER_EXIST
     else:
         role_id = 0
-        if(role == 'user'):
-            #role_id = get_role_id(is_user == 1 and is_admin == 0 and is_guest == 0)
-            pass
-        elif(role == 'admin'):
-            #role_id = get_role_id(is_user == 0 and is_admin == 1 and is_guest == 0)
-            pass
-        elif(role== 'guest'):
-            #role_id = get_role_id(is_user == 0 and is_admin == 0 and is_guest == 1)
-            pass
-        elif(role == 'useradmin'):
-            #role_id = get_role_id(is_user == 1 and is_admin == 1 and is_guest == 0)
-            pass
         course_of_study_id = gcid.get_course_id_by_name(user_data['studiengang'], db_path)
         hashed_pass = ph.hash_password(user_data['password'])
         bachelor_flag = 1
         #is_bachelor(course_of_study_id)
+        #role_id = get_role_id(role)
+
         user_info = [(course_of_study_id, user_data['name'], user_data['vorname'], \
                       user_data['gender'], hashed_pass, bachelor_flag, \
                             user_data['username'],user_data['email'], role_id)]
