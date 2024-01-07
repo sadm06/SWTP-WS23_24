@@ -24,27 +24,32 @@ db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 #       from @jane
 #       bacholar_flag, master_flag
 
-def create_account(user_data):
+def create_account(user_data, role):
 
     if(cuser.check_user(user_data['email'],3) == const.EMAIL_MATCH \
        or cuser.check_user(user_data['username'],2) == const.USERNAME_MATCH):
         return const.USER_EXIST
     else:
-        # these are to test function, they will be updated in db // tables will be updated by @william
-        user_id = 10000
-        study_plan_id = 100
-        module = 444
-
-        bachelor = 1
-        master = 0
-        if(user_data['diploma'] == 'master'):
-            master = 1
-            bachelor = 0
-    
-        user_info = [(user_id,study_plan_id,gcid.get_course_id_by_name(user_data['studiengang'], db_path), \
-                    module,user_data['name'],user_data['vorname'],user_data['gender'], \
-                        bachelor,master,ph.hash_password(user_data['password']), \
-                            user_data['username'],user_data['email'])]
+        role_id = 0
+        if(role == 'user'):
+            #role_id = get_role_id(is_user == 1 and is_admin == 0 and is_guest == 0)
+            pass
+        elif(role == 'admin'):
+            #role_id = get_role_id(is_user == 0 and is_admin == 1 and is_guest == 0)
+            pass
+        elif(role== 'guest'):
+            #role_id = get_role_id(is_user == 0 and is_admin == 0 and is_guest == 1)
+            pass
+        elif(role == 'useradmin'):
+            #role_id = get_role_id(is_user == 1 and is_admin == 1 and is_guest == 0)
+            pass
+        course_of_study_id = gcid.get_course_id_by_name(user_data['studiengang'], db_path)
+        hashed_pass = ph.hash_password(user_data['password'])
+        bachelor_flag = 1
+        #is_bachelor(course_of_study_id)
+        user_info = [(course_of_study_id, user_data['name'], user_data['vorname'], \
+                      user_data['gender'], hashed_pass, bachelor_flag, \
+                            user_data['username'],user_data['email'], role_id)]
         if(iu.insert_users(user_info, db_path) != 0):
             return const.DB_INSERT_ERROR
     
@@ -52,7 +57,7 @@ def create_account(user_data):
         if(user_id == None):
             return const.NO_USER
         
-        if(iup.insert_user_password(ph.hash_password(user_data['password']), user_id, 1, db_path) != 0):
+        if(iup.insert_user_password(hashed_pass, user_id, 0, db_path) != 0):
             return const.DB_INSERT_ERROR
         
         return const.ACCOUNT_CREATE_SUCCESS
