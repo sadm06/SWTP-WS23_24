@@ -11,7 +11,7 @@ def replace_degree(degree_text):
     elif 'M.Sc.' in degree_text:
         return 'Master of Science', 120, 0
     elif 'M.A.' in degree_text:
-        return 'Master of Science', 120, 0
+        return 'Master of Arts', 120, 0
     else:
         return 'None', 1, 1
 

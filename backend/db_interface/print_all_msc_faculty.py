@@ -7,7 +7,7 @@ def find_courses_with_degree(db_path):
 
         # Abfrage um Einträge mit demAbschlussgrad M.Sc. zu erhalten
         query = "SELECT name FROM Course_of_study WHERE name LIKE ?"
-        cursor.execute(query, ('%(M.Sc.)%',)) 
+        cursor.execute(query, ('%(M.%.%',)) 
 
         # Alle passenden Einträge für die Spalte 'name' erhalten
         matching_names = cursor.fetchall()
