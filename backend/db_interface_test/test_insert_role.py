@@ -19,8 +19,8 @@ from insert_role import update_role_in_user
 #admin, guest, user
 
 # Testdaten
-user_id = 11
-role = 'user'
+user_id = 13
+role = 'guest'
 
 result = update_role_in_user(user_id, role, db_path)
 print(result)
