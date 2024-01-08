@@ -51,7 +51,7 @@ def submit():
 
         form_data = request.form.to_dict()       
         print(form_data) 
-        if(cac.create_account(form_data)==const.ACCOUNT_CREATE_SUCCESS):
+        if(cac.create_account(form_data,'user')==const.ACCOUNT_CREATE_SUCCESS):
             return jsonify({'message': 'SUCCESSFULL REGISTRATION'}) 
 
 if __name__ == '__main__':
