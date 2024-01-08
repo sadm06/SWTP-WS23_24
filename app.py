@@ -2,7 +2,7 @@ import sys, os
 from flask import Flask, request, render_template, url_for, redirect, jsonify
 import backend.logic.user.create_user_account as cac
 import backend.logic.constants as const
-import backend.db_interface.print_all_faculty_courseofstudy as gallcrs
+import backend.logic.user.course_of_study as cos
 
 # actual sys-directory
 basedir = os.getcwd()
@@ -19,21 +19,24 @@ def index():
     return render_template('index.html') 
 
 # login.html
-# TODO: from @jane login.html 
 @app.route('/login') 
 def login(): 
     print('/login')
     return render_template('index.html') 
 
+#dashboard.html
+@app.route('/dashboard', methods =['GET', 'POST'])
+def dashboard():
+    return render_template('dashboard.html')
 
+# register.html
 @app.route('/register', methods=['GET'])
 def register():
     print('/register')
-    studiengang_list = gallcrs.find_all_course_names(db_path)
+    studiengang_list = cos.get_courses()
     return jsonify({'options': studiengang_list})
     #return render_template('index.html') 
 
-# register.html
 # TODO: from @william - done
 #       1) user insert -> insert_users(user_data, db_path) 
 #                        userdata: user_id, studyPlan_id, course_of_study, module,
