@@ -9,7 +9,7 @@ def insert_into_studyplan(user_id, is_theoretical, average_point, average_percen
             INSERT INTO StudyPlan (
                 user_id, is_theoretical_plan_flag, average_point, average_percentage
             ) VALUES (?, ?, ?, ?)
-        ''', (user_id, is_theoretical, 0.0, 0))
+        ''', (user_id, is_theoretical, average_point, average_percentage))
 
         conn.commit()
         conn.close()
