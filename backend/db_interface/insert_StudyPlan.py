@@ -1,5 +1,8 @@
 import sqlite3
 
+# TODO:  return value for saved study_plan_id
+#        return value for error would be also gut
+
 def insert_into_studyplan(user_id, is_theoretical, average_point, average_percentage, db_path):
     try:
         conn = sqlite3.connect(db_path)
