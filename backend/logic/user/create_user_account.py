@@ -33,7 +33,7 @@ def create_account(user_data, role):
     else:
         role_id = 99
         # get course_of_study_id
-        course_of_study_id = gcid.get_course_id_by_name(user_data['studiengang'], db_path)
+        course_of_study_id = gcid.get_course_id_by_name(user_data['studieng'], db_path)
         # create hashed_pass
         hashed_pass = ph.hash_password(user_data['password'])
         # get bachelor_flag
@@ -41,7 +41,7 @@ def create_account(user_data, role):
 
         # save user_info as list
         user_info = [(course_of_study_id, user_data['name'], user_data['vorname'], \
-                      user_data['gender'], hashed_pass, bachelor_flag, \
+                      user_data['gender'], bachelor_flag, \
                             user_data['username'],user_data['email'], role_id)]
         # insert user into User Table, if error occured return error-code
         if(iu.insert_users(user_info, db_path) != 0):
