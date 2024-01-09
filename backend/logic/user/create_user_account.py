@@ -24,7 +24,6 @@ db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 # hashed_pass saved in User_password Tabel
 # role of User updated and role_id saved in User Table
 
-# TODO: @william is_bachelor(course_of_study_id)
 
 def create_account(user_data, role):
 
