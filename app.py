@@ -2,7 +2,7 @@ import sys, os
 from flask import Flask, request, render_template, url_for, redirect, jsonify
 import backend.logic.constants as const
 import backend.logic.user.create_user_account as cac
-import backend.logic.user.course_of_study as cos
+import backend.logic.information.course_of_study as cos
 
 # actual sys-directory
 basedir = os.getcwd()
@@ -35,7 +35,6 @@ def register():
     print('/register')
     studiengang_list = cos.get_courses()
     return jsonify({'options': studiengang_list})
-    #return render_template('index.html') 
 
 # TODO: from @william - done
 #       1) user insert -> insert_users(user_data, db_path) 
