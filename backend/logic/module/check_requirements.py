@@ -11,7 +11,7 @@ db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 def check_modul_req(study_plan_id, modul_code):
     '''
     requiered_modules = get_required_modules(modul_code)
-    if(len(requiered_modules) == 0):
+    if(requiered_modules == 0):
         return const.NO_REQUIRED_MODULE
     else:
         not_avalible_modules = []
