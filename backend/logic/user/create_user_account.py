@@ -4,9 +4,10 @@ import backend.db_interface.insert_User_pass as iup
 import backend.db_interface.get_user_id as guid
 import backend.db_interface.get_courseofstudy_id as gcid
 import backend.db_interface.insert_role as roleU
+import backend.db_interface.get_bachelor_flag_courseofstudy as bflag
 import backend.logic.user.check_user as cuser
 import backend.logic.password.pass_hash as ph
-import backend.db_interface.get_bachelor_flag_courseofstudy as bflag
+
 
 import backend.logic.constants as const
 
