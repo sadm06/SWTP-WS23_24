@@ -23,10 +23,16 @@ db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 def check_user(userinfo,op,user_id = -1):
     if(op == 1):
         if(chash.check_user_password(userinfo, user_id, db_path) == 0):
-            return const.PASSWORD_MATCH
+            return const.PASSWORD_MATCH #60
+        else:
+            return const.PASSWORD_NO_MATCH #-60
     elif(op == 2):
         if(cuname.check_username_in_user_table(userinfo,db_path) == 0):
-            return const.USERNAME_MATCH
+            return const.USERNAME_MATCH #61
+        else:
+            return const.USERNAME_NO_MATCH #-61
     elif(op == 3):
         if(cemail.check_email_in_user_table(userinfo,db_path) == 0):
-            return const.EMAIL_MATCH
+            return const.EMAIL_MATCH #62
+        else: 
+            return const.EMAIL_NO_MATCH #-62
