@@ -16,7 +16,6 @@ from get_module_ects import get_ects
 
 module_code = 'BI1017'
 
-# Aufruf der Funktion find_ects mit Fehlerbehandlung
 ects = get_ects(module_code, db_path)
 
 if ects is not None:

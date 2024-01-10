@@ -140,7 +140,7 @@ cursor.execute('''
         studyplan_id INT NOT NULL,
         module_code CHAR(30) NOT NULL,
         grade_point REAL,
-        grede_percentage INTEGER,
+        grade_percentage INTEGER,
         pass_flag INT,                     
         date DATE NOT NULL,
         PRIMARY KEY (studyplan_id, module_code),

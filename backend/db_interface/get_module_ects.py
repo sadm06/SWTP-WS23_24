@@ -1,6 +1,8 @@
+# Gibt ects fuer ein Modul aus
 import sqlite3
 
 def get_ects(module_code, db_path):
+
     # Verbindung zur Datenbank herstellen
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
@@ -10,7 +12,7 @@ def get_ects(module_code, db_path):
 
     # Ausführung der Abfrage
     cursor.execute(query, (module_code,))
-    result = cursor.fetchone()  # Ergebnis abrufen
+    result = cursor.fetchone()  
 
     # Verbindung schließen
     conn.close()
