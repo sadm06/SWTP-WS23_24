@@ -1,3 +1,4 @@
+# Fügt Daten als Einträge in die Tabelle StudyPlan_Module ein
 import sqlite3
 from datetime import date
 
