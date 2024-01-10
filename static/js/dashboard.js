@@ -21,3 +21,31 @@ mainContent.addEventListener("click", function () {
         overlay.style.display = "none";
     }
 });
+
+function showHome() {
+    document.getElementById('home-section').style.display = 'block';
+    document.getElementById('modulkatalog-section').style.display = 'none';
+}
+
+function showModulkatalog() {
+    document.getElementById('home-section').style.display = 'none';
+    document.getElementById('modulkatalog-section').style.display = 'block';
+}
+
+function searchModules() {
+    // Get input value and convert to lowercase for case-insensitive search
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    const moduleList = document.getElementById('moduleList').getElementsByTagName('li');
+
+    // Loop through the list items and hide/show based on search term
+    for (let i = 0; i < moduleList.length; i++) {
+        const moduleButton = moduleList[i].getElementsByTagName('button')[0];
+        const moduleName = moduleButton.textContent.toLowerCase();
+
+        if (moduleName.includes(searchTerm)) {
+            moduleList[i].style.display = 'block';
+        } else {
+            moduleList[i].style.display = 'none';
+        }
+    }
+}

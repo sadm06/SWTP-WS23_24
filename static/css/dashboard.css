@@ -173,3 +173,21 @@ a.sidebar-link:hover {
     margin-left: 24px;
     margin-top: 24px;
 }
+
+#module-container {
+    margin-top: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    padding: 10px;
+    background-color: #618BB2;
+}
+
+#module-container .btn {
+    background-color: #AACFDB;
+}
+
+.custom-size {
+    width: 200px;
+    height: 40px;
+}

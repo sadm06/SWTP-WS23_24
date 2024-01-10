@@ -28,6 +28,7 @@
 
 <body>
 
+  <!-- Home Dashboard -->
   <div class="wrapper">
     <div id="overlay"></div>
     <aside id="sidebar">
@@ -41,13 +42,13 @@
       </div>
       <ul class="sidebar-nav">
         <li class="sidebar-item">
-          <a href="#" class="sidebar-link">
+          <a href="#" class="sidebar-link" onclick="showHome()">
             <i class="lni lni-home"></i>
             <span>home</span>
           </a>
         </li>
         <li class="sidebar-item">
-          <a href="#" class="sidebar-link">
+          <a href="#" class="sidebar-link" onclick="showModulkatalog()">
             <i class="lni lni-notepad"></i>
             <span>modulen</span>
           </a>
@@ -84,7 +85,9 @@
         </a>
       </div>
     </aside>
-    <div class="main p-3">
+
+    <!-- Home Dashboard -->
+    <div id="home-section" class="main p-3">
       <div class="text-center">
         <h1>
           hallo, Max ;)
@@ -176,6 +179,64 @@
           </div>
         </div>
       </main>
+
+    </div>
+
+    <!-- Modulkatalog -->
+    <div id="modulkatalog-section" class="main p-3" style="display: none;">
+      <div class="text-center">
+        <h1>
+          modulkatalog
+        </h1>
+      </div>
+      <div id="profile-logo"> <!-- New element for the profile logo -->
+        <i class="lni lni-user"></i>
+      </div>
+      <main class="content px-3 py-2">
+        <div class="container-fluid">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search..." oninput="searchModules()">
+            <button type="button" class="btn btn-primary">Search</button>
+          </div>
+          <div id="module-container" class="scrollable-container text-light rounded-3">
+            <ul id="moduleList" class="list-unstyled row">
+              <li class="col-md-2">
+                <button type="button" class="btn btn-link text-light module-button custom-size text-truncate"
+                  data-bs-toggle="modal" data-bs-target="#moduleModal">
+                  Module 1
+                </button>
+              </li>
+              <li class="col-md-2">
+                <button type="button" class="btn btn-link text-light module-button custom-size text-truncate"
+                  data-bs-toggle="modal" data-bs-target="#moduleModal">
+                  Module 2 with a very long name that will be truncated
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </main>
+
+
+
+      <!-- Modal -->
+      <div class="modal fade" id="moduleModal" tabindex="-1" aria-labelledby="moduleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <!-- TODO: Replace with actual module name ... -->
+              <h5 class="modal-title" id="moduleModalLabel">Modulname</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <p id="modalContent">Details about the selected module go here.</p>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
 
     </div>
   </div>
