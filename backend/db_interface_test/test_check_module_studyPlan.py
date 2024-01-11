@@ -13,7 +13,7 @@ sys.path.append(db_interface_path)
 
 from check_module_studyPlan import check_entry_in_studyplan_module
 
-studyplan_id = '4'
+studyplan_id = '1'
 module_code = 'CS2315'
 
 # Aufruf der Funktion

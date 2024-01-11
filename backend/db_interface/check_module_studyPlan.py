@@ -1,3 +1,4 @@
+# Überprüft, ob eine bestimmte Kombination aus studyplan_id und module_code in der StudyPlan_Module-Tabelle vorhanden ist.
 import sqlite3
 
 def check_entry_in_studyplan_module(studyplan_id, module_code, db_path):
