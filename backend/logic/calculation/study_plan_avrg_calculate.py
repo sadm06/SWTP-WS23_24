@@ -1,0 +1,31 @@
+import os
+
+import backend.logic.information.study_plan_module as spM
+import backend.logic.calculation.calculation as calc
+import backend.db_interface.get_modul_ungraded_flag as isU
+import backend.db_interface.get_module_ects as ects
+
+# actual sys-directory
+basedir = os.getcwd()
+
+# DB Directory
+db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
+
+def avarage_calculate(study_plan_id):
+    study_plan = spM.get_all_modules_studyPlan(study_plan_id)
+
+    grade_point_list = []
+    grade_percentage_list = []
+    ects_list = []
+
+    for dic in study_plan:
+        if(isU.get_ungraded_flag_by_module_code(dic['modul_code'], db_path)==1):
+            continue
+        else:
+            grade_point_list.append(dic['grade_point'])
+            grade_percentage_list.append(dic['grade_percentage'])
+            ects_list.append(ects.get_ects(dic['modul_code'], db_path))
+    av_point = calc.calculate_weighted_mean(grade_point_list,ects_list)
+    av_percent = calc.calculate_weighted_mean(grade_percentage_list,ects_list,'p')
+
+    return av_point, av_percent
