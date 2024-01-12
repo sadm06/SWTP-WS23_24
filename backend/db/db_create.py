@@ -41,7 +41,8 @@ cursor.execute('''
         history_id INTEGER PRIMARY KEY NOT NULL, 
         timestamp TIME,
         datestamp DATE,
-        studyPlan_id INTEGER, 
+        studyPlan_id INTEGER,
+        user_id INTEGER,         
         FOREIGN KEY (studyPlan_id) REFERENCES StudyPlan(studyPlan_id)
     )
 ''')
