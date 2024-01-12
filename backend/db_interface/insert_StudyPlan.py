@@ -18,6 +18,8 @@ def insert_into_studyplan(user_id, is_theoretical, average_point, average_percen
         conn.close()
 
         print("Werte erfolgreich zur Tabelle 'StudyPlan' hinzugefügt.")
+        return True
 
     except sqlite3.Error as e:
+        return False
         print(f"Werte wurden zur 'StudyPlan'-Tabelle hinzugefügt, möglicherweise doppelte Einträge: {e}")
