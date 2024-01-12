@@ -23,7 +23,15 @@ def insert_into_module_requirements(module_requirements, conn):
     except sqlite3.Error as e:
         print(f"Fehler beim Hinzufügen von Werten: {e}")
 
-# Pflichtmodule und Abhängigkeiten
+# Wahlpflichtmodule mit sechs vorausgesetzten Modulen
+        
+# Objektorientierte Programmierung CS1013
+# Grundlagen der Informatik CS1014 
+# Diskrete Mathematik MN1007
+# Algorithmen und Datenstrukturen CS1017
+# Lineare Algebra MN1009
+# Programmierung Interaktiver Systeme CS1016
+
 module_requirements =  [   
     ('CS2315', 'CS1013'),
     ('CS2315', 'CS1014'),
