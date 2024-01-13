@@ -54,7 +54,7 @@
           </a>
         </li>
         <li class="sidebar-item">
-          <a href="#" class="sidebar-link">
+          <a href="#" class="sidebar-link" onclick="showAddNote()">
             <i class="lni lni-add-files"></i>
             <span>noten</span>
           </a>
@@ -195,7 +195,7 @@
       <main class="content px-3 py-2">
         <div class="container-fluid">
           <div class="search-bar">
-            <input type="text" id="searchInput" placeholder="Search..." oninput="searchModules()">
+            <input type="text" id="searchInput" placeholder="Suche ein Modul..." oninput="searchModules()">
           </div>
           <div id="module-container" class="scrollable-container text-light rounded-3">
             <ul id="moduleList" class="list-unstyled row">
@@ -216,7 +216,7 @@
         </div>
       </main>
 
-      <!-- Modal -->
+      <!-- Modal for Module -->
       <div class="modal fade" id="moduleModal" tabindex="-1" aria-labelledby="moduleModalLabel" aria-hidden="true">
         <div class="modal-dialog">
           <div class="modal-content">
@@ -240,6 +240,36 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- Noten hinzufügen -->
+    <div id="addnote-section" class="main p-3" style="display: none;">
+      <div class="text-center">
+        <h1>
+          noten hinzufügen
+        </h1>
+      </div>
+      <div id="profile-logo"> <!-- New element for the profile logo -->
+        <i class="lni lni-user"></i>
+      </div>
+      <div class="mb-3">
+        <!-- TODO: Module list goes here.. -->
+        <select id="modulenwahl" class="form-control" name="modulenwahl">
+          <option value="" disabled selected hidden>wähl ein Modul aus...</option>
+          <!-- Add other options here -->
+        </select>
+      </div>
+      <div class="d-flex justify-content-between">
+        <div class="mb-2">
+          <input type="username" class="form-control" id="note" name="note" aria-describedby="inputNote"
+            style="width: 200px;" placeholder="Note (0-100)">
+        </div>
+        <!-- TODO: Add js script here -->
+        <button type="submit" class="btn btn-primary ml-auto" onclick=""
+          id="addButton">Hinzufügen</button>
+      </div>
+
+
 
     </div>
   </div>
