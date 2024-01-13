@@ -16,10 +16,10 @@ from insert_StudyPlan import insert_into_studyplan
 # Beispielwerte
 
 module_code = 'CS1028'
-user_id = 5
-is_theoretical = 0  # Beispielwert für is_theoretical (Integer erstzt Boolean)
-average_point = 44.0
-average_percentage = 66
+user_id = 2
+is_theoretical = 1  # Beispielwert für is_theoretical (Integer erstzt Boolean)
+average_point = 50.0
+average_percentage = 50
 
 # Aufruf der Funktion mit den Beispielwerten
 insert_into_studyplan(user_id, is_theoretical, average_point, average_percentage, db_path)

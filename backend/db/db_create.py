@@ -42,7 +42,10 @@ cursor.execute('''
         timestamp TIME,
         datestamp DATE,
         studyPlan_id INTEGER,
-        user_id INTEGER,         
+        user_id INTEGER,
+        is_theoretical_plan_flag INTEGER,
+        average_point REAL,
+        average_percentage INTEGER,                        
         FOREIGN KEY (studyPlan_id) REFERENCES StudyPlan(studyPlan_id)
     )
 ''')
