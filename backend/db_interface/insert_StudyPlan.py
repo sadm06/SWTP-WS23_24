@@ -23,6 +23,14 @@ def insert_into_studyplan(user_id, is_theoretical, average_point, average_percen
             # Wenn ein Eintrag für die user_id mit is_theoretical_plan_flag = is_theoretical existiert
             studyplan_id, _ = existing_entry
 
+            if is_theoretical == 0:
+                # Aktualisiere den bestehenden Eintrag in der StudyPlan-Tabelle
+                cursor.execute('''
+                    UPDATE StudyPlan
+                    SET average_point = ?, average_percentage = ?
+                    WHERE studyPlan_id = ?
+                ''', (average_point, average_percentage, studyplan_id))
+
             # Verschiebe den bestehenden Eintrag in die History-Tabelle, wenn is_theoretical_plan_flag = 1
             if is_theoretical == 1:
                 datestamp = datetime.now().strftime('%Y-%m-%d')
