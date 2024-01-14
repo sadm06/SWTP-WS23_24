@@ -11,44 +11,40 @@ def insert_into_studyplan(user_id, is_theoretical, average_point, average_percen
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
 
-        # Überprüfe, ob es bereits einen Eintrag für die gegebene user_id gibt
+        # Überprüfe, ob es bereits einen Eintrag für die gegebene user_id und is_theoretical gibt
         cursor.execute('''
-            SELECT studyPlan_id, user_id, is_theoretical_plan_flag, average_point, average_percentage
+            SELECT studyPlan_id, is_theoretical_plan_flag
             FROM StudyPlan
-            WHERE user_id = ?
-        ''', (user_id,))
+            WHERE user_id = ? AND is_theoretical_plan_flag = ?
+        ''', (user_id, is_theoretical))
         existing_entry = cursor.fetchone()
 
         if existing_entry:
-            # Wenn ein vorhandener Eintrag gefunden wurde
-            studyplan_id, _, is_theoretical_flag, _, _ = existing_entry
+            # Wenn ein Eintrag für die user_id mit is_theoretical_plan_flag = is_theoretical existiert
+            studyplan_id, _ = existing_entry
 
-            if is_theoretical_flag == 1:
-                # Verschiebe den bestehenden Eintrag in die History-Tabelle
+            # Verschiebe den bestehenden Eintrag in die History-Tabelle, wenn is_theoretical_plan_flag = 1
+            if is_theoretical == 1:
                 datestamp = datetime.now().strftime('%Y-%m-%d')
                 timestamp = datetime.now().strftime('%H:%M:%S')
-                
+
                 cursor.execute('''
                     INSERT INTO History (
                         studyPlan_id, user_id, is_theoretical_plan_flag, average_point, average_percentage, datestamp, timestamp
                     ) VALUES (?, ?, ?, ?, ?, ?, ?)
-                ''', (studyplan_id, user_id, is_theoretical_flag, average_point, average_percentage, datestamp, timestamp))
+                ''', (studyplan_id, user_id, is_theoretical, average_point, average_percentage, datestamp, timestamp))
 
-                # Lösche den existierenden Eintrag aus der StudyPlan-Tabelle
-                cursor.execute('''
-                    DELETE FROM StudyPlan
-                    WHERE studyPlan_id = ?
-                ''', (studyplan_id,))
-
-            else:
-                # Überschreibe den bestehenden Eintrag in der StudyPlan-Tabelle
+                # Aktualisiere den bestehenden Eintrag in der StudyPlan-Tabelle
                 cursor.execute('''
                     UPDATE StudyPlan
-                    SET is_theoretical_plan_flag = ?, average_point = ?, average_percentage = ?
+                    SET average_point = ?, average_percentage = ?
                     WHERE studyPlan_id = ?
-                ''', (is_theoretical, average_point, average_percentage, studyplan_id))
+                ''', (average_point, average_percentage, studyplan_id))
         else:
             # Füge einen neuen Eintrag in die StudyPlan-Tabelle ein
+            datestamp = datetime.now().strftime('%Y-%m-%d')
+            timestamp = datetime.now().strftime('%H:%M:%S')
+
             cursor.execute('''
                 INSERT INTO StudyPlan (
                     user_id, is_theoretical_plan_flag, average_point, average_percentage
@@ -79,7 +75,7 @@ def insert_into_studyplan(user_id, is_theoretical, average_point, average_percen
         conn.commit()
         conn.close()
 
-        print("Werte erfolgreich zur Tabelle 'StudyPlan' hinzugefügt.")
+        print("Werte erfolgreich zur Tabelle 'StudyPlan' hinzugefügt/aktualisiert.")
         return True
 
     except sqlite3.Error as e:
