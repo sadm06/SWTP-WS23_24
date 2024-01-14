@@ -1,5 +1,7 @@
 import os
 import backend.db_interface.get_module_name_by_code as moduleN
+import backend.db_interface.get_required_modules as grM
+import backend.db_interface.check_module_studyPlan as cmSP
 import backend.logic.constants as const
 
 # actual sys-directory
@@ -8,22 +10,25 @@ basedir = os.getcwd()
 # DB Directory
 db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 
+# checks whether module requirements are fulfilled
 def check_modul_req(study_plan_id, modul_code):
-    '''
-    requiered_modules = get_required_modules(modul_code)
-    if(requiered_modules == 0):
-        return const.NO_REQUIRED_MODULE
+    
+    # check if any module required for input module
+    # if not return corresponding value
+    required_modules = grM.get_module_requirements(modul_code, db_path)
+    if(required_modules == None):
+        return const.NO_REQUIRED_MODULE #-64
     else:
-        not_availble_modules = []
-        for module in requiered_modules:
-            if(check_modul_is_saved(study_plan_id,module)==0):
-                not_availble_modules.append(moduleN.retrieve_module_name(module, db_path))
-        
-        if(len(not_avalible_modules)==0):
-            return const.REQUIERED_MODULE_AVAILABLE
+        # if any module is required
+        not_available_modules = []
+        for module in required_modules:
+            if(cmSP.check_entry_in_studyplan_module(study_plan_id, module[1], db_path) == 0):
+                not_available_modules.append(moduleN.retrieve_module_name(module[1], db_path))
+        if(len(not_available_modules)==0):
+            return const.REQUIRED_MODULES_AVAILABLE #65
         else:
-            return const.REQUIRED_MODULE_NOT_AVAILABLE, not_availble_modules
-    '''        
+            return not_available_modules 
+      
             
 
 
