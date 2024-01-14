@@ -14,11 +14,6 @@ db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 # op_code 1 = pass_check
 # op_code 2 = username_check
 # op_code 3 = email_check
-# TODO: @william
-#       for that 2 db_interface modules
-#       1) username_check
-#       2) email_check
-#       update function according to return of db_interface_functions
 
 def check_user(userinfo,op,user_id = -1):
     if(op == 1):
