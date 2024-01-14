@@ -3,6 +3,7 @@ from flask import Flask, request, render_template, url_for, redirect, jsonify
 import backend.logic.constants as const
 import backend.logic.user.create_user_account as cac
 import backend.logic.information.course_of_study as cos
+import backend.logic.information.module_info as mI
 
 app = Flask(__name__)
 
@@ -19,9 +20,14 @@ def login():
     return render_template('index.html') 
 
 #dashboard.html
-@app.route('/dashboard', methods =['GET', 'POST'])
+@app.route('/dashboard')
 def dashboard():
     return render_template('dashboard.html')
+
+@app.route('/get_modules', methods=['GET'])
+def get_modules():
+    modules = mI.get_modul_info()
+    return jsonify({'modules': modules})
 
 # register.html
 @app.route('/register', methods=['GET'])
