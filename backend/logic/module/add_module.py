@@ -12,12 +12,16 @@ basedir = os.getcwd()
 # DB Directory
 db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 
+# TODO: für unbenotete module - add only erforderliche Info und check also/punkte 0, note leer/bestanden 1
+#       semester info
+#       
+
 # add module in studyPlan
 # get modul_code by module-name from frontend
 # check module is in StudyPlan saved / if yes return SAME_MODULE_ERROR
 # check if any required module / if yes return REQUIRED_MODULES_NOT_AVAILABLE and list of required modules
 
-def add_module_in_studyPlan(study_plan_id, module_name, grade_percentage, pass_flag = 1):
+def add_module_in_studyPlan(study_plan_id, module_name, grade_percentage=0, pass_flag = 1):
     
     modul_code = gmC.get_module_code_by_name(module_name, db_path)
 
@@ -36,7 +40,7 @@ def add_module_in_studyPlan(study_plan_id, module_name, grade_percentage, pass_f
         pass_flag = 0
 
     # insert in StudyPlan Module
-    if(addM.insert_into_study_plan_module(study_plan_id,modul_code,grade_point,grade_percentage,pass_flag,db_path) == False):
+    if(addM.insert_into_studyplan_module(study_plan_id,modul_code,grade_point,grade_percentage,pass_flag,db_path) == False):
         return const.DB_INSERT_ERROR #-10
     
     return const.MODULE_ADD_SUCCESS #12
