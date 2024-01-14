@@ -8,8 +8,15 @@ basedir = os.getcwd()
 # DB Directory
 db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 
+# get all module information in study plan and save in dictionary
+# modul_code
+# grade_point
+# grade_percentage
+# passed_flag
+
 def get_all_modules_studyPlan(study_plan_id):
-    
+
+    # get all information of modules in a study plan
     study_plan = spM.get_studyplan_module_by_id(study_plan_id, db_path)
 
     if(study_plan != None):
