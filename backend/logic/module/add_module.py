@@ -17,7 +17,7 @@ db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 # check module is in StudyPlan saved / if yes return SAME_MODULE_ERROR
 # check if any required module / if yes return REQUIRED_MODULES_NOT_AVAILABLE and list of required modules
 
-def add_module_in_studyPlan(study_plan_id, module_name, grade_percentage, pass_flag):
+def add_module_in_studyPlan(study_plan_id, module_name, grade_percentage, pass_flag = 1):
     
     modul_code = gmC.get_module_code_by_name(module_name, db_path)
 
@@ -30,6 +30,10 @@ def add_module_in_studyPlan(study_plan_id, module_name, grade_percentage, pass_f
     
     # calculate point from percentage
     grade_point = calc.convert_point(grade_percentage)
+
+    # if grade is < 50, set pass_flag 0
+    if(grade_percentage < 50):
+        pass_flag = 0
 
     # insert in StudyPlan Module
     if(addM.insert_into_study_plan_module(study_plan_id,modul_code,grade_point,grade_percentage,pass_flag,db_path) == False):
