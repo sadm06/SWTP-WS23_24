@@ -13,9 +13,10 @@ basedir = os.getcwd()
 # DB Directory
 db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 
+# create study plan
 def create_study_plan(user_id, is_theoretical, average_percentage=0, average_point=0.0):
-    plan_id = sp.insert_into_studyplan(user_id, is_theoretical,average_percentage,average_point, db_path)
-    if(plan_id < 0):
-        return const.DB_INSERT_ERROR
-    else:
-        return plan_id
+    if(sp.insert_into_studyplan(user_id, is_theoretical,average_percentage,average_point, db_path) == False):
+        return const.DB_INSERT_ERROR #-10
+
+    # return plan_id
+    return const.DB_INSERT_SUCCESS #10
