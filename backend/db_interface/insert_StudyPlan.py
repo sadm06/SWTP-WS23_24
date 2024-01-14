@@ -11,38 +11,49 @@ def insert_into_studyplan(user_id, is_theoretical, average_point, average_percen
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
 
-        # Überprüfe, ob es bereits einen Eintrag mit is_theoretical_plan_flag = 1 für die gegebene user_id gibt
+        # Überprüfe, ob es bereits einen Eintrag für die gegebene user_id gibt
         cursor.execute('''
             SELECT studyPlan_id, user_id, is_theoretical_plan_flag, average_point, average_percentage
             FROM StudyPlan
-            WHERE user_id = ? AND is_theoretical_plan_flag = 1
+            WHERE user_id = ?
         ''', (user_id,))
         existing_entry = cursor.fetchone()
 
         if existing_entry:
-            # Wenn ein vorhandener Eintrag gefunden wurde, verschiebe ihn in die History-Tabelle
-            studyplan_id, _, _, _, _ = existing_entry
-            datestamp = datetime.now().strftime('%Y-%m-%d')
-            timestamp = datetime.now().strftime('%H:%M:%S')
-            
-            cursor.execute('''
-                INSERT INTO History (
-                    studyPlan_id, user_id, is_theoretical_plan_flag, average_point, average_percentage, datestamp, timestamp
-                ) VALUES (?, ?, ?, ?, ?, ?, ?)
-            ''', (studyplan_id, user_id, is_theoretical, average_point, average_percentage, datestamp, timestamp))
+            # Wenn ein vorhandener Eintrag gefunden wurde
+            studyplan_id, _, is_theoretical_flag, _, _ = existing_entry
 
-            # Lösche den existierenden Eintrag aus der StudyPlan-Tabelle
-            cursor.execute('''
-                DELETE FROM StudyPlan
-                WHERE studyPlan_id = ?
-            ''', (studyplan_id,))
+            if is_theoretical_flag == 1:
+                # Verschiebe den bestehenden Eintrag in die History-Tabelle
+                datestamp = datetime.now().strftime('%Y-%m-%d')
+                timestamp = datetime.now().strftime('%H:%M:%S')
+                
+                cursor.execute('''
+                    INSERT INTO History (
+                        studyPlan_id, user_id, is_theoretical_plan_flag, average_point, average_percentage, datestamp, timestamp
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                ''', (studyplan_id, user_id, is_theoretical_flag, average_point, average_percentage, datestamp, timestamp))
 
-        # Füge einen neuen Eintrag in die StudyPlan-Tabelle ein
-        cursor.execute('''
-            INSERT INTO StudyPlan (
-                user_id, is_theoretical_plan_flag, average_point, average_percentage
-            ) VALUES (?, ?, ?, ?)
-        ''', (user_id, is_theoretical, average_point, average_percentage))
+                # Lösche den existierenden Eintrag aus der StudyPlan-Tabelle
+                cursor.execute('''
+                    DELETE FROM StudyPlan
+                    WHERE studyPlan_id = ?
+                ''', (studyplan_id,))
+
+            else:
+                # Überschreibe den bestehenden Eintrag in der StudyPlan-Tabelle
+                cursor.execute('''
+                    UPDATE StudyPlan
+                    SET is_theoretical_plan_flag = ?, average_point = ?, average_percentage = ?
+                    WHERE studyPlan_id = ?
+                ''', (is_theoretical, average_point, average_percentage, studyplan_id))
+        else:
+            # Füge einen neuen Eintrag in die StudyPlan-Tabelle ein
+            cursor.execute('''
+                INSERT INTO StudyPlan (
+                    user_id, is_theoretical_plan_flag, average_point, average_percentage
+                ) VALUES (?, ?, ?, ?)
+            ''', (user_id, is_theoretical, average_point, average_percentage))
 
         # Überprüfe, ob die user_id mehr als drei Einträge in der Tabelle History hat
         cursor.execute('''
