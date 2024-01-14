@@ -18,7 +18,7 @@ def insert_into_studyplan(user_id, is_theoretical, average_point, average_percen
             WHERE user_id = ? AND is_theoretical_plan_flag = ?
         ''', (user_id, is_theoretical))
         existing_entry = cursor.fetchone()
-
+        
         if existing_entry:
             # Wenn ein Eintrag für die user_id mit is_theoretical_plan_flag = is_theoretical existiert
             studyplan_id, _ = existing_entry
@@ -59,6 +59,18 @@ def insert_into_studyplan(user_id, is_theoretical, average_point, average_percen
                 ) VALUES (?, ?, ?, ?)
             ''', (user_id, is_theoretical, average_point, average_percentage))
 
+             # Füge einen Eintrag in die History-Tabelle ein, wenn is_theoretical_plan_flag = 1
+            if is_theoretical == 1:
+                studyplan_id = cursor.lastrowid  # Erhalte die zuletzt eingefügte studyPlan_id
+                datestamp = datetime.now().strftime('%Y-%m-%d')
+                timestamp = datetime.now().strftime('%H:%M:%S')
+
+                cursor.execute('''
+                    INSERT INTO History (
+                        studyPlan_id, user_id, is_theoretical_plan_flag, average_point, average_percentage, datestamp, timestamp
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                ''', (studyplan_id, user_id, is_theoretical, average_point, average_percentage, datestamp, timestamp))
+
         # Überprüfe, ob die user_id mehr als drei Einträge in der Tabelle History hat
         cursor.execute('''
             SELECT COUNT(*) AS entry_count
@@ -84,7 +96,8 @@ def insert_into_studyplan(user_id, is_theoretical, average_point, average_percen
         conn.close()
 
         print("Werte erfolgreich zur Tabelle 'StudyPlan' hinzugefügt/aktualisiert.")
-        return True
+        return studyplan_id
+
 
     except sqlite3.Error as e:
         print(f"Fehler beim Zugriff auf die SQLite-Datenbank: {e}")

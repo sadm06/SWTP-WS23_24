@@ -16,10 +16,15 @@ from insert_StudyPlan import insert_into_studyplan
 # Beispielwerte
 
 module_code = 'CS1028'
-user_id = 11
+user_id = 12121212
 is_theoretical = 0  # Beispielwert für is_theoretical (Integer erstzt Boolean)
-average_point = 23.0
-average_percentage = 30
+average_point = 46.0
+average_percentage = 60
 
 # Aufruf der Funktion mit den Beispielwerten
-insert_into_studyplan(user_id, is_theoretical, average_point, average_percentage, db_path)
+result= insert_into_studyplan(user_id, is_theoretical, average_point, average_percentage, db_path)
+
+if result is not False:
+    print(f"Eintrag erfolgreich hinzugefügt/aktualisiert. studyPlan_id: {result}")
+else:
+    print("Fehler beim Hinzufügen/Aktualisieren des Eintrags.")
