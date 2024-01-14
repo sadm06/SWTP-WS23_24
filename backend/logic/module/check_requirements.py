@@ -10,6 +10,9 @@ basedir = os.getcwd()
 # DB Directory
 db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 
+# TODO: reflexionsgespräch vor dem swt
+#       andere voraussetzungen
+
 # checks whether module requirements are fulfilled
 def check_modul_req(study_plan_id, modul_code):
     
@@ -23,7 +26,7 @@ def check_modul_req(study_plan_id, modul_code):
         not_available_modules = []
         for module in required_modules:
             if(cmSP.check_entry_in_studyplan_module(study_plan_id, module[1], db_path) == 0):
-                not_available_modules.append(moduleN.retrieve_module_name(module[1], db_path))
+                not_available_modules.append(moduleN.retrieve_module_name([module[1]], db_path))
         if(len(not_available_modules)==0):
             return const.REQUIRED_MODULES_AVAILABLE #65
         else:
