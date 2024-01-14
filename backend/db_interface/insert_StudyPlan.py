@@ -96,7 +96,8 @@ def insert_into_studyplan(user_id, is_theoretical, average_point, average_percen
         conn.close()
 
         print("Werte erfolgreich zur Tabelle 'StudyPlan' hinzugefügt/aktualisiert.")
-        return True
+        return studyplan_id
+
 
     except sqlite3.Error as e:
         print(f"Fehler beim Zugriff auf die SQLite-Datenbank: {e}")
