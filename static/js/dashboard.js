@@ -25,11 +25,14 @@ mainContent.addEventListener("click", function () {
 function showHome() {
     document.getElementById('home-section').style.display = 'block';
     document.getElementById('modulkatalog-section').style.display = 'none';
+    document.getElementById('addnote-section').style.display = 'none';
 }
 
 function showModulkatalog() {
     document.getElementById('home-section').style.display = 'none';
     document.getElementById('modulkatalog-section').style.display = 'block';
+    document.getElementById('addnote-section').style.display = 'none';
+
 }
 
 function searchModules() {
@@ -48,4 +51,10 @@ function searchModules() {
             moduleList[i].style.display = 'none';
         }
     }
+}
+
+function showAddNote() {
+    document.getElementById('home-section').style.display = 'none';
+    document.getElementById('modulkatalog-section').style.display = 'none';
+    document.getElementById('addnote-section').style.display = 'block';
 }

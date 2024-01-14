@@ -1,6 +1,9 @@
 import os
 import backend.db_interface.insert_studyPlan_module as addM
+import backend.db_interface.get_module_code as gmC
+import backend.db_interface.check_module_studyPlan as cmSP
 import backend.logic.calculation.calculation as calc
+import backend.logic.module.check_requirements as cR
 import backend.logic.constants as const
 
 # actual sys-directory
@@ -9,26 +12,26 @@ basedir = os.getcwd()
 # DB Directory
 db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 
-# TODO: get_modul_code(modul_name)
-# date in studyPlanModule - from user?
+# add module in studyPlan
+# get modul_code by module-name from frontend
+# check module is in StudyPlan saved / if yes return SAME_MODULE_ERROR
+# check if any required module / if yes return REQUIRED_MODULES_NOT_AVAILABLE and list of required modules
 
 def add_module_in_studyPlan(study_plan_id, module_name, grade_percentage, pass_flag):
-    # place holder, will be updated
-    grade_point = 0
-    modul_code = "CS2015"
-    '''
-    modul_code = get_modul_code(module_name)
+    
+    modul_code = gmC.get_module_code_by_name(module_name, db_path)
 
-    if(check_modul_is_saved(study_plan_id, modul_code) == 1):
-        return SAME_MODULE_ERROR
+    if(cmSP.check_entry_in_studyplan_module(study_plan_id, modul_code, db_path) == 1):
+        return const.SAME_MODULE_ERROR #-63
     
-    if(check_modul_req(study_plan_id, modul_code) == 0):
-        return MODULE_REQUIREMENT_ERROR
+    check_result = cR.check_modul_req(study_plan_id, modul_code)
+    if(type(check_result) is list):
+        return const.REQUIRED_MODULES_NOT_AVAILABLE, check_result #-65
     
+    # calculate point from percentage
     grade_point = calc.convert_point(grade_percentage)
 
-    '''
-
+    # insert in StudyPlan Module
     if(addM.insert_into_study_plan_module(study_plan_id,modul_code,grade_point,grade_percentage,pass_flag,db_path) == False):
         return const.DB_INSERT_ERROR #-10
     

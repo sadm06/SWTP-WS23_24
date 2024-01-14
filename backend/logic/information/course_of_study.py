@@ -9,6 +9,8 @@ basedir = os.getcwd()
 # DB Directory
 db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 
+# get the course of studies as list, all-only bachelor or only master
+
 def get_courses(diploma=all):
     if(diploma == 'bachelor'):
         return bsc.find_courses_with_degree(db_path)

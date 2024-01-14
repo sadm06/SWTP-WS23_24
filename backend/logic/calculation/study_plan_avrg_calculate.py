@@ -11,7 +11,14 @@ basedir = os.getcwd()
 # DB Directory
 db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 
+# calculate the avarage of module in a study plan and return average_point and average_percentage
+# skip the ungraded modules
+# append points and percentages of graded modules in corresponding lists
+# append the ects of graded modules in corresponding list
+
 def avarage_calculate(study_plan_id):
+
+    # get all modules in study plan as dictionary
     study_plan = spM.get_all_modules_studyPlan(study_plan_id)
 
     grade_point_list = []
