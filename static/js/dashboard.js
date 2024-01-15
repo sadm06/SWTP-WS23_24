@@ -139,6 +139,8 @@ function getModuleInfo(moduleName) {
             $('#ects').text(moduleInfo.ects);
             $('#requirements').text(moduleInfo.requirements);
             $('#modulcode').text(moduleInfo.module_code);
+            $('#studiengang').text(moduleInfo.course_of_study);
+            
         },
         error: function (error) {
             console.log('Error:', error);
