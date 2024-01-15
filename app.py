@@ -4,6 +4,8 @@ import backend.logic.constants as const
 import backend.logic.user.create_user_account as cac
 import backend.logic.information.course_of_study as cos
 import backend.logic.information.module_info as mI
+import backend.logic.information.get_modul_names as gMN
+import backend.logic.information.get_modul_info as gmI
 
 app = Flask(__name__)
 
@@ -22,11 +24,29 @@ def login():
 #dashboard.html
 @app.route('/dashboard')
 def dashboard():
-    return render_template('dashboard.html')
+    return render_template('dashboard.html') 
 
-@app.route('/get_modules', methods=['GET'])
+#add_module_container
+@app.route('/dashboard/<containerId>', methods=['GET'])
+def list_module(containerId):
+    module_list = gMN.get_module_names()
+    if(containerId=="addnote-section"):
+        print('/list_module')
+        return jsonify({'options': module_list})
+    elif(containerId=='modulkatalog-section'):
+        print('/show_catalogue')
+        return jsonify(module_list)
+
+@app.route('/get_module_info/<moduleName>', methods=['GET'])
+def get_modul_info(moduleName):
+    print(moduleName)
+    moduleInfo = gmI.get_modul_info(moduleName)
+    print(moduleInfo)
+    return jsonify(moduleInfo)
+
+@app.route('/dashboard/get_modules', methods=['GET'])
 def get_modules():
-    modules = mI.get_modul_info()
+    modules = gMN.get_module_names()
     return jsonify({'modules': modules})
 
 # register.html
