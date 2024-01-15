@@ -1,8 +1,3 @@
-# überprüft zunächst, ob es bereits einen Eintrag mit is_theoretical_plan_flag = 1 für die angegebene user_id gibt. 
-# Wenn dies der Fall ist, wird der bestehende Eintrag in die History-Tabelle verschoben, andernfalls wird ein neuer Eintrag in die StudyPlan-Tabelle eingefügt. 
-# Dabei werden auch die Spalten datestamp und timestamp in die History-Tabelle automatisch generiert und eingefügt.
-# Fügt Einträge in die Tabelle StudyPlan hinzu 
-
 import sqlite3
 from datetime import datetime
 
@@ -10,6 +5,8 @@ def insert_into_studyplan(user_id, is_theoretical, average_point, average_percen
     try:
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
+
+        studyplan_id = None  # Initialisiere studyplan_id auf None
 
         # Überprüfe, ob es bereits einen Eintrag für die gegebene user_id und is_theoretical gibt
         cursor.execute('''
@@ -31,23 +28,6 @@ def insert_into_studyplan(user_id, is_theoretical, average_point, average_percen
                     WHERE studyPlan_id = ?
                 ''', (average_point, average_percentage, studyplan_id))
 
-            # Verschiebe den bestehenden Eintrag in die History-Tabelle, wenn is_theoretical_plan_flag = 1
-            if is_theoretical == 1:
-                datestamp = datetime.now().strftime('%Y-%m-%d')
-                timestamp = datetime.now().strftime('%H:%M:%S')
-
-                cursor.execute('''
-                    INSERT INTO History (
-                        studyPlan_id, user_id, is_theoretical_plan_flag, average_point, average_percentage, datestamp, timestamp
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?)
-                ''', (studyplan_id, user_id, is_theoretical, average_point, average_percentage, datestamp, timestamp))
-
-                # Aktualisiere den bestehenden Eintrag in der StudyPlan-Tabelle
-                cursor.execute('''
-                    UPDATE StudyPlan
-                    SET average_point = ?, average_percentage = ?
-                    WHERE studyPlan_id = ?
-                ''', (average_point, average_percentage, studyplan_id))
         else:
             # Füge einen neuen Eintrag in die StudyPlan-Tabelle ein
             datestamp = datetime.now().strftime('%Y-%m-%d')
@@ -59,9 +39,11 @@ def insert_into_studyplan(user_id, is_theoretical, average_point, average_percen
                 ) VALUES (?, ?, ?, ?)
             ''', (user_id, is_theoretical, average_point, average_percentage))
 
-             # Füge einen Eintrag in die History-Tabelle ein, wenn is_theoretical_plan_flag = 1
+            # Holen Sie die zuletzt eingefügte studyPlan_id
+            studyplan_id = cursor.lastrowid
+
+            # Füge einen Eintrag in die History-Tabelle ein, wenn is_theoretical_plan_flag = 1
             if is_theoretical == 1:
-                studyplan_id = cursor.lastrowid  # Erhalte die zuletzt eingefügte studyPlan_id
                 datestamp = datetime.now().strftime('%Y-%m-%d')
                 timestamp = datetime.now().strftime('%H:%M:%S')
 
@@ -97,7 +79,6 @@ def insert_into_studyplan(user_id, is_theoretical, average_point, average_percen
 
         print("Werte erfolgreich zur Tabelle 'StudyPlan' hinzugefügt/aktualisiert.")
         return studyplan_id
-
 
     except sqlite3.Error as e:
         print(f"Fehler beim Zugriff auf die SQLite-Datenbank: {e}")
