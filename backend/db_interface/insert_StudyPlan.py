@@ -23,16 +23,32 @@ def insert_into_studyplan(user_id, is_theoretical, average_point, average_percen
         
         if existing_entry:
             # Wenn ein Eintrag für die user_id mit is_theoretical_plan_flag = is_theoretical existiert
-            studyplan_id, _ = existing_entry
+            studyplan_id, existing_is_theoretical = existing_entry
 
-            if is_theoretical == 0:
+            if existing_is_theoretical == 0:
                 # Aktualisiere den bestehenden Eintrag in der StudyPlan-Tabelle
                 cursor.execute('''
                     UPDATE StudyPlan
                     SET average_point = ?, average_percentage = ?
-                    WHERE studyPlan_id = ?
+                    WHERE studyPlan_id = ? AND is_theoretical_plan_flag = 0
                 ''', (average_point, average_percentage, studyplan_id))
+            elif existing_is_theoretical == 1:
+                # Verschiebe den bestehenden Eintrag in die History-Tabelle
+                datestamp = datetime.now().strftime('%Y-%m-%d')
+                timestamp = datetime.now().strftime('%H:%M:%S')
 
+                cursor.execute('''
+                    INSERT INTO History (
+                        studyPlan_id, user_id, is_theoretical_plan_flag, average_point, average_percentage, datestamp, timestamp
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                ''', (studyplan_id, user_id, is_theoretical, average_point, average_percentage, datestamp, timestamp))
+
+                # Aktualisiere den bestehenden Eintrag in der StudyPlan-Tabelle
+                cursor.execute('''
+                    UPDATE StudyPlan
+                    SET average_point = ?, average_percentage = ?
+                    WHERE studyPlan_id = ? AND is_theoretical_plan_flag = 1
+                ''', (average_point, average_percentage, studyplan_id))
         else:
             # Füge einen neuen Eintrag in die StudyPlan-Tabelle ein
             datestamp = datetime.now().strftime('%Y-%m-%d')
@@ -44,7 +60,7 @@ def insert_into_studyplan(user_id, is_theoretical, average_point, average_percen
                 ) VALUES (?, ?, ?, ?)
             ''', (user_id, is_theoretical, average_point, average_percentage))
 
-            # Holen Sie die zuletzt eingefügte studyPlan_id
+            # Hole die zuletzt eingefügte studyPlan_id
             studyplan_id = cursor.lastrowid
 
             # Füge einen Eintrag in die History-Tabelle ein, wenn is_theoretical_plan_flag = 1
