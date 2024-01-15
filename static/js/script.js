@@ -4,6 +4,7 @@ function showLoginContainer() {
 
     document.getElementById("login-register-buttons").style.display = "none";
     document.getElementById("loginContainer").style.display = "block";
+    document.getElementById("successRegisterContainer").style.display = "none";
 }
 
 function showRegisterContainer() {
@@ -20,6 +21,7 @@ function showLoginForm() {
     document.getElementById("registerContainer").style.display = "none";
     document.getElementById("loginContainer").style.display = "none";
     document.getElementById("login-register-buttons").style.display = "block";
+    document.getElementById("successRegisterContainer").style.display = "none";
 }
 
 function showSuccessRegisterContainer() {
@@ -100,7 +102,7 @@ function submitRegistrationForm(event) {
                 console.error('Error:', error);
             });
 
-        document.querySelector('form').submit();
+        //document.querySelector('form').submit();
     }
 }
 

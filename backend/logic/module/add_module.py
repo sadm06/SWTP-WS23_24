@@ -23,13 +23,14 @@ db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 
 
 def add_module_in_studyPlan(study_plan_id, module_name, grade_percentage=0, pass_flag = 1):
-  
+       
     modul_code = gmC.get_module_code_by_name(module_name, db_path)
 
     if(cmSP.check_entry_in_studyplan_module(study_plan_id, modul_code, db_path) == 1):
         return const.SAME_MODULE_ERROR #-63
     
     check_result = cR.check_modul_req(study_plan_id, modul_code)
+    
     if(type(check_result) is list):
         return const.REQUIRED_MODULES_NOT_AVAILABLE, check_result #-65
     

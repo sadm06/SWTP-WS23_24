@@ -26,13 +26,40 @@ function showHome() {
     document.getElementById('home-section').style.display = 'block';
     document.getElementById('modulkatalog-section').style.display = 'none';
     document.getElementById('addnote-section').style.display = 'none';
+    document.getElementById('note-section').style.display = 'none';
 }
 
 function showModulkatalog() {
+
+    $(document).ready(function () {
+        // Fetch product names
+        $.ajax({
+            url: '/dashboard/modulkatalog-section',
+            type: 'GET',
+            success: function (module_list) {
+                // Generate list items dynamically
+                var listHtml = '';
+                module_list.forEach(function (moduleName) {
+                    listHtml += '<li class="col-md-2"><button id="modulButton" type="button" class="btn btn-link text-light module-button custom-size text-truncate" data-bs-toggle="modal" data-bs-target="#moduleModal" data-module="' + moduleName + '">' + moduleName + '</button></li>';
+                });
+                $('#moduleList').html(listHtml);
+
+                $('#moduleModal').on('show.bs.modal', function (event) {
+                    var button = $(event.relatedTarget); // Button that triggered the modal
+                    var moduleName = button.data('module'); // Extract module name from data-module attribute
+                    $('#moduleModalLabel').text(moduleName);
+                    getModuleInfo(moduleName);
+                });
+            },
+            error: function (error) {
+                console.log('Error:', error);
+            }
+        });
+    });
     document.getElementById('home-section').style.display = 'none';
     document.getElementById('modulkatalog-section').style.display = 'block';
     document.getElementById('addnote-section').style.display = 'none';
-
+    document.getElementById('note-section').style.display = 'none';
 }
 
 function searchModules() {
@@ -54,7 +81,69 @@ function searchModules() {
 }
 
 function showAddNote() {
+    fetchOptions('/dashboard/addnote-section', '#modulenwahl')
     document.getElementById('home-section').style.display = 'none';
     document.getElementById('modulkatalog-section').style.display = 'none';
     document.getElementById('addnote-section').style.display = 'block';
+    document.getElementById('note-section').style.display = 'none';
+}
+
+function showNote() {
+    document.getElementById('home-section').style.display = 'none';
+    document.getElementById('modulkatalog-section').style.display = 'none';
+    document.getElementById('addnote-section').style.display = 'none';
+    document.getElementById('note-section').style.display = 'block';
+
+}
+
+function fetchOptions(url, containerSelector) {
+    $.ajax({
+        url: url,
+        type: 'GET',
+        success: function(data) {
+            console.log(data)
+            var optionsSelect = $(containerSelector);
+            optionsSelect.empty();
+            $.each(data.options, function(_, option) {
+                optionsSelect.append('<option value="' + option + '">' + option + '</option>');
+            });
+        },
+        error: function() {
+            console.error('Error fetching options from the server.');
+        }
+    });
+}
+
+async function getUrl(url) {
+    try {
+        var response = await fetch(url);
+
+        if (response.ok) {
+            console.log(url);
+        } else {
+            console.error('Failed to fetch data:', response.statusText);
+        }
+    } catch (error) {
+        console.error('Error during API request:', error);
+    }
+}
+
+
+function getModuleInfo(moduleName) {
+    // Fetch module information from the server
+    $.ajax({
+        url: '/get_module_info/' + moduleName,
+        type: 'GET',
+        success: function (moduleInfo) {
+            // Update the modal content
+            $('#ects').text(moduleInfo.ects);
+            $('#requirements').text(moduleInfo.requirements);
+            $('#modulcode').text(moduleInfo.module_code);
+            $('#studiengang').text(moduleInfo.course_of_study);
+            
+        },
+        error: function (error) {
+            console.log('Error:', error);
+        }
+    });
 }
