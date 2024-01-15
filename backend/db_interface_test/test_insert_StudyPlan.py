@@ -14,10 +14,8 @@ sys.path.append(db_interface_path)
 from insert_StudyPlan import insert_into_studyplan
 
 # Beispielwerte
-
-module_code = 'CS1028'
-user_id = 66667777888
-is_theoretical = 1  # Beispielwert für is_theoretical (Integer erstzt Boolean)
+user_id = 1000000000
+is_theoretical = 0  # Beispielwert für is_theoretical (Integer erstzt Boolean)
 average_point = 90.0
 average_percentage = 90
 
