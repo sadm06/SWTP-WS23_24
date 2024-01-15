@@ -18,9 +18,11 @@ h1 {
     font-size: 1.5rem;
 }
 
-body {
+html, body {
+    height: 100%;
     font-family: 'Fredoka', sans-serif;
     margin: 0;
+    padding: 0;
 }
 
 .wrapper {
@@ -30,6 +32,7 @@ body {
 .main {
     min-height: 100vh;
     width: 100%;
+    flex: 1;
     overflow: hidden;
     transition: all 0.35s ease-in-out;
     background-color: #f7f4ee;
@@ -180,11 +183,16 @@ a.sidebar-link:hover {
     margin-top: 24px;
 }
 
+#modulkatalog-section {
+    display: flex;
+    flex-direction: column;
+}
+
 #module-container {
     margin-bottom: 24px;
     margin-left: 24px;
     margin-top: 24px;
-    max-height: 200px;
+    max-height: 500px;
     overflow-y: auto;
     border: 1px solid #ccc;
     padding: 10px;
@@ -193,6 +201,13 @@ a.sidebar-link:hover {
 
 #module-container .btn {
     background-color: #AACFDB;
+    color: #2b2c44;
+}
+
+#modulButton {
+    margin-bottom: 24px;
+    color: #2b2c44;
+    text-decoration: none;
 }
 
 .custom-size {
@@ -208,6 +223,7 @@ a.sidebar-link:hover {
     border: 0px;
 }
 
-#modulenwahl, #note {
+#modulenwahl,
+#note {
     margin-left: 24px;
 }
