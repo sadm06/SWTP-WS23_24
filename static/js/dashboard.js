@@ -40,7 +40,7 @@ function showModulkatalog() {
                 // Generate list items dynamically
                 var listHtml = '';
                 module_list.forEach(function (moduleName) {
-                    listHtml += '<li class="col-md-2"><button type="button" class="btn btn-link text-light module-button custom-size text-truncate" data-bs-toggle="modal" data-bs-target="#moduleModal" data-module="' + moduleName + '">' + moduleName + '</button></li>';
+                    listHtml += '<li class="col-md-2"><button id="modulButton" type="button" class="btn btn-link text-light module-button custom-size text-truncate" data-bs-toggle="modal" data-bs-target="#moduleModal" data-module="' + moduleName + '">' + moduleName + '</button></li>';
                 });
                 $('#moduleList').html(listHtml);
 
