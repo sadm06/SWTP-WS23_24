@@ -12,6 +12,7 @@ db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 
 def get_modul_info(modul_name):
     dic = {}
+    dic['course_of_study'] = 'Informatik (B.Sc.)'
     dic['modul_name'] = modul_name
     dic['module_code'] = gmC.get_module_code_by_name(modul_name,db_path) 
     dic['ects'] = gmECTS.get_ects(dic['module_code'], db_path)
