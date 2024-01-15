@@ -27,7 +27,7 @@ def insert_into_module_requirements(module_requirements, conn):
 module_requirements = [
     ('CS1016', 'CS1013'),
     ('CS1016', 'CS1014'),
-    ('CS1017', 'CS1013'),
+    ('CS1017', 'CS1014'),
     ('CS1017', 'CS1013'),
     ('MN1009', 'MN1007'),
     ('CS1024', 'CS1013'),
