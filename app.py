@@ -1,13 +1,44 @@
 import sys, os
-from flask import Flask, request, render_template, url_for, redirect, jsonify
+from flask import Flask, request, render_template, url_for, redirect, jsonify, flash
+from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
+from itsdangerous import URLSafeTimedSerializer as Serializer
+
+import backend.db_interface.get_user_id as getUserID
 import backend.logic.constants as const
 import backend.logic.user.create_user_account as cac
 import backend.logic.information.course_of_study as cos
 import backend.logic.information.module_info as mI
 import backend.logic.information.get_modul_names as gMN
 import backend.logic.information.get_modul_info as gmI
+import backend.logic.information.get_user as getUser
+import backend.logic.password.pass_hash as ph
+from backend.logic.user.user import User
+
+# actual sys-directory
+basedir = os.getcwd()
+
+# DB Directory
+db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 
 app = Flask(__name__)
+app.config['SECRET_KEY']='my_secret_key'
+
+TOKEN_EXPIRATION_TIME = 3600
+TOKEN_SECRET_KEY = 'your_token_secret_key'
+
+login_manager = LoginManager(app)
+login_manager.login_view = 'login'
+
+token_serializer = Serializer(TOKEN_SECRET_KEY)
+
+@login_manager.user_loader
+def load_user(user_id):
+    user = getUser.get_user_info(user_id, True)
+
+    if user:
+        return User(user)
+    else:
+        return None
 
 # index.html
 @app.route('/') 
@@ -16,18 +47,36 @@ def index():
     return render_template('index.html') 
 
 # login.html
-@app.route('/login') 
-def login(): 
+
+@app.route('/login', methods=['POST'])
+def login():
     print('/login')
-    return render_template('index.html') 
+    if request.method == 'POST':
+        form_data = request.form.to_dict()       
+        print(form_data)
+        user_id = getUserID.get_user_id_by_first_name(form_data['usernamelogin'], db_path)
+        print(user_id)
+        hashed_pass = ph.hash_password(form_data['passwordlogin'])
+        if(user_id):
+            usr = getUser.get_user_info(user_id, True)
+            user = User(usr)
+        print(usr)
+        if user and user.username == form_data['usernamelogin'] and user.password == hashed_pass:
+            login_user(user)
+            token = token_serializer.dumps({'user_id': user.id})
+            return jsonify({'token': token})
+        else:
+            return jsonify({'error': 'Invalid credentials'}), 401 
 
 #dashboard.html
 @app.route('/dashboard')
+@login_required
 def dashboard():
     return render_template('dashboard.html') 
 
 #add_module_container
 @app.route('/dashboard/<containerId>', methods=['GET'])
+@login_required
 def list_module(containerId):
     module_list = gMN.get_module_names()
     if(containerId=="addnote-section"):
@@ -38,6 +87,7 @@ def list_module(containerId):
         return jsonify(module_list)
 
 @app.route('/get_module_info/<moduleName>', methods=['GET'])
+@login_required
 def get_modul_info(moduleName):
     print(moduleName)
     moduleInfo = gmI.get_modul_info(moduleName)
@@ -45,6 +95,7 @@ def get_modul_info(moduleName):
     return jsonify(moduleInfo)
 
 @app.route('/dashboard/get_modules', methods=['GET'])
+@login_required
 def get_modules():
     modules = gMN.get_module_names()
     return jsonify({'modules': modules})
