@@ -121,7 +121,7 @@
         <div id="loginContainer">
             <!-- Login form content goes here -->
             <h2>Anmelden</h2>
-            <form>
+            <form id="loginForm">
                 <!-- Login form fields go here -->
                 <div class="mb-3">
                     <label for="usernamelogin" class="form-label">Benutzername</label>
@@ -132,7 +132,7 @@
                     <label for="passwordlogin" class="form-label">Passwort</label>
                     <input type="passwordlogin" class="form-control" id="passwordlogin" name="passwordlogin">
                 </div>
-                <button type="submit" class="btn btn-primary" onclick="" id="logButton">Anmelden</button>
+                <button type="submit" class="btn btn-primary" onclick="submitLoginForm(event)" id="logButton">Anmelden</button>
                 <p onclick="showLoginForm()">Zurück zum Start</p>
             </form>
         </div>

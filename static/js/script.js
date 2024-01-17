@@ -1,11 +1,11 @@
 function showLoginContainer() {
-
-    getUrl('/login')
-
+    //getUrl('/login')
+    
     document.getElementById("login-register-buttons").style.display = "none";
     document.getElementById("loginContainer").style.display = "block";
     document.getElementById("successRegisterContainer").style.display = "none";
 }
+
 
 function showRegisterContainer() {
 
@@ -106,6 +106,29 @@ function submitRegistrationForm(event) {
     }
 }
 
+function submitLoginForm(event) {
+    event.preventDefault();
+
+    const form = document.getElementById('loginForm');
+    const formData = new FormData(form);
+
+    fetch('/login', {
+        method: 'POST',
+        body: formData
+    })
+        .then(response => {
+            if (response.ok) {
+                window.location.href = '/dashboard';
+                return response.json();
+            } else {
+                alert('Invalid credentials. Please try again.')
+                //window.location.href = '/';
+            } 
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
+}
 
 async function getUrl(url) {
     try {
