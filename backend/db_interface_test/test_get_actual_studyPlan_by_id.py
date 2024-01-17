@@ -14,7 +14,7 @@ sys.path.append(db_interface_path)
 from get_actual_studyPlan_by_id import get_actual_studyplan_by_id
 
 # Beispielwert für die studyPlan_id
-user_id = 5 
+user_id = 14777
 
 # Aufruf der Funktion und Ausgabe des Eintrags mit der höchsten studyPlan_id für die angegebene user_id und is_theoretical_plan_flag = 0
 highest_studyplan = get_actual_studyplan_by_id(user_id, db_path)

@@ -6,6 +6,7 @@ def get_actual_studyplan_by_id(user_id, db_path):
         cursor = conn.cursor()
 
         # SQL-Abfrage, um den Eintrag mit der höchsten studyPlan_id mit is_theoretical_plan_flag = 0 für eine bestimmte user_id zu erhalten
+         #0 = ist tatsächlicher Plan
         query = '''
             SELECT *
             FROM StudyPlan
