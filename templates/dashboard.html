@@ -20,6 +20,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka&display=swap" rel="stylesheet">
 
+  <!-- Add Select2 CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
+
   <!-- Import CSS -->
   <link href="../static/css/dashboard.css" rel="stylesheet">
 
@@ -210,18 +213,19 @@
       <div class="modal fade" id="moduleModal" tabindex="-1" aria-labelledby="moduleModalLabel" aria-hidden="true">
         <div class="modal-dialog">
           <div class="modal-content">
-            <div class="modal-header" >
+            <div class="modal-header">
               <!-- TODO: Replace with actual module name ... -->
               <h5 class="modal-title" id="moduleModalLabel"> </h5>
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
               <p id="modalContent">
-                <b >Studiengang: </b> <span id="studiengang"></span> <!-- TODO: Module data goes here --> <br>
-                <b >Modulcode:</b> <span id="modulcode" ></span>  <!-- TODO: Module data goes here --> <br>
-                <b >ECTS:</b> <span id="ects"></span> <!-- TODO: Module data goes here --> <br>
+                <b>Studiengang: </b> <span id="studiengang"></span> <!-- TODO: Module data goes here --> <br>
+                <b>Modulcode:</b> <span id="modulcode"></span> <!-- TODO: Module data goes here --> <br>
+                <b>ECTS:</b> <span id="ects"></span> <!-- TODO: Module data goes here --> <br>
                 <b id="sws">SWS:</b> <!-- TODO: Module data goes here --> <br>
-                <b >Voraussetzungen:</b> <bspan id="requirements"></span><!-- TODO: Module data goes here --> <br>
+                <b>Voraussetzungen:</b>
+                <bspan id="requirements"></span><!-- TODO: Module data goes here --> <br>
               </p>
             </div>
             <div class="modal-footer">
@@ -232,11 +236,11 @@
       </div>
     </div>
 
-    <!-- Noten hinzufügen -->
+    <!-- Studyplan erstellen -->
     <div id="addnote-section" class="main p-3" style="display: none;">
       <div class="text-center" style="margin-bottom: 24px;">
         <h1>
-          noten hinzufügen
+          studyplan erstellen
         </h1>
       </div>
       <div id="profile-logo"> <!-- New element for the profile logo -->
@@ -245,19 +249,23 @@
       <main class="content px-3 py-2">
         <div class="container-fluid">
           <div class="mb-3">
+            <h6 style="margin-left: 24px;">
+              Module suchen
+            </h6>
             <!-- TODO: Module list goes here.. -->
             <select id="modulenwahl" class="form-control" name="modulenwahl">
               <!--<option value="" disabled selected hidden>wähl ein Modul aus...</option>-->
               <!-- Add other options here -->
             </select>
           </div>
-          <div class="d-flex justify-content-between">
+          <div class="d-flex">
             <div class="mb-2">
               <input type="note" class="form-control" id="note" name="note" aria-describedby="inputNote"
-                style="width: 200px;" placeholder="Note (0-100)">
+                style="width: 15rem;" placeholder="Note (0-100) oder (BE/NBE)">
             </div>
             <!-- TODO: Add js script here -->
-            <button type="submit" class="btn btn-primary ml-auto" onclick="" id="addButton">Hinzufügen</button>
+            <button type="submit" class="btn btn-primary ml-2" onclick="" id="addButton"
+              style="margin-left: 2em; height: 2.3rem;">Hinzufügen</button>
           </div>
 
           <!-- Table Element -->
@@ -273,8 +281,10 @@
                   <tr>
                     <th scope="col">Modulcode</th>
                     <th scope="col">Modulname</th>
-                    <th scope="col">ECTS</th>
                     <th scope="col">Note</th>
+                    <th scope="col">Punkte</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">ECTS</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -282,14 +292,18 @@
                   <tr>
                     <th scope="row">CS1017</th>
                     <td>Algorithmen und Datenstrukturen</td>
-                    <td>6</td>
                     <td>2,4</td>
+                    <td>81</td>
+                    <td>BE</td>
+                    <td>6</td>
                   </tr>
                   <tr>
                     <th scope="row">CS1022</th>
                     <td>Betriebssysteme</td>
-                    <td>6</td>
                     <td>1,3</td>
+                    <td>95</td>
+                    <td>BE</td>
+                    <td>6</td>
                   </tr>
                 </tbody>
               </table>
@@ -311,6 +325,22 @@
       </div>
       <main class="content px-3 py-2">
         <div class="container-fluid">
+          <div class="mb-3">
+            <!-- TODO: Module list goes here.. -->
+            <select id="modulenwahl" class="form-control" name="modulenwahl">
+              <!--<option value="" disabled selected hidden>wähl ein Modul aus...</option>-->
+              <!-- Add other options here -->
+            </select>
+          </div>
+          <div class="d-flex">
+            <div class="mb-2">
+              <input type="note" class="form-control" id="note" name="note" aria-describedby="inputNote"
+                style="width: 15rem;" placeholder="Note (0-100) oder (BE/NBE)">
+            </div>
+            <!-- TODO: Add js script here -->
+            <button type="submit" class="btn btn-primary ml-2" onclick="" id="addButton"
+              style="margin-left: 2em; height: 2.3rem;">Hinzufügen</button>
+          </div>
           <!-- Table Element -->
           <div class="card border-0">
             <div class="card-header">
@@ -352,13 +382,33 @@
   </div>
 
   <!-- jQuery import for ajax -->
-  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <!-- import for select2 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
 
   <!-- JS Bootstrap Bundle with Popper -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
     crossorigin="anonymous"></script>
   <script src="../static/js/dashboard.js"></script>
+
+  <script>
+    // Initialize Select2
+    $(document).ready(function () {
+      $('#modulenwahl').select2({
+        width: '100%',
+        height: '2em',
+        placeholder: 'Suche nach einem Modul...',
+        allowClear: true,
+      });
+
+      $('.select2-container').css({
+            'margin-left': '24px',
+            'width': 'calc(100% - 24px)'
+        });
+    });
+  </script>
 
 </body>
 
