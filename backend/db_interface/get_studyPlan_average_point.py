@@ -1,22 +1,30 @@
-# Funktion um den average_point basierend auf der studyplan_id zu erhalten
+# Funktion um den average_point und average_percentage basierend auf der studyplan_id zu erhalten
 import sqlite3
+import os
+import sys
 
 def get_average_point_by_studyplan_id(studyplan_id, db_path):
     try:
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
 
-        # SQL-Abfrage, um den Wert von average_point basierend auf studyplan_id zu erhalten
+        # SQL-Abfrage, um den Durchschnittspunkt und den Durchschnittsprozentsatz basierend auf der studyplan_id zu erhalten
         query = '''
-            SELECT average_point
+            SELECT average_point, average_percentage
             FROM StudyPlan
-            WHERE studyPlan_id = ?
+            WHERE studyplan_id = ?
         '''
+        
+        # Ausführung der Abfrage
         cursor.execute(query, (studyplan_id,))
         result = cursor.fetchone()
 
+        # Verbindung schließen
+        conn.close()
+
+        # Wenn ein Datensatz gefunden wurde, gebe average_point und average_percentage als Tuple zurück, sonst None
         if result:
-            return result[0]  # Gibt den Wert von average_point zurück
+            return result
         else:
             return None
 
