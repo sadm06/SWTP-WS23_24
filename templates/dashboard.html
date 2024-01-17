@@ -31,7 +31,7 @@
 
 <body>
 
-  <!-- Home Dashboard -->
+  <!-- Sidebar -->
   <div class="wrapper">
     <div id="overlay"></div>
     <aside id="sidebar">
@@ -124,8 +124,22 @@
                   <div class="row g-0 w-100">
                     <div class="col-6">
                       <div class="p-3 m-1">
-                        <!-- TODO: this text is supposed to be filled with actual Notendurchschnitt -->
-                        <p class="mb-0">2,4</p>
+                        <table class="table">
+                          <thead>
+                            <tr>
+                              <th scope="col">Note</th>
+                              <th scope="col">Punkte</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>Cell 1</td>
+                              <!-- TODO: this text is supposed to be filled with actual Notendurchschnitt -->
+                              <td>Cell 2</td>
+                              <!-- TODO: this text is supposed to be filled with actual Notendurchschnitt -->
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </div>
                   </div>
@@ -154,17 +168,25 @@
           </div>
           <div class="card border-0" style="cursor: pointer;" onclick="showNote()">
             <div class="card-header">
-              <h5 class="card-title">
-                leistungsübersicht
-              </h5>
-              <h6 class="card-subtitle text-muted">
-                hier klicken, um mehr über deine Leistung zu erfahren.
-              </h6>
+              <h5 class="card-title">leistungsübersicht</h5>
+              <h6 class="card-subtitle text-muted">hier klicken, um mehr über deine Leistung zu erfahren.</h6>
             </div>
-            <div class="card-body d-flex align-items-center justify-content-center">
-              <img src="../static/resources/trophy_gold.png" class="img-fluid illustration-img mr-4" alt="">
-              <img src="../static/resources/trophy_silver.png" class="img-fluid illustration-img mx-4" alt="">
-              <img src="../static/resources/trophy_bronze.png" class="img-fluid illustration-img ml-4" alt="">
+            <div class="card-body d-flex justify-content-center">
+              <div class="col-4 text-center">
+                <img src="../static/resources/trophy_gold.png" class="img-fluid illustration-img mx-4" alt="">
+                <p class="text-truncate">Text for Trophy Gold</p>
+                <p class="text-truncate">Note for Trophy Gold</p>
+              </div>
+              <div class="col-4 text-center">
+                <img src="../static/resources/trophy_silver.png" class="img-fluid illustration-img mx-4" alt="">
+                <p class="text-truncate">Text for Trophy Silver</p>
+                <p class="text-truncate">Note for Trophy Silver</p>
+              </div>
+              <div class="col-4 text-center">
+                <img src="../static/resources/trophy_bronze.png" class="img-fluid illustration-img mx-4" alt="">
+                <p class="text-truncate">Text for Trophy Bronze</p>
+                <p class="text-truncate">Note for Trophy Bronze</p>
+              </div>
             </div>
           </div>
         </div>
@@ -404,9 +426,9 @@
       });
 
       $('.select2-container').css({
-            'margin-left': '24px',
-            'width': 'calc(100% - 24px)'
-        });
+        'margin-left': '24px',
+        'width': 'calc(100% - 24px)'
+      });
     });
   </script>
 
