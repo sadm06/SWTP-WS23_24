@@ -13,14 +13,14 @@ sys.path.append(db_interface_path)
 
 from get_theoretical_studyPlan_by_id import get_actual_studyplan_by_id
 
-# Beispielwert für die studyPlan_id
+
 user_id = 14777
 
-# Aufruf der Funktion und Ausgabe des Eintrags mit der höchsten studyPlan_id für die angegebene user_id und is_theoretical_plan_flag = 0
-highest_studyplan = get_actual_studyplan_by_id(user_id, db_path)
+# Aufruf der Funktion
+studyplan = get_actual_studyplan_by_id(user_id, db_path)
 
-if highest_studyplan is not None:
-    print(f"Highest StudyPlan for user_id {user_id} with is_theoretical_plan_flag = 0:")
-    print(highest_studyplan)
+if studyplan is not None:
+    print(f"Theoretischer StudyPlan für die user_id {user_id} mit is_theoretical_plan_flag = 0:")
+    print(studyplan)
 else:
-    print(f"Fehler beim Abrufen des höchsten StudyPlans für user_id {user_id} oder kein StudyPlan gefunden.")
+    print(f"Fehler beim Abrufen des StudyPlans für user_id {user_id} oder kein StudyPlan gefunden.")
