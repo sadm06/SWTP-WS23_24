@@ -81,7 +81,7 @@ function searchModules() {
 }
 
 function showAddNote() {
-    fetchOptions('/dashboard/addnote-section', '#modulenwahl')
+    fetchOptions('/dashboard/addnote-section', '#modulenwahl');
     document.getElementById('home-section').style.display = 'none';
     document.getElementById('modulkatalog-section').style.display = 'none';
     document.getElementById('addnote-section').style.display = 'block';
@@ -89,6 +89,7 @@ function showAddNote() {
 }
 
 function showNote() {
+    fetchOptions('/dashboard/note-section', '#modulenwahl2');
     document.getElementById('home-section').style.display = 'none';
     document.getElementById('modulkatalog-section').style.display = 'none';
     document.getElementById('addnote-section').style.display = 'none';
@@ -139,6 +140,8 @@ function getModuleInfo(moduleName) {
             $('#requirements').text(moduleInfo.requirements);
             $('#modulcode').text(moduleInfo.module_code);
             $('#studiengang').text(moduleInfo.course_of_study);
+            $('#sws').text(moduleInfo.sws);
+            $('#teacher').text(moduleInfo.teacher);
             
         },
         error: function (error) {

@@ -1,11 +1,11 @@
 function showLoginContainer() {
-
-    getUrl('/login')
-
+    //getUrl('/login')
+    
     document.getElementById("login-register-buttons").style.display = "none";
     document.getElementById("loginContainer").style.display = "block";
     document.getElementById("successRegisterContainer").style.display = "none";
 }
+
 
 function showRegisterContainer() {
 
@@ -106,6 +106,41 @@ function submitRegistrationForm(event) {
     }
 }
 
+function submitLoginForm(event) {
+    event.preventDefault();
+
+    const form = document.getElementById('loginForm');
+    const formData = new FormData(form);
+
+    fetch('/login', {
+        method: 'POST',
+        body: formData
+    })
+        .then(response => {
+            if (response.ok) {
+            // Extract and use the token from the response
+            return response.json();
+        } else {
+            // Handle the case where the server returns an error
+            if (response.status === 401) {
+                alert('Invalid credentials. Please try again.');
+            } else {
+                alert('An error occurred. Please try again later.');
+            }
+            throw new Error('Login failed'); // Ensure that the Promise is rejected for non-ok responses
+        }
+        })
+        .then(data => {
+            // Use the token for further actions (e.g., store it in localStorage)
+            const token = data.token;
+
+            // Redirect to the dashboard
+            window.location.href = `/dashboard?token=${token}`;
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
+}
 
 async function getUrl(url) {
     try {

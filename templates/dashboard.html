@@ -93,7 +93,7 @@
     <div id="home-section" class="main p-3">
       <div class="text-center">
         <h1>
-          hallo, Max ;)
+          hallo, {{user_vorname}} ;)
         </h1>
       </div>
       <div id="profile-logo"> <!-- New element for the profile logo -->
@@ -348,8 +348,11 @@
       <main class="content px-3 py-2">
         <div class="container-fluid">
           <div class="mb-3">
+            <h6 style="margin-left: 24px;">
+              Module suchen
+            </h6>
             <!-- TODO: Module list goes here.. -->
-            <select id="modulenwahl" class="form-control" name="modulenwahl">
+            <select id="modulenwahl2" class="form-control" name="modulenwahl2">
               <!--<option value="" disabled selected hidden>wähl ein Modul aus...</option>-->
               <!-- Add other options here -->
             </select>
@@ -419,6 +422,20 @@
     // Initialize Select2
     $(document).ready(function () {
       $('#modulenwahl').select2({
+        width: '100%',
+        height: '2em',
+        placeholder: 'Suche nach einem Modul...',
+        allowClear: true,
+      });
+
+      $('.select2-container').css({
+        'margin-left': '24px',
+        'width': 'calc(100% - 24px)'
+      });
+    });
+
+    $(document).ready(function () {
+      $('#modulenwahl2').select2({
         width: '100%',
         height: '2em',
         placeholder: 'Suche nach einem Modul...',

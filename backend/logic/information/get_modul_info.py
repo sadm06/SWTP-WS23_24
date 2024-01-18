@@ -3,6 +3,8 @@ import backend.db_interface.get_module_code as gmC
 import backend.db_interface.get_module_ects as gmECTS
 import backend.db_interface.get_required_modules as grM
 import backend.db_interface.get_module_name_by_code as gMN
+import backend.db_interface.get_module_sws as gMSWS
+import backend.db_interface.print_prof_module as getProf
 
 # actual sys-directory
 basedir = os.getcwd()
@@ -16,6 +18,8 @@ def get_modul_info(modul_name):
     dic['modul_name'] = modul_name
     dic['module_code'] = gmC.get_module_code_by_name(modul_name,db_path) 
     dic['ects'] = gmECTS.get_ects(dic['module_code'], db_path)
+    dic['sws'] = gMSWS.get_sws(dic['module_code'], db_path)
+    dic['teacher'] = getProf.get_module_info(dic['module_code'], db_path)[modul_name][0]
 
     r = ""
     req_mod = grM.get_module_requirements(dic['module_code'], db_path)
