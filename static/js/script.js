@@ -118,12 +118,24 @@ function submitLoginForm(event) {
     })
         .then(response => {
             if (response.ok) {
-                window.location.href = '/dashboard';
-                return response.json();
+            // Extract and use the token from the response
+            return response.json();
+        } else {
+            // Handle the case where the server returns an error
+            if (response.status === 401) {
+                alert('Invalid credentials. Please try again.');
             } else {
-                alert('Invalid credentials. Please try again.')
-                //window.location.href = '/';
-            } 
+                alert('An error occurred. Please try again later.');
+            }
+            throw new Error('Login failed'); // Ensure that the Promise is rejected for non-ok responses
+        }
+        })
+        .then(data => {
+            // Use the token for further actions (e.g., store it in localStorage)
+            const token = data.token;
+
+            // Redirect to the dashboard
+            window.location.href = `/dashboard?token=${token}`;
         })
         .catch(error => {
             console.error('Error:', error);
