@@ -107,6 +107,12 @@ def dashboard():
 def list_module(containerId):
     module_list = gMN.get_module_names()
     if(containerId=="addnote-section" or containerId=="note-section"):
+        # theoretical_paln
+        print('/list_module')
+        studyPlan = getSPlan.get_studyPlan_info(current_user.id, 1)
+        return jsonify({'options': module_list, 'studyPlan': studyPlan})
+    elif(containerId=="note-section"):
+        # actual_plan
         print('/list_module')
         studyPlan = getSPlan.get_studyPlan_info(current_user.id)
         return jsonify({'options': module_list, 'studyPlan': studyPlan})
