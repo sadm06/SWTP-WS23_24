@@ -90,7 +90,20 @@ function submitRegistrationForm(event) {
             method: 'POST',
             body: formData
         })
-            .then(response => response.json())
+            .then(response => {
+                if (response.ok) {
+                // Extract and use the token from the response
+                return response.json();
+            } else {
+                // Handle the case where the server returns an error
+                if (response.status === 400) {
+                    alert('User exists. Try to log in!');
+                } else {
+                    alert('An error occurred. Please try again later.');
+                }
+                throw new Error('Login failed'); // Ensure that the Promise is rejected for non-ok responses
+            }
+            })
             .then(data => {
                 console.log(data);
                 
@@ -102,7 +115,6 @@ function submitRegistrationForm(event) {
                 console.error('Error:', error);
             });
 
-        //document.querySelector('form').submit();
     }
 }
 
