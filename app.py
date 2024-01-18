@@ -14,6 +14,7 @@ import backend.logic.information.get_modul_info as gmI
 import backend.logic.information.get_user as getUser
 import backend.logic.password.pass_hash as ph
 import backend.logic.information.get_studyPlan as getSPlan
+import backend.logic.information.study_plan_module as studyPlanModule
 from backend.logic.user.user import User
 
 
@@ -106,16 +107,24 @@ def dashboard():
 @login_required
 def list_module(containerId):
     module_list = gMN.get_module_names()
-    if(containerId=="addnote-section" or containerId=="note-section"):
-        # theoretical_paln
+    if(containerId=="addnote-section"):
+        # theoretical_plan
         print('/list_module')
         studyPlan = getSPlan.get_studyPlan_info(current_user.id, 1)
-        return jsonify({'options': module_list, 'studyPlan': studyPlan})
+        if(studyPlan['studyPlan_id']):
+            studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan['studyPlan_id'])
+        else:
+            studyPlan_module = []
+        return jsonify({'options': module_list, 'studyPlan': studyPlan, 'studyPlan_module': studyPlan_module})
     elif(containerId=="note-section"):
         # actual_plan
         print('/list_module')
         studyPlan = getSPlan.get_studyPlan_info(current_user.id)
-        return jsonify({'options': module_list, 'studyPlan': studyPlan})
+        if(studyPlan['studyPlan_id']):
+            studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan['studyPlan_id'])   
+        else:
+            studyPlan_module = []
+        return jsonify({'options': module_list, 'studyPlan': studyPlan, 'studyPlan_module': studyPlan_module})
     elif(containerId=='modulkatalog-section'):
         print('/show_catalogue')
         return jsonify(module_list)
