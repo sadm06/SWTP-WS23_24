@@ -128,14 +128,14 @@
                           <thead>
                             <tr>
                               <th scope="col">Note</th>
-                              <th scope="col">Punkte</th>
+                              <th scope="col">%Punkte</th>
                             </tr>
                           </thead>
                           <tbody>
                             <tr>
-                              <td>Cell 1</td>
+                              <td>{{mean_point}}</td>
                               <!-- TODO: this text is supposed to be filled with actual Notendurchschnitt -->
-                              <td>Cell 2</td>
+                              <td>{{mean_percent}}</td>
                               <!-- TODO: this text is supposed to be filled with actual Notendurchschnitt -->
                             </tr>
                           </tbody>
@@ -158,7 +158,7 @@
                     <div class="col-6">
                       <div class="p-3 m-1">
                         <!-- TODO: this text is supposed to be filled with actual credit points -->
-                        <p class="mb-0">72</p>
+                        <p class="mb-0">{{ects}}</p>
                       </div>
                     </div>
                   </div>
@@ -336,6 +336,12 @@
                     </td>
                   </tr>
                 </tbody>
+                <th scope="row"></th>
+                <td></td>
+                <td id="averagePoint_th"></td>
+                <td id="averagePercent_th"></td>
+                <td></td>
+                <td id="ects_th"></td>
               </table>
             </div>
           </div>
@@ -385,10 +391,12 @@
               <table class="table">
                 <thead>
                   <tr>
-                    <th scope="col">Code</th>
+                    <th scope="col">Modulcode</th>
                     <th scope="col">Modulname</th>
-                    <th scope="col">ECTS</th>
                     <th scope="col">Note</th>
+                    <th scope="col">Punkte</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">ECTS</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -396,16 +404,26 @@
                   <tr>
                     <th scope="row">CS1017</th>
                     <td>Algorithmen und Datenstrukturen</td>
-                    <td>6</td>
                     <td>2,4</td>
+                    <td>81</td>
+                    <td>BE</td>
+                    <td>6</td>
                   </tr>
                   <tr>
                     <th scope="row">CS1022</th>
                     <td>Betriebssysteme</td>
-                    <td>6</td>
                     <td>1,3</td>
+                    <td>95</td>
+                    <td>BE</td>
+                    <td>6</td>
                   </tr>
                 </tbody>
+                <th scope="row"></th>
+                <td></td>
+                <td id="averagePoint_th"></td>
+                <td id="averagePercent_th"></td>
+                <td></td>
+                <td id="ects_th"></td>
               </table>
             </div>
           </div>
