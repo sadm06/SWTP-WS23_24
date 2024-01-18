@@ -110,7 +110,7 @@ function fetchOptions(url, containerSelector, is_thoretical) {
             var table_info = '';
             console.log(data.studyplan_module)
             if(data.studyPlan_module.length == 0){
-                table_info += '<tr><th scope="row"></th><td></td><td></td><td></td><td></td><td></td><button class="btn btn-sm btn-primary" onclick="editRow(this)">Edit</button></tr>';
+                table_info += '<tr><th scope="row"></th><td></td><td></td><td></td><td></td><td></td></tr>';
             } else {
                 data.studyPlan_module.forEach(function (module) {
                     table_info += '<tr><th scope="row"> '+ module.modul_code +' </th> \
