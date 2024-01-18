@@ -2,6 +2,7 @@ import sys, os
 from flask import Flask, request, render_template, url_for, redirect, jsonify, flash
 from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
 from itsdangerous import URLSafeTimedSerializer as Serializer
+from itsdangerous import SignatureExpired, BadSignature
 
 import backend.db_interface.get_user_id as getUserID
 import backend.logic.constants as const
@@ -27,7 +28,7 @@ TOKEN_EXPIRATION_TIME = 3600
 TOKEN_SECRET_KEY = 'your_token_secret_key'
 
 login_manager = LoginManager(app)
-login_manager.login_view = 'login'
+login_manager.login_view = '/'
 
 token_serializer = Serializer(TOKEN_SECRET_KEY)
 
@@ -47,7 +48,6 @@ def index():
     return render_template('index.html') 
 
 # login.html
-
 @app.route('/login', methods=['POST'])
 def login():
     print('/login')
@@ -72,14 +72,38 @@ def login():
 @app.route('/dashboard')
 @login_required
 def dashboard():
-    return render_template('dashboard.html') 
+    token = request.args.get('token')
+    if token:
+        try:
+            data = token_serializer.loads(token, max_age=TOKEN_EXPIRATION_TIME)
+            user_id = data['user_id']
+            user_info = getUser.get_user_info(user_id, True)
+
+            if current_user.id == user_id:
+                # Token is valid
+                return render_template('dashboard.html', user_vorname = user_info['first_name']) 
+            else:
+                return 'User mismatch.'
+            
+        except SignatureExpired:
+            # Token is expired
+            logout_user()
+            return 'Token expired. Please log in again.'
+        except BadSignature:
+            # Token is invalid
+            logout_user()
+            return 'Invalid token. Please log in again.'
+    else:
+        # No token provided
+        return 'Token not provided. Please log in.'
+    #return render_template('dashboard.html', user_vorname = user_vorname) 
 
 #add_module_container
 @app.route('/dashboard/<containerId>', methods=['GET'])
 @login_required
 def list_module(containerId):
     module_list = gMN.get_module_names()
-    if(containerId=="addnote-section"):
+    if(containerId=="addnote-section" or containerId=="note-section"):
         print('/list_module')
         return jsonify({'options': module_list})
     elif(containerId=='modulkatalog-section'):
