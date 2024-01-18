@@ -148,7 +148,8 @@ def submit():
 
         form_data = request.form.to_dict()       
         print(form_data) 
-        value = cac.create_account(form_data,'user')==const.ACCOUNT_CREATE_SUCCESS
+        value = cac.create_account(form_data,'user')
+        print(value)
         if(value == const.DB_INSERT_ERROR):
             return jsonify({'error': 'DB Error'}), 500
         elif(value == const.USER_EXIST):
