@@ -23,15 +23,15 @@ def get_studyPlan_info(user_id, theoretical_flag=0):
         studyPlan = getTPlan.get_actual_studyplan_by_id(user_id, db_path)
 
     if(studyPlan == None):
+        study_plan['studyPlan_id'] =  None
         study_plan['average_point'] =  '-'
         study_plan['average_percentage'] =  '-'
         study_plan['ects'] = '-'
     else:
-        studyPlan_module = studyPlanM.get_all_modules_studyPlan(studyPlan['studyPlan_id'])
         study_plan['studyPlan_id'] =  studyPlan['studyPlan_id']
         study_plan['average_point'] =  studyPlan['average_point']
         study_plan['average_percentage'] =  studyPlan['average_percentage']
-        if(len(studyPlan_module)==0):
+        if(len(studyPlanM.get_all_modules_studyPlan(studyPlan['studyPlan_id']))==0):
             study_plan['ects'] = 0
         else:
             study_plan['ects'] = calcECTS.calculate_ects_sum_studyPlan(studyPlan['studyPlan_id'])
