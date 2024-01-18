@@ -8,13 +8,13 @@ import backend.db_interface.get_user_id as getUserID
 import backend.logic.constants as const
 import backend.logic.user.create_user_account as cac
 import backend.logic.information.course_of_study as cos
-import backend.logic.information.module_info as mI
 import backend.logic.information.get_modul_names as gMN
 import backend.logic.information.get_modul_info as gmI
 import backend.logic.information.get_user as getUser
 import backend.logic.password.pass_hash as ph
 import backend.logic.information.get_studyPlan as getSPlan
 import backend.logic.information.study_plan_module as studyPlanModule
+import backend.logic.calculation.ects_calculate as calcECTS
 from backend.logic.user.user import User
 
 
@@ -83,7 +83,9 @@ def dashboard():
 
             if current_user.id == user_id:
                 # Token is valid
-                study_plan = getSPlan.get_studyPlan_info(current_user.id)
+                study_plan = getSPlan.get_studyPlan_info(current_user.id,0)
+                if(study_plan['studyPlan_id'] and len(studyPlanModule.get_all_modules_studyPlan(study_plan['studyPlan_id'])) !=0):
+                    study_plan['ects'] = calcECTS.calculate_ects_sum_studyPlan(study_plan['studyPlan_id'])
                 return render_template('dashboard.html', user_vorname = current_user.first_name, mean_point = study_plan['average_point'], \
                                        mean_percent = study_plan['average_percentage'], ects = study_plan['ects'] ) 
             else:
@@ -106,24 +108,20 @@ def dashboard():
 @app.route('/dashboard/<containerId>', methods=['GET'])
 @login_required
 def list_module(containerId):
+
+    is_thoretical = 0
+    studyPlan_module = []
     module_list = gMN.get_module_names()
-    if(containerId=="addnote-section"):
-        # theoretical_plan
-        print('/list_module')
-        studyPlan = getSPlan.get_studyPlan_info(current_user.id, 1)
+    print('/list_module')
+
+    if(containerId=="addnote-section" or containerId=="note-section"):
+        if(containerId=="addnote-section"):
+            is_thoretical = 1
+        studyPlan = getSPlan.get_studyPlan_info(current_user.id, is_thoretical)
         if(studyPlan['studyPlan_id']):
             studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan['studyPlan_id'])
-        else:
-            studyPlan_module = []
-        return jsonify({'options': module_list, 'studyPlan': studyPlan, 'studyPlan_module': studyPlan_module})
-    elif(containerId=="note-section"):
-        # actual_plan
-        print('/list_module')
-        studyPlan = getSPlan.get_studyPlan_info(current_user.id)
-        if(studyPlan['studyPlan_id']):
-            studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan['studyPlan_id'])   
-        else:
-            studyPlan_module = []
+            if(len(studyPlan_module)!=0):
+                studyPlan['ects'] = calcECTS.calculate_ects_sum_studyPlan(studyPlan['studyPlan_id'])
         return jsonify({'options': module_list, 'studyPlan': studyPlan, 'studyPlan_module': studyPlan_module})
     elif(containerId=='modulkatalog-section'):
         print('/show_catalogue')
