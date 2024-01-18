@@ -29,7 +29,7 @@ def insert_new_module_entry(data, db_path):
         conn.close()
 
 # Modul ist nicht im Json import gespeichert
-module_data_to_insert = ('9000001', 1, 1, 0, 3, 2, 'Reflexionsgespräch', '2024-01-13', 'Verschiedene', 'Verschiedene', 'Verschiedene')
+module_data_to_insert = ('9000001', 1, 1, 1, 0, 0, 'Reflexionsgespräch', '2024-01-13', 'Verschiedene', 'Verschiedene', 'Verschiedene')
 
 # Funktion aufrufen, um einen neuen Eintrag zu erstellen
 insert_new_module_entry(module_data_to_insert, db_path)
