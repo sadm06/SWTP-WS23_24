@@ -101,7 +101,7 @@ function submitRegistrationForm(event) {
                 } else {
                     alert('An error occurred. Please try again later.');
                 }
-                throw new Error('Login failed'); // Ensure that the Promise is rejected for non-ok responses
+                throw new Error('Registration failed'); // Ensure that the Promise is rejected for non-ok responses
             }
             })
             .then(data => {
