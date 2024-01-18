@@ -150,3 +150,17 @@ function getModuleInfo(moduleName) {
     });
 }
 
+function editRow(button) {
+    var row = button.parentNode.parentNode;
+    var cells = row.cells;
+
+    var newGrade = prompt("Gib die neue Note ein:", cells[3].innerText);
+    if (newGrade !== null) {
+      cells[3].innerText = newGrade;
+    }
+  }
+
+  function deleteRow(button) {
+    var row = button.parentNode.parentNode;
+    row.remove();
+  }
