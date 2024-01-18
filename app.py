@@ -1,6 +1,6 @@
-import sys, os
-from flask import Flask, request, render_template, url_for, redirect, jsonify, flash
-from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
+import os
+from flask import Flask, request, render_template, url_for, redirect, jsonify
+from flask_login import LoginManager, login_user, login_required, logout_user, current_user
 from itsdangerous import URLSafeTimedSerializer as Serializer
 from itsdangerous import SignatureExpired, BadSignature
 
@@ -13,7 +13,9 @@ import backend.logic.information.get_modul_names as gMN
 import backend.logic.information.get_modul_info as gmI
 import backend.logic.information.get_user as getUser
 import backend.logic.password.pass_hash as ph
+import backend.logic.information.get_studyPlan as getSPlan
 from backend.logic.user.user import User
+
 
 # actual sys-directory
 basedir = os.getcwd()
@@ -77,11 +79,12 @@ def dashboard():
         try:
             data = token_serializer.loads(token, max_age=TOKEN_EXPIRATION_TIME)
             user_id = data['user_id']
-            user_info = getUser.get_user_info(user_id, True)
 
             if current_user.id == user_id:
                 # Token is valid
-                return render_template('dashboard.html', user_vorname = user_info['first_name']) 
+                study_plan = getSPlan.get_studyPlan_info(current_user.id)
+                return render_template('dashboard.html', user_vorname = current_user.first_name, mean_point = study_plan['average_point'], \
+                                       mean_percent = study_plan['average_percentage'], ects = study_plan['ects'] ) 
             else:
                 return 'User mismatch.'
             
@@ -105,7 +108,8 @@ def list_module(containerId):
     module_list = gMN.get_module_names()
     if(containerId=="addnote-section" or containerId=="note-section"):
         print('/list_module')
-        return jsonify({'options': module_list})
+        studyPlan = getSPlan.get_studyPlan_info(current_user.id)
+        return jsonify({'options': module_list, 'studyPlan': studyPlan})
     elif(containerId=='modulkatalog-section'):
         print('/show_catalogue')
         return jsonify(module_list)
@@ -138,7 +142,12 @@ def submit():
 
         form_data = request.form.to_dict()       
         print(form_data) 
-        if(cac.create_account(form_data,'user')==const.ACCOUNT_CREATE_SUCCESS):
+        value = cac.create_account(form_data,'user')==const.ACCOUNT_CREATE_SUCCESS
+        if(value == const.DB_INSERT_ERROR):
+            return jsonify({'error': 'DB Error'}), 500
+        elif(value == const.USER_EXIST):
+            return jsonify({'message': 'USER EXISTS'}), 400
+        else:
             return jsonify({'message': 'SUCCESSFULL REGISTRATION'}) 
 
 if __name__ == '__main__':
