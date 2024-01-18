@@ -179,6 +179,43 @@ function getModuleInfo(moduleName) {
     });
 }
 
+function addNote(event, is_thoretical) {
+    event.preventDefault();
+
+    var formData = new FormData();
+    formData.append('is_theoretical', is_thoretical);
+
+    if(is_thoretical == true){
+        formData.append('modulenwahl', document.getElementById('modulenwahl').value);
+        formData.append('noteT', document.getElementById('noteT').value);
+    } else {
+        formData.append('modulenwahl2', document.getElementById('modulenwahl2').value);
+        formData.append('noteR', document.getElementById('noteR').value);
+    }
+
+
+    fetch('/add_note', {
+        method: 'POST',
+        body: formData
+    })
+        .then(response => {
+            if (response.ok) {
+            return response.json();
+        } else {
+            // Handle the case where the server returns an error
+            if (response.status === 401) {
+                alert('Invalid credentials. Please try again.');
+            } else {
+                alert('An error occurred. Please try again later.');
+            }
+            throw new Error('Login failed'); // Ensure that the Promise is rejected for non-ok responses
+        }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
+}
+
 function editRow(button) {
     var row = button.parentNode.parentNode;
     var cells = row.cells;
