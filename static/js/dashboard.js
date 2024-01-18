@@ -107,11 +107,30 @@ function fetchOptions(url, containerSelector, is_thoretical) {
             $.each(data.options, function(_, option) {
                 optionsSelect.append('<option value="' + option + '">' + option + '</option>');
             });
+            var table_info = '';
+            console.log(data.studyplan_module)
+            if(data.studyPlan_module.length == 0){
+                table_info += '<tr><th scope="row"></th><td></td><td></td><td></td><td></td><td></td><button class="btn btn-sm btn-primary" onclick="editRow(this)">Edit</button></tr>';
+            } else {
+                data.studyPlan_module.forEach(function (module) {
+                    table_info += '<tr><th scope="row"> '+ module.modul_code +' </th> \
+                    <td> '+ module.modul_name +' </td> \
+                    <td> '+ module.grade_point +' </td> \
+                    <td> '+ module.grade_percentage +'</td> \
+                    <td> '+ module.passed +' </td> \
+                    <td> '+ module.ects +' </td> \
+                    <td> <button class="btn btn-sm btn-primary" onclick="editRow(this)">Edit</button> \
+                    <button class="btn btn-sm btn-danger" onclick="deleteRow(this)">Delete</button> \
+                    </td></tr>';
+                });    
+            }
             if(is_thoretical){
+                $('#noten_th').html(table_info);
                 $('#averagePoint_th').text(data.studyPlan.average_point);
                 $('#averagePercent_th').text(data.studyPlan.average_percentage);
                 $('#ects_th').text(data.studyPlan.ects);
             } else {
+                $('#noten_R').html(table_info);
                 $('#averagePoint_R').text(data.studyPlan.average_point);
                 $('#averagePercent_R').text(data.studyPlan.average_percentage);
                 $('#ects_R').text(data.studyPlan.ects);
