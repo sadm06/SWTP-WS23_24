@@ -81,7 +81,7 @@ function searchModules() {
 }
 
 function showAddNote() {
-    fetchOptions('/dashboard/addnote-section', '#modulenwahl');
+    fetchOptions('/dashboard/addnote-section', '#modulenwahl', true);
     document.getElementById('home-section').style.display = 'none';
     document.getElementById('modulkatalog-section').style.display = 'none';
     document.getElementById('addnote-section').style.display = 'block';
@@ -89,14 +89,14 @@ function showAddNote() {
 }
 
 function showNote() {
-    fetchOptions('/dashboard/note-section', '#modulenwahl2');
+    fetchOptions('/dashboard/note-section', '#modulenwahl2', false);
     document.getElementById('home-section').style.display = 'none';
     document.getElementById('modulkatalog-section').style.display = 'none';
     document.getElementById('addnote-section').style.display = 'none';
     document.getElementById('note-section').style.display = 'block';
 }
 
-function fetchOptions(url, containerSelector) {
+function fetchOptions(url, containerSelector, is_thoretical) {
     $.ajax({
         url: url,
         type: 'GET',
@@ -107,6 +107,16 @@ function fetchOptions(url, containerSelector) {
             $.each(data.options, function(_, option) {
                 optionsSelect.append('<option value="' + option + '">' + option + '</option>');
             });
+            if(is_thoretical){
+                $('#averagePoint_th').text(data.studyPlan.average_point);
+                $('#averagePercent_th').text(data.studyPlan.average_percentage);
+                $('#ects_th').text(data.studyPlan.ects);
+            } else {
+                $('#averagePoint_R').text(data.studyPlan.average_point);
+                $('#averagePercent_R').text(data.studyPlan.average_percentage);
+                $('#ects_R').text(data.studyPlan.ects);
+            }
+
         },
         error: function() {
             console.error('Error fetching options from the server.');
