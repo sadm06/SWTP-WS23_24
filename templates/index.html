@@ -132,7 +132,8 @@
                     <label for="passwordlogin" class="form-label">Passwort</label>
                     <input type="passwordlogin" class="form-control" id="passwordlogin" name="passwordlogin">
                 </div>
-                <button type="submit" class="btn btn-primary" onclick="submitLoginForm(event)" id="logButton">Anmelden</button>
+                <button type="submit" class="btn btn-primary" onclick="submitLoginForm(event)"
+                    id="logButton">Anmelden</button>
                 <p onclick="showLoginForm()">Zurück zum Start</p>
             </form>
         </div>
@@ -178,7 +179,7 @@
 
                         </select>
                     </div>
-                    
+
                     <div class="mb-3">
                         <label for="username" class="form-label">Benutzername</label>
                         <input type="username" class="form-control" id="username" name="username"
@@ -216,9 +217,9 @@
         </div>
 
         <div id="successRegisterContainer">
-            <h1 class="mb-4">Registration Successful</h1>
+            <h1 class="mb-4" style="font-family: 'Fredoka', sans-serif; font-weight: 600;">Registration Successful</h1>
             <p class="lead">Thank you for registering! You can now log in to your account.</p>
-            <a href="#" class="btn btn-primary" onclick="showLoginContainer()">Log In</a>
+            <a href="#" class="btn btn-primary" onclick="showLoginContainer()" id="successRegButton">Log In</a>
         </div>
 
     </div>

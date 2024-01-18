@@ -179,6 +179,23 @@ body {
 
 #successRegisterContainer {
     display: none;
+    position: absolute;
+    top: 27%;
+    bottom: 30%;
+    left: 50%;
+}
+
+#successRegButton {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 400;
+    background-color: #618BB2;
+    color: #f7f4ee;
+    border: 0px;
+}
+
+#successRegButton:hover, .login-register .btn:hover {
+    background-color: #4b6e95;
+    color: #ffffff;
 }
 
 /* make hover version */
