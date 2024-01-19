@@ -2,7 +2,9 @@ import os
 import backend.db_interface.get_module_name_by_code as moduleN
 import backend.db_interface.get_required_modules as grM
 import backend.db_interface.check_module_studyPlan as cmSP
+import backend.logic.module.get_module_grade as getGrade
 import backend.logic.constants as const
+
 
 # actual sys-directory
 basedir = os.getcwd()
@@ -27,6 +29,9 @@ def check_modul_req(study_plan_id, modul_code):
         for module in required_modules:
             if(cmSP.check_entry_in_studyplan_module(study_plan_id, module[1], db_path) == 0):
                 not_available_modules.append(moduleN.retrieve_module_name([module[1]], db_path))
+            else:
+                if(getGrade.get_modul_grade_percentage(study_plan_id,module[1],db_path) < 50):
+                    not_available_modules.append(moduleN.retrieve_module_name([module[1]], db_path))
         if(len(not_available_modules)==0):
             return const.REQUIRED_MODULES_AVAILABLE #65
         else:
