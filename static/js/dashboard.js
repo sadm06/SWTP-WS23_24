@@ -101,31 +101,31 @@ function fetchOptions(url, containerSelector, is_thoretical) {
     $.ajax({
         url: url,
         type: 'GET',
-        success: function(data) {
+        success: function (data) {
             console.log(data)
             var optionsSelect = $(containerSelector);
             optionsSelect.empty();
-            $.each(data.options, function(_, option) {
+            $.each(data.options, function (_, option) {
                 optionsSelect.append('<option value="' + option + '">' + option + '</option>');
             });
             var table_info = '';
             console.log(data.studyplan_module)
-            if(data.studyPlan_module.length == 0){
+            if (data.studyPlan_module.length == 0) {
                 table_info += '<tr><th scope="row"></th><td></td><td></td><td></td><td></td><td></td></tr>';
             } else {
                 data.studyPlan_module.forEach(function (module) {
-                    table_info += '<tr><th scope="row"> '+ module.modul_code +' </th> \
-                    <td> '+ module.modul_name +' </td> \
-                    <td> '+ module.grade_point +' </td> \
-                    <td> '+ module.grade_percentage +'</td> \
-                    <td> '+ module.passed +' </td> \
-                    <td> '+ module.ects +' </td> \
+                    table_info += '<tr><th scope="row"> ' + module.modul_code + ' </th> \
+                    <td> '+ module.modul_name + ' </td> \
+                    <td> '+ module.grade_point + ' </td> \
+                    <td> '+ module.grade_percentage + '</td> \
+                    <td> '+ module.passed + ' </td> \
+                    <td> '+ module.ects + ' </td> \
                     <td> <button class="btn btn-sm btn-primary" onclick="editRow(this)">Edit</button> \
                     <button class="btn btn-sm btn-danger" onclick="deleteRow(this)">Delete</button> \
                     </td></tr>';
-                });    
+                });
             }
-            if(is_thoretical){
+            if (is_thoretical) {
                 $('#noten_th').html(table_info);
                 $('#averagePoint_th').text(data.studyPlan.average_point);
                 $('#averagePercent_th').text(data.studyPlan.average_percentage);
@@ -138,7 +138,7 @@ function fetchOptions(url, containerSelector, is_thoretical) {
             }
 
         },
-        error: function() {
+        error: function () {
             console.error('Error fetching options from the server.');
         }
     });
@@ -172,7 +172,7 @@ function getModuleInfo(moduleName) {
             $('#studiengang').text(moduleInfo.course_of_study);
             $('#sws').text(moduleInfo.sws);
             $('#teacher').text(moduleInfo.teacher);
-            
+
         },
         error: function (error) {
             console.log('Error:', error);
@@ -180,13 +180,13 @@ function getModuleInfo(moduleName) {
     });
 }
 
-function addNote(event,is_theoretical) {
+function addNote(event, is_theoretical) {
     event.preventDefault();
     is_theoretical = 0;
     const formData = new FormData();
     formData.append('is_theoretical', is_theoretical);
 
-    if(is_theoretical == 1){
+    if (is_theoretical == 1) {
         formData.append('module_name', document.getElementById('modulenwahl').value);
         formData.append('note', document.getElementById('noteT').value);
     } else {
@@ -201,18 +201,18 @@ function addNote(event,is_theoretical) {
     })
         .then(response => {
             if (response.ok) {
-            return response.json();
-        } else {
-            // Handle the case where the server returns an error
-            if (response.status === 400) {
-                alert('Module in StudyPlan!');
-            } else if(response.status ===25){
-                alert('Required Module(s): ');
+                return response.json();
             } else {
-                alert('An error occurred. Please try again later.');
+                // Handle the case where the server returns an error
+                if (response.status === 400) {
+                    alert('Module in StudyPlan!');
+                } else if (response.status === 25) {
+                    alert('Required Module(s): ');
+                } else {
+                    alert('An error occurred. Please try again later.');
+                }
+                throw new Error('Insert failed'); // Ensure that the Promise is rejected for non-ok responses
             }
-            throw new Error('Insert failed'); // Ensure that the Promise is rejected for non-ok responses
-        }
         })
         .then(data => {
             showNote();
@@ -228,11 +228,104 @@ function editRow(button) {
 
     var newGrade = prompt("Gib die neue Note ein:", cells[3].innerText);
     if (newGrade !== null) {
-      cells[3].innerText = newGrade;
+        cells[3].innerText = newGrade;
     }
-  }
+}
 
-  function deleteRow(button) {
+function deleteRow(button) {
     var row = button.parentNode.parentNode;
     row.remove();
-  }
+}
+
+/* Function to add new table, WIP
+var tableCounter = 1;
+
+function addNewTable() {
+    tableCounter++;
+
+    // Create the table structure
+    var tableContainer = document.createElement("div");
+    tableContainer.className = "card";
+    tableContainer.id = "tableContainer1" + tableCounter;
+
+    var cardHeader = document.createElement("div");
+    cardHeader.className = "card-header";
+    var cardTitle = document.createElement("h5");
+    cardTitle.className = "card-title";
+    cardTitle.textContent = "hinzugefügte Noten";
+    cardHeader.appendChild(cardTitle);
+
+    var cardBody = document.createElement("div");
+    cardBody.className = "card-body";
+
+    var table = document.createElement("table");
+    table.className = "table";
+
+    var thead = document.createElement("thead");
+    var tr = document.createElement("tr");
+    var thModuleCode = document.createElement("th");
+    thModuleCode.setAttribute("scope", "col");
+    thModuleCode.textContent = "Modulcode";
+    var thModuleName = document.createElement("th");
+    thModuleName.setAttribute("scope", "col");
+    thModuleName.textContent = "Modulname";
+    var thNote = document.createElement("th");
+    thNote.setAttribute("scope", "col");
+    thNote.textContent = "Note";
+    var thPoints = document.createElement("th");
+    thPoints.setAttribute("scope", "col");
+    thPoints.textContent = "Punkte";
+    var thStatus = document.createElement("th");
+    thStatus.setAttribute("scope", "col");
+    thStatus.textContent = "Status";
+    var thECTS = document.createElement("th");
+    thECTS.setAttribute("scope", "col");
+    thECTS.textContent = "ECTS";
+
+    tr.appendChild(thModuleCode);
+    tr.appendChild(thModuleName);
+    tr.appendChild(thNote);
+    tr.appendChild(thPoints);
+    tr.appendChild(thStatus);
+    tr.appendChild(thECTS);
+    thead.appendChild(tr);
+
+    var tbodyNoten = document.createElement("tbody");
+    tbodyNoten.id = "noten_th";
+
+    var tbodySummary = document.createElement("tbody");
+    var trSummary = document.createElement("tr");
+    var thSummary = document.createElement("th");
+    thSummary.setAttribute("scope", "row");
+    var tdSummaryName = document.createElement("td");
+    tdSummary.textContent = "Gesamtkonto";
+    var tdAveragePoint = document.createElement("td");
+    tdAveragePoint.id = "averagePoint_th";
+    var tdAveragePercent = document.createElement("td");
+    tdAveragePercent.id = "averagePercent_th";
+    var tdEmpty = document.createElement("td");
+    var tdECTS = document.createElement("td");
+    tdECTS.id = "ects_th";
+
+    trSummary.appendChild(thSummary);
+    trSummary.appendChild(tdSummaryName);
+    trSummary.appendChild(tdAveragePoint);
+    trSummary.appendChild(tdAveragePercent);
+    trSummary.appendChild(tdEmpty);
+    trSummary.appendChild(tdECTS);
+
+    tbodySummary.appendChild(trSummary);
+
+    table.appendChild(thead);
+    table.appendChild(tbodyNoten);
+    table.appendChild(tbodySummary);
+    cardBody.appendChild(table);
+
+    tableContainer.appendChild(cardHeader);
+    tableContainer.appendChild(cardBody);
+
+    // Append the new table to the container
+    var previousTableContainer = document.getElementById("tableContainer1" + (tableCounter - 1));
+    document.body.insertBefore(tableContainer, previousTableContainer.nextSibling);
+}
+*/
