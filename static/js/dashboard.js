@@ -23,6 +23,7 @@ mainContent.addEventListener("click", function () {
 });
 
 function showHome() {
+    location.reload();
     document.getElementById('home-section').style.display = 'block';
     document.getElementById('modulkatalog-section').style.display = 'none';
     document.getElementById('addnote-section').style.display = 'none';
@@ -179,18 +180,18 @@ function getModuleInfo(moduleName) {
     });
 }
 
-function addNote(event, is_thoretical) {
+function addNote(event,is_theoretical) {
     event.preventDefault();
+    is_theoretical = 0;
+    const formData = new FormData();
+    formData.append('is_theoretical', is_theoretical);
 
-    var formData = new FormData();
-    formData.append('is_theoretical', is_thoretical);
-
-    if(is_thoretical == true){
-        formData.append('modulenwahl', document.getElementById('modulenwahl').value);
-        formData.append('noteT', document.getElementById('noteT').value);
+    if(is_theoretical == 1){
+        formData.append('module_name', document.getElementById('modulenwahl').value);
+        formData.append('note', document.getElementById('noteT').value);
     } else {
-        formData.append('modulenwahl2', document.getElementById('modulenwahl2').value);
-        formData.append('noteR', document.getElementById('noteR').value);
+        formData.append('module_name', document.getElementById('modulenwahl2').value);
+        formData.append('note', document.getElementById('noteR').value);
     }
 
 
@@ -203,13 +204,18 @@ function addNote(event, is_thoretical) {
             return response.json();
         } else {
             // Handle the case where the server returns an error
-            if (response.status === 401) {
-                alert('Invalid credentials. Please try again.');
+            if (response.status === 400) {
+                alert('Module in StudyPlan!');
+            } else if(response.status ===25){
+                alert('Required Module(s): ');
             } else {
                 alert('An error occurred. Please try again later.');
             }
-            throw new Error('Login failed'); // Ensure that the Promise is rejected for non-ok responses
+            throw new Error('Insert failed'); // Ensure that the Promise is rejected for non-ok responses
         }
+        })
+        .then(data => {
+            showNote();
         })
         .catch(error => {
             console.error('Error:', error);
