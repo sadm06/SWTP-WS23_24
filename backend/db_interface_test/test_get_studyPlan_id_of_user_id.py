@@ -13,7 +13,7 @@ sys.path.append(db_interface_path)
 
 from get_studyPlan_id_of_user_id import get_studyplan_by_userId_and_flag
 
-user_id = 5 
+user_id = 35 
 is_theoretical_flag = 0  
 
 studyplan_id = get_studyplan_by_userId_and_flag(user_id, is_theoretical_flag, db_path)
