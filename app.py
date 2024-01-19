@@ -5,17 +5,25 @@ from itsdangerous import URLSafeTimedSerializer as Serializer
 from itsdangerous import SignatureExpired, BadSignature
 
 import backend.db_interface.get_user_id as getUserID
-import backend.logic.constants as const
+import backend.db_interface.insert_StudyPlan as insertSP
+
 import backend.logic.user.create_user_account as cac
 import backend.logic.information.course_of_study as cos
 import backend.logic.information.get_modul_names as gMN
 import backend.logic.information.get_modul_info as gmI
 import backend.logic.information.get_user as getUser
-import backend.logic.password.pass_hash as ph
+import backend.logic.information.get_studyPlan_id as getSPID
 import backend.logic.information.get_studyPlan as getSPlan
 import backend.logic.information.study_plan_module as studyPlanModule
+import backend.logic.password.pass_hash as ph
 import backend.logic.calculation.ects_calculate as calcECTS
+import backend.logic.calculation.calculation as calc
+import backend.logic.calculation.study_plan_avrg_calculate as calcAverage
+import backend.logic.module.create_study_plan as createStPl
+import backend.logic.module.add_module as addModule
+
 from backend.logic.user.user import User
+import backend.logic.constants as const
 
 
 # actual sys-directory
@@ -71,7 +79,7 @@ def login():
         else:
             return jsonify({'error': 'Invalid credentials'}), 401 
 
-#dashboard.html
+# dashboard.html
 @app.route('/dashboard')
 @login_required
 def dashboard():
@@ -141,6 +149,42 @@ def get_modules():
     modules = gMN.get_module_names()
     return jsonify({'modules': modules})
 
+# add_note
+@app.route('/add_note', methods=['POST'])
+@login_required
+def addNote():
+    print('/add_note')
+    if request.method == 'POST':
+        form_data = request.form.to_dict()       
+        print(form_data)
+        if(getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))==None):
+            createStPl.create_study_plan(current_user.id,int(form_data['is_theoretical']))
+
+        studyPlan_id = getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))
+        if(form_data['note']=='BE' or form_data['note']=='NBE'):
+            grade_point = 0.0
+            grade_percentage = 0
+        else:
+            grade_percentage = int(form_data['note'])
+            grade_point = calc.convert_point(int(form_data['note']))
+        
+        if(form_data['note']=='NBE'):
+            value = addModule.add_module_in_studyPlan(studyPlan_id,form_data['module_name'],grade_percentage,grade_point,0)
+        else:
+            value = addModule.add_module_in_studyPlan(studyPlan_id,form_data['module_name'],grade_percentage,grade_point)
+
+        if(value == const.MODULE_ADD_SUCCESS):
+            studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan_id)
+            average = calcAverage.avarage_calculate(studyPlan_module)
+            insertSP.insert_into_studyplan(current_user.id,int(form_data['is_theoretical']),average[0],average[1],db_path)
+            return jsonify({'message': 'SUCCESSFULL REGISTRATION'})
+        elif(value == const.SAME_MODULE_ERROR):
+            return jsonify({'message': 'SAME MODULE'}), 400
+        elif(type(value) is tuple):
+            return jsonify(value[1]), 25
+        else:
+            return jsonify({'error': 'DB Error'}), 500
+        
 # register.html
 @app.route('/register', methods=['GET'])
 def register():
