@@ -97,7 +97,7 @@ function showNote() {
     document.getElementById('note-section').style.display = 'block';
 }
 
-function fetchOptions(url, containerSelector, is_thoretical) {
+function fetchOptions(url, containerSelector, is_theoretical) {
     $.ajax({
         url: url,
         type: 'GET',
@@ -116,7 +116,7 @@ function fetchOptions(url, containerSelector, is_thoretical) {
                 table_info += '<tr><th scope="row"></th><td></td><td></td><td></td><td></td><td></td></tr>';
             } else {
                 data.studyPlan_module.forEach(function (module) {
-                    if(is_thoretical == 1){
+                    if(is_theoretical == 1){
                         buttonID_edit = "editTH";
                         buttonID_delete = "deleteTH";
                         th_id_modulCode = "mCodeTH"
@@ -133,24 +133,24 @@ function fetchOptions(url, containerSelector, is_thoretical) {
                     <td id="' + td_id_gradePercent + '" value="' + module.grade_percentage + '"> '+ module.grade_percentage + '</td> \
                     <td> ' + module.passed + ' </td> \
                     <td> ' + module.ects + ' </td> \
-                    <td> <button id="' + buttonID_edit + '" type="submit" class="btn btn-sm btn-primary" onclick="editRow(event,' + is_thoretical + ' )">Edit</button> \
-                        <button id="' + buttonID_delete + '" type="submit" class="btn btn-sm btn-danger" onclick="deleteRow(event,' + is_thoretical + ' )">Delete</button> \
+                    <td> <button id="' + buttonID_edit + '" type="submit" class="btn btn-sm btn-primary" onclick="editRow(event,this,' + is_theoretical + ' )">Edit</button> \
+                        <button id="' + buttonID_delete + '" type="submit" class="btn btn-sm btn-danger" onclick="deleteRow(event,this,' + is_theoretical + ' )">Delete</button> \
                         </td></tr>';
 
                 });
-                
+
                 if(data.studyPlan_module.length > 1){
                     buttonDelAll += '<div class="col-auto"> \
-                    <button class="btn btn-danger" onclick="deleteAllRows(' + is_thoretical + ')">Alle Einträge löschen</button> \
+                    <button class="btn btn-danger" onclick="deleteAllRows(' + is_theoretical + ')">Alle Einträge löschen</button> \
                     </div>';
                 }
                 
                 // add function in onclick with is_theoretical parameter
                 buttonPDF += '<h5>als pdf herunterladen</h5> \
-                <button type="submit" class="btn btn-success mx-auto" onclick="downloadPlan(' + is_thoretical + ')" id="downloadButton" style="height: 2.5rem;"> \
+                <button type="submit" class="btn btn-success mx-auto" onclick="downloadPlan(' + is_theoretical + ')" id="downloadButton" style="height: 2.5rem;"> \
                 <i class="lni lni-download button-icon"></i></button>';
             }
-            if (is_thoretical==1) {
+            if (is_theoretical==1) {
                 $('#noten_th').html(table_info);
                 $('#pdfTH').html(buttonPDF);
                 $('#deleteAllTH').html(buttonDelAll);
@@ -256,7 +256,8 @@ function addNote(event, is_theoretical) {
         });
 }
 
-function editRow(button) {
+function editRow(event,button,is_theoretical) {
+    event.preventDefault();
     var row = button.parentNode.parentNode;
     var cells = row.cells;
 
@@ -266,19 +267,43 @@ function editRow(button) {
     }
 }
 
-function deleteRow(event, is_theoretical) {
+function deleteRow(event, button, is_theoretical) {
     event.preventDefault();
+    var row = button.parentNode.parentNode; 
     is_theoretical = 0;
     const formData = new FormData();
     formData.append('is_theoretical', is_theoretical);
 
     if (is_theoretical == 1) {
-        formData.append('module_name', document.getElementById('modulenwahl').value);
-        formData.append('note', document.getElementById('noteT').value);
+        formData.append('module_code', row.cells[0].innerText);
     } else {
-        formData.append('module_name', document.getElementById('modulenwahl2').value);
-        formData.append('note', document.getElementById('noteR').value);
+        formData.append('module_code', row.cells[0].innerText);
     }
+
+    fetch('/delete_note', {
+        method: 'POST',
+        body: formData
+    })
+        .then(response => {
+            if (response.ok) {
+                return response.json();
+            } else {
+                // Handle the case where the server returns an error
+                alert('An error occurred. Please try again later.');
+                throw new Error('Delete failed'); // Ensure that the Promise is rejected for non-ok responses
+            }
+        })
+        .then(data => {
+            if (is_theoretical == 1) {
+                showAddNote();
+            } else {
+                showNote();
+            }
+
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
 
     /*
     var row = button.parentNode.parentNode;
