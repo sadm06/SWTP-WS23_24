@@ -215,12 +215,12 @@ function addNote(event, is_theoretical) {
             }
         })
         .then(data => {
-            if(is_theoretical==1){
+            if (is_theoretical == 1) {
                 showAddNote();
             } else {
                 showNote();
             }
-            
+
         })
         .catch(error => {
             console.error('Error:', error);
@@ -248,97 +248,14 @@ function openProfileModal() {
 
 function closeProfileModal() {
     $('#profileModal').modal('hide');
-  }
-  
-/* Function to add new table, WIP
-var tableCounter = 1;
-
-function addNewTable() {
-    tableCounter++;
-
-    // Create the table structure
-    var tableContainer = document.createElement("div");
-    tableContainer.className = "card";
-    tableContainer.id = "tableContainer1" + tableCounter;
-
-    var cardHeader = document.createElement("div");
-    cardHeader.className = "card-header";
-    var cardTitle = document.createElement("h5");
-    cardTitle.className = "card-title";
-    cardTitle.textContent = "hinzugefügte Noten";
-    cardHeader.appendChild(cardTitle);
-
-    var cardBody = document.createElement("div");
-    cardBody.className = "card-body";
-
-    var table = document.createElement("table");
-    table.className = "table";
-
-    var thead = document.createElement("thead");
-    var tr = document.createElement("tr");
-    var thModuleCode = document.createElement("th");
-    thModuleCode.setAttribute("scope", "col");
-    thModuleCode.textContent = "Modulcode";
-    var thModuleName = document.createElement("th");
-    thModuleName.setAttribute("scope", "col");
-    thModuleName.textContent = "Modulname";
-    var thNote = document.createElement("th");
-    thNote.setAttribute("scope", "col");
-    thNote.textContent = "Note";
-    var thPoints = document.createElement("th");
-    thPoints.setAttribute("scope", "col");
-    thPoints.textContent = "Punkte";
-    var thStatus = document.createElement("th");
-    thStatus.setAttribute("scope", "col");
-    thStatus.textContent = "Status";
-    var thECTS = document.createElement("th");
-    thECTS.setAttribute("scope", "col");
-    thECTS.textContent = "ECTS";
-
-    tr.appendChild(thModuleCode);
-    tr.appendChild(thModuleName);
-    tr.appendChild(thNote);
-    tr.appendChild(thPoints);
-    tr.appendChild(thStatus);
-    tr.appendChild(thECTS);
-    thead.appendChild(tr);
-
-    var tbodyNoten = document.createElement("tbody");
-    tbodyNoten.id = "noten_th";
-
-    var tbodySummary = document.createElement("tbody");
-    var trSummary = document.createElement("tr");
-    var thSummary = document.createElement("th");
-    thSummary.setAttribute("scope", "row");
-    var tdSummaryName = document.createElement("td");
-    tdSummary.textContent = "Gesamtkonto";
-    var tdAveragePoint = document.createElement("td");
-    tdAveragePoint.id = "averagePoint_th";
-    var tdAveragePercent = document.createElement("td");
-    tdAveragePercent.id = "averagePercent_th";
-    var tdEmpty = document.createElement("td");
-    var tdECTS = document.createElement("td");
-    tdECTS.id = "ects_th";
-
-    trSummary.appendChild(thSummary);
-    trSummary.appendChild(tdSummaryName);
-    trSummary.appendChild(tdAveragePoint);
-    trSummary.appendChild(tdAveragePercent);
-    trSummary.appendChild(tdEmpty);
-    trSummary.appendChild(tdECTS);
-
-    tbodySummary.appendChild(trSummary);
-
-    table.appendChild(thead);
-    table.appendChild(tbodyNoten);
-    table.appendChild(tbodySummary);
-    cardBody.appendChild(table);
-
-    tableContainer.appendChild(cardHeader);
-    tableContainer.appendChild(cardBody);
-
-    // Append the new table to the container
-    var previousTableContainer = document.getElementById("tableContainer1" + (tableCounter - 1));
-    document.body.insertBefore(tableContainer, previousTableContainer.nextSibling);
 }
-*/
+
+function deleteAllRows() {
+    // Clear the tbody content
+    $('#noten_th').empty();
+
+    // Optionally, you can update the average and ECTS values here if needed
+    $('#averagePoint_th').text('');
+    $('#averagePercent_th').text('');
+    $('#ects_th').text('');
+}

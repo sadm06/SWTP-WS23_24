@@ -40,6 +40,8 @@ body {
 }
 
 #sidebar {
+    height: 100vh;
+    position: fixed;
     width: 70px;
     min-width: 70px;
     z-index: 1000;
@@ -47,6 +49,11 @@ body {
     background-color: #d5a385;
     display: flex;
     flex-direction: column;
+}
+
+.main {
+    margin-left: 70px;
+    padding-top: 20px;
 }
 
 #sidebar.expand {
@@ -254,7 +261,8 @@ a.sidebar-link:hover {
     transition: background-color 0.3s ease;
 }
 
-#downloadButton:hover, #addButton:hover {
+#downloadButton:hover,
+#addButton:hover {
     background-color: #3A7F55;
     color: #99BDA7;
 }
@@ -268,4 +276,9 @@ a.sidebar-link:hover {
 #saveButton:hover {
     background-color: #4b6e95;
     color: #ffffff;
+}
+
+.right-align-container {
+    display: flex;
+    justify-content: space-between;
 }
