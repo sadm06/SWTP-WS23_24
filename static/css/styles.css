@@ -93,6 +93,12 @@ body {
     border: 0px;
 }
 
+#logButton:hover,
+#regButton:hover {
+    background-color: #3A7F55;
+    color: #99BDA7;
+}
+
 .login-register-buttons {
     position: absolute;
     top: 25%;
@@ -193,7 +199,8 @@ body {
     border: 0px;
 }
 
-#successRegButton:hover, .login-register .btn:hover {
+#successRegButton:hover,
+.login-register .btn:hover {
     background-color: #4b6e95;
     color: #ffffff;
 }

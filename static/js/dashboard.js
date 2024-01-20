@@ -237,6 +237,14 @@ function deleteRow(button) {
     row.remove();
 }
 
+function openProfileModal() {
+    $('#profileModal').modal('show');
+}
+
+function closeProfileModal() {
+    $('#profileModal').modal('hide');
+  }
+  
 /* Function to add new table, WIP
 var tableCounter = 1;
 

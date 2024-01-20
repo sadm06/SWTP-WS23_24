@@ -96,7 +96,8 @@
           hallo, {{user_vorname}} ;)
         </h1>
       </div>
-      <div id="profile-logo"> <!-- New element for the profile logo -->
+      <div id="profile-logo" style="cursor: pointer;" onclick="openProfileModal()">
+        <!-- New element for the profile logo -->
         <i class="lni lni-user"></i>
       </div>
       <main class="content px-3 py-2">
@@ -202,7 +203,8 @@
           modulkatalog
         </h1>
       </div>
-      <div id="profile-logo"> <!-- New element for the profile logo -->
+      <div id="profile-logo" style="cursor: pointer;" onclick="openProfileModal()">
+        <!-- New element for the profile logo -->
         <i class="lni lni-user"></i>
       </div>
       <main class="content px-3 py-2">
@@ -266,7 +268,8 @@
           studyplan erstellen
         </h1>
       </div>
-      <div id="profile-logo"> <!-- New element for the profile logo -->
+      <div id="profile-logo" style="cursor: pointer;" onclick="openProfileModal()">
+        <!-- New element for the profile logo -->
         <i class="lni lni-user"></i>
       </div>
       <main class="content px-3 py-2">
@@ -374,7 +377,8 @@
           leistungsübersicht
         </h1>
       </div>
-      <div id="profile-logo"> <!-- New element for the profile logo -->
+      <div id="profile-logo" style="cursor: pointer;" onclick="openProfileModal()">
+        <!-- New element for the profile logo -->
         <i class="lni lni-user"></i>
       </div>
       <main class="content px-3 py-2">
@@ -454,6 +458,54 @@
     </div>
   </div>
 
+  <!-- Profile Modal -->
+  <div class="modal fade" id="profileModal" tabindex="-1" role="dialog" aria-labelledby="profileModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="profileModalLabel">Profile Information</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close" onclick="closeProfileModal()">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <!-- Profile Information Form -->
+          <form>
+            <!-- TODO: Replace placeholders with current data in database (the one that was filled in registration) -->
+            <div class="form-group">
+              <label for="profileName">Name</label>
+              <input type="text" class="form-control" id="profileName" placeholder="Your Name"
+                style="margin-bottom: 10px;">
+            </div>
+            <div class="form-group">
+              <label for="profileVorname">Vorname</label>
+              <input type="text" class="form-control" id="profileVorname" placeholder="Your Vorname"
+                style="margin-bottom: 10px;">
+            </div>
+            <div class="form-group">
+              <label for="profileGender">Geschlecht</label>
+              <select class="form-control" id="profileGender" style="margin-bottom: 10px;">
+                <option value="male">Männlich</option>
+                <option value="female">Weiblich</option>
+                <option value="other">Andere</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="profileCourse">Studiengang</label>
+              <input type="text" class="form-control" id="profileCourse" placeholder="Your Course of Study"
+                style="margin-bottom: 10px;">
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeProfileModal()">Close</button>
+          <button type="button" class="btn btn-primary" id="saveButton">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- jQuery import for ajax -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
@@ -493,6 +545,16 @@
       $('.select2-container').css({
         'margin-left': '24px',
         'width': 'calc(100% - 24px)'
+      });
+    });
+  </script>
+
+  // Profile modal
+  <script>
+    $(document).ready(function () {
+      $('#saveButton').click(function () {
+        // TODO: Your save logic here
+        $('#profileModal').modal('hide');
       });
     });
   </script>

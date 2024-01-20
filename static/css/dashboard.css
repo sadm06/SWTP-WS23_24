@@ -18,7 +18,8 @@ h1 {
     font-size: 1.5rem;
 }
 
-html, body {
+html,
+body {
     height: 100%;
     font-family: 'Fredoka', sans-serif;
     margin: 0;
@@ -253,5 +254,18 @@ a.sidebar-link:hover {
     transition: background-color 0.3s ease;
 }
 
-#downloadButton:hover {
+#downloadButton:hover, #addButton:hover {
+    background-color: #3A7F55;
+    color: #99BDA7;
+}
+
+#saveButton {
+    background-color: #618BB2;
+    color: #f7f4ee;
+    border: 0px;
+}
+
+#saveButton:hover {
+    background-color: #4b6e95;
+    color: #ffffff;
 }
