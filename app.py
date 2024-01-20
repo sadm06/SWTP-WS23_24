@@ -100,8 +100,9 @@ def dashboard():
                 study_plan = getSPlan.get_studyPlan_info(current_user.id,0)
                 if(study_plan['studyPlan_id'] and len(studyPlanModule.get_all_modules_studyPlan(study_plan['studyPlan_id'])) !=0):
                     study_plan['ects'] = calcECTS.calculate_ects_sum_studyPlan(study_plan['studyPlan_id'])
+                progress_value = int((study_plan['ects'] / 180)*100)
                 return render_template('dashboard.html', user_vorname = current_user.first_name, mean_point = study_plan['average_point'], \
-                                       mean_percent = study_plan['average_percentage'], ects = study_plan['ects'] ) 
+                                       mean_percent = study_plan['average_percentage'], ects = study_plan['ects'], progress_value = progress_value ) 
             else:
                 return 'User mismatch.'
             
