@@ -132,10 +132,12 @@ function fetchOptions(url, containerSelector, is_theoretical) {
                     <td> '+ module.grade_point + ' </td> \
                     <td id="' + td_id_gradePercent + '" value="' + module.grade_percentage + '"> '+ module.grade_percentage + '</td> \
                     <td> ' + module.passed + ' </td> \
-                    <td> ' + module.ects + ' </td> \
-                    <td> <button id="' + buttonID_edit + '" type="submit" class="btn btn-sm btn-primary" onclick="editRow(event,this,' + is_theoretical + ' )">Edit</button> \
-                        <button id="' + buttonID_delete + '" type="submit" class="btn btn-sm btn-danger" onclick="deleteRow(event,this,' + is_theoretical + ' )">Delete</button> \
-                        </td></tr>';
+                    <td> ' + module.ects + ' </td><td>'
+                    if(module.is_ungraded == 0){
+                        table_info += '<button id="' + buttonID_edit + '" type="submit" class="btn btn-sm btn-primary" onclick="editRow(event,this,' + is_theoretical + ' )">Edit</button>';
+                    }
+                    table_info += ' <button id="' + buttonID_delete + '" type="submit" class="btn btn-sm btn-danger" onclick="deleteRow(event,this,' + is_theoretical + ' )">Delete</button> \
+                    </td></tr>';
 
                 });
 
@@ -211,7 +213,6 @@ function getModuleInfo(moduleName) {
 
 function addNote(event, is_theoretical) {
     event.preventDefault();
-    is_theoretical = 0;
     const formData = new FormData();
     formData.append('is_theoretical', is_theoretical);
 
@@ -237,6 +238,8 @@ function addNote(event, is_theoretical) {
                     alert('Module in StudyPlan!');
                 } else if (response.status === 25) {
                     alert('Required Module(s): ');
+                } else if(response.status === 60){
+                    alert('Select Module or Enter Note');
                 } else {
                     alert('An error occurred. Please try again later.');
                 }
@@ -265,12 +268,51 @@ function editRow(event,button,is_theoretical) {
     if (newGrade !== null) {
         cells[3].innerText = newGrade;
     }
+    
+    const formData = new FormData();
+    formData.append('is_theoretical', is_theoretical);
+
+    if (is_theoretical == 1) {
+        formData.append('module_code', cells[0].innerText);
+        formData.append('grade_percentage', cells[3].innerText);
+    } else {
+        formData.append('module_code', row.cells[0].innerText);
+        formData.append('grade_percentage', cells[3].innerText);
+    }
+
+    fetch('/update_note', {
+        method: 'POST',
+        body: formData
+    })
+        .then(response => {
+            if (response.ok) {
+                return response.json();
+            } else if(response.status === 60){
+                alert('Enter Note'); 
+            } else {
+                // Handle the case where the server returns an error
+                alert('An error occurred. Please try again later.');
+                throw new Error('Update failed'); // Ensure that the Promise is rejected for non-ok responses
+            }
+        })
+        .then(data => {
+            if (is_theoretical == 1) {
+                showAddNote();
+            } else {
+                showNote();
+            }
+
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
+
+
 }
 
 function deleteRow(event, button, is_theoretical) {
     event.preventDefault();
     var row = button.parentNode.parentNode; 
-    is_theoretical = 0;
     const formData = new FormData();
     formData.append('is_theoretical', is_theoretical);
 
@@ -305,10 +347,6 @@ function deleteRow(event, button, is_theoretical) {
             console.error('Error:', error);
         });
 
-    /*
-    var row = button.parentNode.parentNode;
-    row.remove();
-    */
 }
 
 function openProfileModal() {
