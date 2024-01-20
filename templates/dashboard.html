@@ -356,7 +356,7 @@
 
           <div class="row justify-content-end mt-3">
             <div class="col-auto">
-              <button class="btn btn-danger" onclick="deleteAllRows()">Delete All Rows</button>
+              <button class="btn btn-danger" onclick="deleteAllRows()">Alle Einträge löschen</button>
             </div>
           </div>
 
@@ -398,12 +398,13 @@
           <div class="d-flex">
             <div class="mb-2">
               <input type="note" class="form-control" id="noteR" name="noteR" aria-describedby="inputNote"
-                style="width: 15rem;" placeholder="Note (0-100) oder (BE/NBE)">
+                style="width: 15rem; margin-left: 24px;" placeholder="Note (0-100) oder (BE/NBE)">
             </div>
             <!-- TODO: Add js script here -->
             <button type="submit" class="btn btn-primary ml-2" onclick="addNote(event,0)" id="addButton"
               style="margin-left: 2em; height: 2.3rem;">Hinzufügen</button>
           </div>
+
           <!-- Table Element -->
           <div class="card border-0">
             <div class="card-header">
@@ -446,7 +447,7 @@
                 </tbody>
                 <tbody>
                   <th scope="row"></th>
-                  <td></td>
+                  <td>Gesamtkonto</td>
                   <td id="averagePoint_R"></td>
                   <td id="averagePercent_R"></td>
                   <td></td>
@@ -455,6 +456,21 @@
               </table>
             </div>
           </div>
+
+          <div class="row justify-content-end mt-3">
+            <div class="col-auto">
+              <button class="btn btn-danger" onclick="deleteAllRows()">Alle Einträge löschen</button>
+            </div>
+          </div>
+
+          <div class="mb-3 text-center" style="margin-top: 10rem;">
+            <h5>als pdf herunterladen</h5>
+            <button type="submit" class="btn btn-success mx-auto" onclick="" id="downloadButton"
+              style="height: 2.5rem;">
+              <i class="lni lni-download button-icon"></i>
+            </button>
+          </div>
+
         </div>
       </main>
     </div>

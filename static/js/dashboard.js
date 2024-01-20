@@ -253,9 +253,15 @@ function closeProfileModal() {
 function deleteAllRows() {
     // Clear the tbody content
     $('#noten_th').empty();
+    $('#noten_R').empty();
+
 
     // Optionally, you can update the average and ECTS values here if needed
-    $('#averagePoint_th').text('');
-    $('#averagePercent_th').text('');
-    $('#ects_th').text('');
+    $('#averagePoint_th').empty();
+    $('#averagePercent_th').empty();
+    $('#ects_th').empty();
+
+    $('#averagePoint_R').empty();
+    $('#averagePercent_R').empty();
+    $('#ects_R').empty();
 }
