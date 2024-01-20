@@ -82,7 +82,7 @@ function searchModules() {
 }
 
 function showAddNote() {
-    fetchOptions('/dashboard/addnote-section', '#modulenwahl', true);
+    fetchOptions('/dashboard/addnote-section', '#modulenwahl', 1);
     document.getElementById('home-section').style.display = 'none';
     document.getElementById('modulkatalog-section').style.display = 'none';
     document.getElementById('addnote-section').style.display = 'block';
@@ -90,7 +90,7 @@ function showAddNote() {
 }
 
 function showNote() {
-    fetchOptions('/dashboard/note-section', '#modulenwahl2', false);
+    fetchOptions('/dashboard/note-section', '#modulenwahl2', 0);
     document.getElementById('home-section').style.display = 'none';
     document.getElementById('modulkatalog-section').style.display = 'none';
     document.getElementById('addnote-section').style.display = 'none';
@@ -109,29 +109,58 @@ function fetchOptions(url, containerSelector, is_thoretical) {
                 optionsSelect.append('<option value="' + option + '">' + option + '</option>');
             });
             var table_info = '';
+            var buttonDelAll = '';
+            var buttonPDF = '';
             console.log(data.studyplan_module)
             if (data.studyPlan_module.length == 0) {
                 table_info += '<tr><th scope="row"></th><td></td><td></td><td></td><td></td><td></td></tr>';
             } else {
                 data.studyPlan_module.forEach(function (module) {
-                    table_info += '<tr><th scope="row"> ' + module.modul_code + ' </th> \
+                    if(is_thoretical == 1){
+                        buttonID_edit = "editTH";
+                        buttonID_delete = "deleteTH";
+                        th_id_modulCode = "mCodeTH"
+                        td_id_gradePercent = "gPercentTH" 
+                    } else {
+                        buttonID_edit = "editR";
+                        buttonID_delete = "deleteR";
+                        th_id_modulCode = "mCodeR"
+                        td_id_gradePercent = "gPercentR" 
+                    }
+                    table_info += '<tr><th scope="row" id="' + th_id_modulCode + '" value="' + module.modul_code + '"> ' + module.modul_code + ' </th> \
                     <td> '+ module.modul_name + ' </td> \
                     <td> '+ module.grade_point + ' </td> \
-                    <td> '+ module.grade_percentage + '</td> \
-                    <td> '+ module.passed + ' </td> \
-                    <td> '+ module.ects + ' </td> \
-                    <td> <button class="btn btn-sm btn-primary" onclick="editRow(this)">Edit</button> \
-                    <button class="btn btn-sm btn-danger" onclick="deleteRow(this)">Delete</button> \
-                    </td></tr>';
+                    <td id="' + td_id_gradePercent + '" value="' + module.grade_percentage + '"> '+ module.grade_percentage + '</td> \
+                    <td> ' + module.passed + ' </td> \
+                    <td> ' + module.ects + ' </td> \
+                    <td> <button id="' + buttonID_edit + '" type="submit" class="btn btn-sm btn-primary" onclick="editRow(event,' + is_thoretical + ' )">Edit</button> \
+                        <button id="' + buttonID_delete + '" type="submit" class="btn btn-sm btn-danger" onclick="deleteRow(event,' + is_thoretical + ' )">Delete</button> \
+                        </td></tr>';
+
                 });
+                
+                if(data.studyPlan_module.length > 1){
+                    buttonDelAll += '<div class="col-auto"> \
+                    <button class="btn btn-danger" onclick="deleteAllRows(' + is_thoretical + ')">Alle Einträge löschen</button> \
+                    </div>';
+                }
+                
+                // add function in onclick with is_theoretical parameter
+                buttonPDF += '<h5>als pdf herunterladen</h5> \
+                <button type="submit" class="btn btn-success mx-auto" onclick="downloadPlan(' + is_thoretical + ')" id="downloadButton" style="height: 2.5rem;"> \
+                <i class="lni lni-download button-icon"></i></button>';
             }
-            if (is_thoretical) {
+            if (is_thoretical==1) {
                 $('#noten_th').html(table_info);
+                $('#pdfTH').html(buttonPDF);
+                $('#deleteAllTH').html(buttonDelAll);
                 $('#averagePoint_th').text(data.studyPlan.average_point);
                 $('#averagePercent_th').text(data.studyPlan.average_percentage);
-                $('#ects_th').text(data.studyPlan.ects);
+                $('#ects_th').text(data.studyPlan.ects);               
             } else {
                 $('#noten_R').html(table_info);
+                $('#pdfR').html(buttonPDF);
+                $('#deleteAllR').html(buttonDelAll);
                 $('#averagePoint_R').text(data.studyPlan.average_point);
                 $('#averagePercent_R').text(data.studyPlan.average_percentage);
                 $('#ects_R').text(data.studyPlan.ects);
@@ -237,9 +266,24 @@ function editRow(button) {
     }
 }
 
-function deleteRow(button) {
+function deleteRow(event, is_theoretical) {
+    event.preventDefault();
+    is_theoretical = 0;
+    const formData = new FormData();
+    formData.append('is_theoretical', is_theoretical);
+
+    if (is_theoretical == 1) {
+        formData.append('module_name', document.getElementById('modulenwahl').value);
+        formData.append('note', document.getElementById('noteT').value);
+    } else {
+        formData.append('module_name', document.getElementById('modulenwahl2').value);
+        formData.append('note', document.getElementById('noteR').value);
+    }
+
+    /*
     var row = button.parentNode.parentNode;
     row.remove();
+    */
 }
 
 function openProfileModal() {
