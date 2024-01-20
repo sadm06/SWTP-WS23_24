@@ -9,6 +9,8 @@ import backend.db_interface.insert_StudyPlan as insertSP
 import backend.db_interface.del_entry_studyPlan_Module as deleteNote
 import backend.db_interface.get_StudyPlan_Module_grade_percentage as getGradePercent
 import backend.db_interface.insert_studyPlan_module as updateNote
+import backend.db_interface.get_module_code as getModulCode
+import backend.db_interface.get_modul_ungraded_flag as getUngraded
 
 import backend.logic.user.create_user_account as cac
 import backend.logic.information.course_of_study as cos
@@ -24,6 +26,7 @@ import backend.logic.calculation.calculation as calc
 import backend.logic.calculation.study_plan_avrg_calculate as calcAverage
 import backend.logic.module.create_study_plan as createStPl
 import backend.logic.module.add_module as addModule
+import backend.logic.information.get_passed_flag as passedFlag
 
 from backend.logic.user.user import User
 import backend.logic.constants as const
@@ -170,13 +173,25 @@ def addNote():
             createStPl.create_study_plan(current_user.id,int(form_data['is_theoretical']))
 
         studyPlan_id = getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))
-        if(form_data['note'].upper()=='BE' or form_data['note'].upper()=='NBE'):
-            grade_point = 0.0
-            grade_percentage = 0
+        module_code = getModulCode.get_module_code_by_name(form_data['module_name'], db_path)
+
+        if(getUngraded.get_ungraded_flag_by_module_code(module_code,db_path)==1):
+            if(form_data['note'].upper()=='BE' or form_data['note'].upper()=='NBE'):
+                grade_point = 0.0
+                grade_percentage = 0
+            else:
+                return jsonify({'error': 'False Input for Ungraded Module (BE or NBE)'}), 50
         else:
-            grade_percentage = int(form_data['note'])
-            grade_point = calc.convert_point(int(form_data['note']))
-        
+            try:
+                if(isinstance(int(form_data['note']), int)):
+                    if(int(form_data['note']) >=0 and int(form_data['note']) <=100):
+                        grade_percentage = int(form_data['note'])
+                        grade_point = calc.convert_point(grade_percentage)
+                    else:
+                        return jsonify({'error': 'False Input for graded Module (0-100)'}), 51
+            except:
+                return jsonify({'error': 'Non-Numeric Input for graded Module'}), 52
+    
         if(form_data['note'].upper()=='NBE'):
             value = addModule.add_module_in_studyPlan(studyPlan_id,form_data['module_name'],grade_percentage,grade_point,0)
         else:
@@ -220,21 +235,46 @@ def update_note():
         form_data = request.form.to_dict()       
         print(form_data)
 
-        if(form_data['grade_percentage'] == ''):
-            return jsonify({'error': 'Enter Note'}), 60
+        if(form_data['module_update'] == ''):
+            return jsonify({'error': 'Enter Note/State'}), 60
         
         studyPlan_id = getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))
+
+        if(int(form_data['is_ungraded'])==1):
+            if(form_data['module_update'].upper()=='BE' or form_data['module_update'].upper()=='NBE'):
+                grade_point = 0.0
+                grade_percentage = 0
+            else:
+                return jsonify({'error': 'False Input for Ungraded Module (BE or NBE)'}), 50
+        else:
+            try:
+                if(isinstance(int(form_data['module_update']), int)):
+                    if(int(form_data['module_update']) >=0 and int(form_data['module_update']) <=100):
+                        grade_percentage = int(form_data['module_update'])
+                        grade_point = calc.convert_point(grade_percentage)
+                    else:
+                        return jsonify({'error': 'False Input for graded Module (0-100)'}), 51
+            except:
+                return jsonify({'error': 'Non-Numeric Input for graded Module'}), 52
         
-        if(getGradePercent.get_grade_percentage_by_module_and_studyplan(studyPlan_id, form_data['module_code'], db_path) == int(form_data['grade_percentage'])):
-            return jsonify({'message': 'SUCCESSFULL'})
-
-        grade_point = calc.convert_point(int(form_data['grade_percentage']))
-        if(grade_point < 5):
-            passed_flag = 1
+        if(int(form_data['is_ungraded'])==1):
+            if((passedFlag.get_passed_flag(studyPlan_id,form_data['module_code'])==1 and form_data['module_update'].upper() == 'BE') or \
+               (passedFlag.get_passed_flag(studyPlan_id,form_data['module_code'])==0 and form_data['module_update'].upper() == 'NBE')):
+                return jsonify({'message': 'SUCCESSFULL'})
+            else:
+                if(form_data['module_update'].upper() == 'BE'):
+                    passed_flag = 1
+                else:
+                    passed_flag = 0 
         else: 
-            passed_flag = 0
-
-        if(updateNote.insert_into_studyplan_module(studyPlan_id,form_data['module_code'],grade_point, int(form_data['grade_percentage']),passed_flag,db_path)):
+            if(getGradePercent.get_grade_percentage_by_module_and_studyplan(studyPlan_id, form_data['module_code'], db_path) == grade_percentage):
+                return jsonify({'message': 'SUCCESSFULL'})
+            else:
+                if(grade_percentage >= 50):
+                    passed_flag = 1
+                else: 
+                    passed_flag = 0
+        if(updateNote.insert_into_studyplan_module(studyPlan_id,form_data['module_code'],grade_point, grade_percentage,passed_flag,db_path)):
             studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan_id)
             average = calcAverage.avarage_calculate(studyPlan_module)
             insertSP.insert_into_studyplan(current_user.id,int(form_data['is_theoretical']),average[0],average[1],db_path)
