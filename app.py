@@ -6,6 +6,7 @@ from itsdangerous import SignatureExpired, BadSignature
 
 import backend.db_interface.get_user_id as getUserID
 import backend.db_interface.insert_StudyPlan as insertSP
+import backend.db_interface.del_entry_studyPlan_Module as deleteNote
 
 import backend.logic.user.create_user_account as cac
 import backend.logic.information.course_of_study as cos
@@ -185,8 +186,23 @@ def addNote():
         else:
             return jsonify({'error': 'DB Error'}), 500
         
+@app.route('/delete_note', methods=['POST'])
+@login_required
+def delete_note():
+    print('/delete_note')
+    if request.method == 'POST':
+        form_data = request.form.to_dict()       
+        print(form_data)
+        studyPlan_id = getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))
+        if(deleteNote.delete_studyplan_module_entry(studyPlan_id, form_data['module_code'], db_path)):
+            studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan_id)
+            average = calcAverage.avarage_calculate(studyPlan_module)
+            insertSP.insert_into_studyplan(current_user.id,int(form_data['is_theoretical']),average[0],average[1],db_path)
+            return jsonify({'message': 'SUCCESSFULL REGISTRATION'})
+        else:
+            return jsonify({'error': 'DB Error'}), 500
 # Logout route
-@app.route('/dashboard/logout')
+@app.route('/logout')
 @login_required
 def logout():
     logout_user()
