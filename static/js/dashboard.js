@@ -215,7 +215,12 @@ function addNote(event, is_theoretical) {
             }
         })
         .then(data => {
-            showNote();
+            if(is_theoretical==1){
+                showAddNote();
+            } else {
+                showNote();
+            }
+            
         })
         .catch(error => {
             console.error('Error:', error);
