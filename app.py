@@ -7,6 +7,7 @@ from itsdangerous import SignatureExpired, BadSignature
 import backend.db_interface.get_user_id as getUserID
 import backend.db_interface.insert_StudyPlan as insertSP
 import backend.db_interface.del_entry_studyPlan_Module as deleteNote
+import backend.db_interface.del_all_entrys_studyPlan_module as deleteAllNote
 import backend.db_interface.get_StudyPlan_Module_grade_percentage as getGradePercent
 import backend.db_interface.insert_studyPlan_module as updateNote
 import backend.db_interface.get_module_code as getModulCode
@@ -226,7 +227,22 @@ def delete_note():
             return jsonify({'message': 'SUCCESSFULL'})
         else:
             return jsonify({'error': 'DB Error'}), 500
-        
+
+# delete all notes
+@app.route('/delete_all_note', methods=['POST'])
+@login_required
+def delete_all_note():
+    print('/delete_all_note')
+    if request.method == 'POST':
+        form_data = request.form.to_dict()       
+        print(form_data)
+        studyPlan_id = getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))
+        if(deleteAllNote.delete_all_studyplan_module_entries(studyPlan_id,db_path)):
+            insertSP.insert_into_studyplan(current_user.id,int(form_data['is_theoretical']),0,0,db_path)
+            return jsonify({'message': 'SUCCESSFULL'})
+        else:
+            return jsonify({'error': 'DB Error'}), 500
+                
 # update note
 @app.route('/update_note', methods=['POST'])
 @login_required
