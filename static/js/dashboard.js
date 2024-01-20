@@ -377,8 +377,35 @@ function closeProfileModal() {
     $('#profileModal').modal('hide');
 }
 
-function deleteAllRows(is_theoretical) {
+function deleteAllRows(event,is_theoretical) {
+    event.preventDefault();
+    const formData = new FormData();
+    formData.append('is_theoretical', is_theoretical);
 
+    fetch('/delete_all_note', {
+        method: 'POST',
+        body: formData
+    })
+        .then(response => {
+            if (response.ok) {
+                return response.json();
+            } else {
+                // Handle the case where the server returns an error
+                alert('An error occurred. Please try again later.');
+                throw new Error('Delete failed'); // Ensure that the Promise is rejected for non-ok responses
+            }
+        })
+        .then(data => {
+            if (is_theoretical == 1) {
+                showAddNote();
+            } else {
+                showNote();
+            }
+
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
 
     /*
     // Clear the tbody content
