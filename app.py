@@ -185,6 +185,13 @@ def addNote():
         else:
             return jsonify({'error': 'DB Error'}), 500
         
+# Logout route
+@app.route('/dashboard/logout')
+@login_required
+def logout():
+    logout_user()
+    return redirect(url_for('index'))        
+        
 # register.html
 @app.route('/register', methods=['GET'])
 def register():
