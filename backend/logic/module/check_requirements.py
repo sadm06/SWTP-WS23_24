@@ -2,7 +2,7 @@ import os
 import backend.db_interface.get_module_name_by_code as moduleN
 import backend.db_interface.get_required_modules as grM
 import backend.db_interface.check_module_studyPlan as cmSP
-import backend.logic.module.get_module_grade as getGrade
+import backend.db_interface.get_StudyPlan_Module_grade_percentage as getGrade
 import backend.logic.constants as const
 
 

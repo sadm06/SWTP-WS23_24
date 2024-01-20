@@ -161,14 +161,14 @@ def addNote():
             createStPl.create_study_plan(current_user.id,int(form_data['is_theoretical']))
 
         studyPlan_id = getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))
-        if(form_data['note']=='BE' or form_data['note']=='NBE'):
+        if(form_data['note'].upper()=='BE' or form_data['note'].upper()=='NBE'):
             grade_point = 0.0
             grade_percentage = 0
         else:
             grade_percentage = int(form_data['note'])
             grade_point = calc.convert_point(int(form_data['note']))
         
-        if(form_data['note']=='NBE'):
+        if(form_data['note'].upper()=='NBE'):
             value = addModule.add_module_in_studyPlan(studyPlan_id,form_data['module_name'],grade_percentage,grade_point,0)
         else:
             value = addModule.add_module_in_studyPlan(studyPlan_id,form_data['module_name'],grade_percentage,grade_point)
