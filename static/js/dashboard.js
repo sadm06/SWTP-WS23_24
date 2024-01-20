@@ -132,24 +132,28 @@ function fetchOptions(url, containerSelector, is_theoretical) {
                     <td> '+ module.grade_point + ' </td> \
                     <td id="' + td_id_gradePercent + '" value="' + module.grade_percentage + '"> '+ module.grade_percentage + '</td> \
                     <td> ' + module.passed + ' </td> \
-                    <td> ' + module.ects + ' </td><td>'
+                    <td> ' + module.ects + ' </td> \
+                    <td><button id="' + buttonID_edit + '" type="submit" class="btn btn-sm btn-primary" onclick="editRow(event,this,' + is_theoretical + ',' + module.is_ungraded + ' )">Edit</button> \
+                    <button id="' + buttonID_delete + '" type="submit" class="btn btn-sm btn-danger" onclick="deleteRow(event,this,' + is_theoretical + ' )">Delete</button> \
+                    </td></tr>';
+                    /*
                     if(module.is_ungraded == 0){
                         table_info += '<button id="' + buttonID_edit + '" type="submit" class="btn btn-sm btn-primary" onclick="editRow(event,this,' + is_theoretical + ' )">Edit</button>';
                     }
                     table_info += ' <button id="' + buttonID_delete + '" type="submit" class="btn btn-sm btn-danger" onclick="deleteRow(event,this,' + is_theoretical + ' )">Delete</button> \
                     </td></tr>';
-
+                    */
                 });
 
                 if(data.studyPlan_module.length > 1){
                     buttonDelAll += '<div class="col-auto"> \
-                    <button class="btn btn-danger" onclick="deleteAllRows(' + is_theoretical + ')">Alle Einträge löschen</button> \
+                    <button class="btn btn-danger" onclick="deleteAllRows(event,' + is_theoretical + ')">Alle Einträge löschen</button> \
                     </div>';
                 }
                 
                 // add function in onclick with is_theoretical parameter
                 buttonPDF += '<h5>als pdf herunterladen</h5> \
-                <button type="submit" class="btn btn-success mx-auto" onclick="downloadPlan(' + is_theoretical + ')" id="downloadButton" style="height: 2.5rem;"> \
+                <button type="submit" class="btn btn-success mx-auto" onclick="downloadPlan(event,' + is_theoretical + ')" id="downloadButton" style="height: 2.5rem;"> \
                 <i class="lni lni-download button-icon"></i></button>';
             }
             if (is_theoretical==1) {
@@ -224,7 +228,6 @@ function addNote(event, is_theoretical) {
         formData.append('note', document.getElementById('noteR').value);
     }
 
-
     fetch('/add_note', {
         method: 'POST',
         body: formData
@@ -240,6 +243,12 @@ function addNote(event, is_theoretical) {
                     alert('Required Module(s): ');
                 } else if(response.status === 60){
                     alert('Select Module or Enter Note');
+                } else if(response.status === 50){
+                    alert('False Input for Ungraded Module (BE or NBE)');
+                } else if(response.status === 51){
+                    alert('False Input for graded Module (0-100)');
+                } else if(response.status === 52){
+                    alert('Non-Numeric Input for graded Module');
                 } else {
                     alert('An error occurred. Please try again later.');
                 }
@@ -259,25 +268,35 @@ function addNote(event, is_theoretical) {
         });
 }
 
-function editRow(event,button,is_theoretical) {
+function editRow(event,button,is_theoretical,is_ungraded) {
     event.preventDefault();
     var row = button.parentNode.parentNode;
     var cells = row.cells;
+    var update;
+    if(is_ungraded==1){
+        update = prompt("Gib die neue Note ein:", cells[4].innerText);
+    } else {
+        update = prompt("Gib die neue Note ein:", cells[3].innerText);
+    }
 
-    var newGrade = prompt("Gib die neue Note ein:", cells[3].innerText);
-    if (newGrade !== null) {
-        cells[3].innerText = newGrade;
+    if (update !== null) {
+        if(is_ungraded==1) {
+            cells[4].innerText = update;
+        } else {
+            cells[3].innerText = update;
+        }
+        
     }
     
     const formData = new FormData();
     formData.append('is_theoretical', is_theoretical);
+    formData.append('is_ungraded', is_ungraded);
+    formData.append('module_code', cells[0].innerText);
 
-    if (is_theoretical == 1) {
-        formData.append('module_code', cells[0].innerText);
-        formData.append('grade_percentage', cells[3].innerText);
+    if (is_ungraded == 1) {
+        formData.append('module_update', cells[4].innerText);
     } else {
-        formData.append('module_code', row.cells[0].innerText);
-        formData.append('grade_percentage', cells[3].innerText);
+        formData.append('module_update', cells[3].innerText);
     }
 
     fetch('/update_note', {
@@ -289,7 +308,13 @@ function editRow(event,button,is_theoretical) {
                 return response.json();
             } else if(response.status === 60){
                 alert('Enter Note'); 
-            } else {
+            } else if(response.status === 50){
+                alert('False Input for Ungraded Module (BE or NBE)');
+            } else if(response.status === 51){
+                alert('False Input for graded Module (0-100)');
+            } else if(response.status === 52){
+                alert('Non-Numeric Input for graded Module');
+            }else {
                 // Handle the case where the server returns an error
                 alert('An error occurred. Please try again later.');
                 throw new Error('Update failed'); // Ensure that the Promise is rejected for non-ok responses
@@ -314,13 +339,8 @@ function deleteRow(event, button, is_theoretical) {
     event.preventDefault();
     var row = button.parentNode.parentNode; 
     const formData = new FormData();
-    formData.append('is_theoretical', is_theoretical);
-
-    if (is_theoretical == 1) {
-        formData.append('module_code', row.cells[0].innerText);
-    } else {
-        formData.append('module_code', row.cells[0].innerText);
-    }
+    formData.append('is_theoretical', is_theoretical); 
+    formData.append('module_code', row.cells[0].innerText);
 
     fetch('/delete_note', {
         method: 'POST',
@@ -357,7 +377,10 @@ function closeProfileModal() {
     $('#profileModal').modal('hide');
 }
 
-function deleteAllRows() {
+function deleteAllRows(is_theoretical) {
+
+
+    /*
     // Clear the tbody content
     $('#noten_th').empty();
     $('#noten_R').empty();
@@ -371,4 +394,5 @@ function deleteAllRows() {
     $('#averagePoint_R').empty();
     $('#averagePercent_R').empty();
     $('#ects_R').empty();
+    */
 }
