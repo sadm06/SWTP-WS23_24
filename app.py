@@ -6,6 +6,9 @@ from itsdangerous import SignatureExpired, BadSignature
 
 import backend.db_interface.get_user_id as getUserID
 import backend.db_interface.insert_StudyPlan as insertSP
+import backend.db_interface.del_entry_studyPlan_Module as deleteNote
+import backend.db_interface.get_StudyPlan_Module_grade_percentage as getGradePercent
+import backend.db_interface.insert_studyPlan_module as updateNote
 
 import backend.logic.user.create_user_account as cac
 import backend.logic.information.course_of_study as cos
@@ -112,7 +115,7 @@ def dashboard():
         return 'Token not provided. Please log in.'
     #return render_template('dashboard.html', user_vorname = user_vorname) 
 
-#add_module_container
+# add_module_container and module catalog
 @app.route('/dashboard/<containerId>', methods=['GET'])
 @login_required
 def list_module(containerId):
@@ -135,6 +138,7 @@ def list_module(containerId):
         print('/show_catalogue')
         return jsonify(module_list)
 
+# module info-box
 @app.route('/get_module_info/<moduleName>', methods=['GET'])
 @login_required
 def get_modul_info(moduleName):
@@ -143,6 +147,7 @@ def get_modul_info(moduleName):
     print(moduleInfo)
     return jsonify(moduleInfo)
 
+# modulecatalog
 @app.route('/dashboard/get_modules', methods=['GET'])
 @login_required
 def get_modules():
@@ -157,6 +162,10 @@ def addNote():
     if request.method == 'POST':
         form_data = request.form.to_dict()       
         print(form_data)
+
+        if(form_data['module_name'] == '' or form_data['note'] == ''):
+            return jsonify({'error': 'Select Module or Enter Note'}), 60
+        
         if(getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))==None):
             createStPl.create_study_plan(current_user.id,int(form_data['is_theoretical']))
 
@@ -177,16 +186,64 @@ def addNote():
             studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan_id)
             average = calcAverage.avarage_calculate(studyPlan_module)
             insertSP.insert_into_studyplan(current_user.id,int(form_data['is_theoretical']),average[0],average[1],db_path)
-            return jsonify({'message': 'SUCCESSFULL REGISTRATION'})
+            return jsonify({'message': 'SUCCESSFULL'})
         elif(value == const.SAME_MODULE_ERROR):
             return jsonify({'message': 'SAME MODULE'}), 400
         elif(type(value) is tuple):
             return jsonify(value[1]), 25
         else:
             return jsonify({'error': 'DB Error'}), 500
+
+# delete note
+@app.route('/delete_note', methods=['POST'])
+@login_required
+def delete_note():
+    print('/delete_note')
+    if request.method == 'POST':
+        form_data = request.form.to_dict()       
+        print(form_data)
+        studyPlan_id = getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))
+        if(deleteNote.delete_studyplan_module_entry(studyPlan_id, form_data['module_code'], db_path)):
+            studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan_id)
+            average = calcAverage.avarage_calculate(studyPlan_module)
+            insertSP.insert_into_studyplan(current_user.id,int(form_data['is_theoretical']),average[0],average[1],db_path)
+            return jsonify({'message': 'SUCCESSFULL'})
+        else:
+            return jsonify({'error': 'DB Error'}), 500
+        
+# update note
+@app.route('/update_note', methods=['POST'])
+@login_required
+def update_note():
+    print('/update_note')
+    if request.method == 'POST':
+        form_data = request.form.to_dict()       
+        print(form_data)
+
+        if(form_data['grade_percentage'] == ''):
+            return jsonify({'error': 'Enter Note'}), 60
+        
+        studyPlan_id = getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))
+        
+        if(getGradePercent.get_grade_percentage_by_module_and_studyplan(studyPlan_id, form_data['module_code'], db_path) == int(form_data['grade_percentage'])):
+            return jsonify({'message': 'SUCCESSFULL'})
+
+        grade_point = calc.convert_point(int(form_data['grade_percentage']))
+        if(grade_point < 5):
+            passed_flag = 1
+        else: 
+            passed_flag = 0
+
+        if(updateNote.insert_into_studyplan_module(studyPlan_id,form_data['module_code'],grade_point, int(form_data['grade_percentage']),passed_flag,db_path)):
+            studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan_id)
+            average = calcAverage.avarage_calculate(studyPlan_module)
+            insertSP.insert_into_studyplan(current_user.id,int(form_data['is_theoretical']),average[0],average[1],db_path)
+            return jsonify({'message': 'SUCCESSFULL'})
+        else:
+            return jsonify({'error': 'DB Error'}), 500
         
 # Logout route
-@app.route('/dashboard/logout')
+@app.route('/logout')
 @login_required
 def logout():
     logout_user()
