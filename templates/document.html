@@ -1,33 +1,148 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDF Vorlage</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet" />
+
+  <!-- Fredoka font family -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka&display=swap" rel="stylesheet">
+
+  <!-- Add Select2 CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
+
+<style>
+h1 {
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+html,
+body {
+    height: 100%;
+    font-family: 'Fredoka', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.wrapper {
+    display: flex;
+}
+
+.main {
+    min-height: 100vh;
+    width: 100%;
+    flex: 1;
+    overflow: hidden;
+    transition: all 0.35s ease-in-out;
+    background-color: #f7f4ee;
+}
+.main {
+    margin-left: 70px;
+    padding-top: 20px;
+}
+.card {
+    box-shadow: 0 0 .875rem 0 rgba(34, 46, 60, .05);
+    margin-bottom: 24px;
+    margin-left: 24px;
+    margin-top: 24px;
+}
+#downloadButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 20px;
+    font-size: 16px;
+    text-decoration: none;
+    background-color: #99BDA7;
+    color: #3A7F55;
+    border: 0px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+#downloadButton:hover,
+#addButton:hover {
+    background-color: #3A7F55;
+    color: #99BDA7;
+}
+</style>
+
+  <!-- Import CSS -->
+  <!--<link href="../static/css/dashboard.css" rel="stylesheet">-->
+  <title>studyTrackr-notenübersicht</title>
 </head>
 <body>
 
-<h1>PDF Erstellungs-Vorlage</h1>
 
-<button onclick="generatePDF()">PDF generieren</button>
+    <!-- Leistungsübersicht -->
 
-<script>
-function generatePDF() {
-    // Erstelle ein neues jsPDF-Objekt
-    var pdf = new jsPDF();
-
-    // Füge den Inhalt zur PDF hinzu
-    pdf.text('Dies ist ein Beispieltext für die PDF.', 20, 30);
-
-    // Speichere oder öffne die PDF (je nach Bedarf)
-    // Speichern als Datei
-    //pdf.save('beispiel.pdf');
-
-    // Oder öffnen in einem neuen Fenster (ohne Speichern)
-    pdf.output('dataurlnewwindow');
-}
-</script>
-
+        <div id="note-section" class="text-center" style="margin-bottom: 24px;">
+          <h1>
+            {{ title }}
+          </h1>
+        </div>
+          <div class="container-fluid">
+            <div class="mb-3">
+                <p><strong>Name:</strong> {{ last_name }}, {{ first_name }}</p>
+                <p><strong>Studiengang:</strong> {{ study_program }}</p>
+            </div>
+  
+            <!-- Table Element -->
+            <div class="card border-0">
+              <div class="card-header">
+                <h5 class="card-title">
+                  Notenübersicht
+                </h5>
+              </div>
+              <div class="card-body">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Modulcode</th>
+                      <th scope="col">Modulname</th>
+                      <th scope="col">Note</th>
+                      <th scope="col">Punkte</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">ECTS</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for module in modules %}
+                    <tr>
+                    <th scope="row"> {{module.modul_code}} </th> 
+                        <td>  {{module.modul_name}}  </td> 
+                        <td> {{module.grade_point}} </td> 
+                        <td>  {{module.grade_percentage}} </td> 
+                        <td>  {{module.passed}} </td> 
+                        <td>  {{module.ects}}  </td> 
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                  <tbody>
+                    <th scope="row"></th>
+                    <td>Gesamtkonto</td>
+                    <td >{{average_point}}</td>
+                    <td >{{average_percentage}}</td>
+                    <td></td>
+                    <td >{{ects_sum}}</td>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+      </div>
 </body>
+
 </html>
