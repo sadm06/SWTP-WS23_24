@@ -48,6 +48,7 @@ function togglePasswordVisibility(inputId) {
 function submitRegistrationForm(event) {
     event.preventDefault();
 
+    /* TODO: Check for name, vorname, and others too */
     var username = document.getElementById('username').value;
     var email = document.getElementById('email').value;
     var password = document.getElementById('password').value;
