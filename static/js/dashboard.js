@@ -150,11 +150,12 @@ function fetchOptions(url, containerSelector, is_theoretical) {
                     <button class="btn btn-danger" onclick="deleteAllRows(event,' + is_theoretical + ')">Alle Einträge löschen</button> \
                     </div>';
                 }
-                
+
+                          
                 // add function in onclick with is_theoretical parameter
                 buttonPDF += '<h5>als pdf herunterladen</h5> \
                 <button type="submit" class="btn btn-success mx-auto" onclick="downloadPlan(event,' + is_theoretical + ')" id="downloadButton" style="height: 2.5rem;"> \
-                <i class="lni lni-download button-icon"></i></button>';
+                <i class="lni lni-download button-icon"></i></button>'; 
             }
             if (is_theoretical==1) {
                 $('#noten_th').html(table_info);
@@ -438,4 +439,56 @@ function deleteAllRows(event,is_theoretical) {
     $('#averagePercent_R').empty();
     $('#ects_R').empty();
     */
+}
+
+function downloadPlan(event,is_theoretical){
+    event.preventDefault();
+    const formData = new FormData();
+    formData.append('is_theoretical', is_theoretical);
+
+    fetch('/pdf_export', {
+        method: 'POST',
+        body: formData
+    })
+
+    .then(response => {
+        // Check if the response status is OK (200-299)
+        if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+        return response.blob();
+    })
+    .then(blob => {
+        const pdfUrl = URL.createObjectURL(blob);
+
+        // Open the PDF in a new tab or window
+        window.open(pdfUrl, '_blank');
+        /*
+        // Create a link element and set its attributes
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'output.pdf';
+
+        // Append the link to the document and simulate a click to trigger the download
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        */
+    })
+    .catch(error => {
+        console.error('Fetch error:', error);
+    });
+    /*
+        .then(response => {
+            if (response.ok) {
+                return response.json();
+            } else {
+                // Handle the case where the server returns an error
+                alert('An error occurred. Please try again later.');
+                throw new Error('Delete failed'); // Ensure that the Promise is rejected for non-ok responses
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });*/
 }
