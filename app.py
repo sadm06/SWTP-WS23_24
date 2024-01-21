@@ -12,6 +12,7 @@ import backend.db_interface.get_StudyPlan_Module_grade_percentage as getGradePer
 import backend.db_interface.insert_studyPlan_module as updateNote
 import backend.db_interface.get_module_code as getModulCode
 import backend.db_interface.get_modul_ungraded_flag as getUngraded
+import backend.db_interface.get_course_of_study_name as getFaculty
 
 import backend.logic.user.create_user_account as cac
 import backend.logic.information.course_of_study as cos
@@ -65,6 +66,12 @@ def index():
     print('/home')
     return render_template('index.html') 
 
+# document.html
+@app.route('/document') 
+def document():
+    print('/document')
+    return render_template('document.html') 
+
 # login.html
 @app.route('/login', methods=['POST'])
 def login():
@@ -79,7 +86,7 @@ def login():
             usr = getUser.get_user_info(user_id, True)
             user = User(usr)
         print(usr)
-        if user and user.username == form_data['usernamelogin'] and user.password == hashed_pass:
+        if user and user.username == form_data['usernamelogin'] and user.password == hashed_pass and user.valid_flag:
             login_user(user)
             token = token_serializer.dumps({'user_id': user.id})
             return jsonify({'token': token})
@@ -151,6 +158,23 @@ def get_modul_info(moduleName):
     moduleInfo = gmI.get_modul_info(moduleName)
     print(moduleInfo)
     return jsonify(moduleInfo)
+
+# user info-box
+@app.route('/get_user_info', methods=['GET'])
+@login_required
+def get_user_info():
+    userInfo = {}
+    userInfo['name'] = current_user.name
+    userInfo['first_name'] = current_user.first_name
+    if(current_user.gender.lower() == 'male'):
+        userInfo['gender'] = 'Männlich'
+    elif(current_user.gender.lower() == 'female'):
+        userInfo['gender'] = 'Weiblich'
+    else:
+        userInfo['gender'] = 'Andere'
+    userInfo['course_of_study'] = getFaculty.get_course_name(current_user.course_of_study_id, db_path)
+    print(userInfo)
+    return jsonify(userInfo)
 
 # modulecatalog
 @app.route('/dashboard/get_modules', methods=['GET'])
