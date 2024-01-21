@@ -49,13 +49,18 @@ function submitRegistrationForm(event) {
     event.preventDefault();
 
     /* TODO: Check for name, vorname, and others too */
+    var name = document.getElementById('name').value;
+    var vorname = document.getElementById('vorname').value;
+    var gender = document.getElementById('gender').value;
+    var studieng = document.getElementById('studieng').value;
+
     var username = document.getElementById('username').value;
     var email = document.getElementById('email').value;
     var password = document.getElementById('password').value;
     var confirmPassword = document.getElementById('confirmPassword').value;
 
     // Check if any input is blank
-    if (username === '' || email === '' || password === '' || confirmPassword === '') {
+    if (name === '' || vorname === '' || gender === '' || studieng === '' || username === '' || email === '' || password === '' || confirmPassword === '') {
         alert('Bitte füllen Sie vor dem Absenden alle Felder aus.');
     }
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
