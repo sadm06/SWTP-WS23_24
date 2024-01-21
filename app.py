@@ -12,6 +12,7 @@ import backend.db_interface.del_all_entrys_studyPlan_module as deleteAllNote
 import backend.db_interface.get_StudyPlan_Module_grade_percentage as getGradePercent
 import backend.db_interface.insert_studyPlan_module as updateNote
 import backend.db_interface.get_module_code as getModulCode
+import backend.db_interface.get_module_name_by_code as getModulName
 import backend.db_interface.get_modul_ungraded_flag as getUngraded
 import backend.db_interface.get_course_of_study_name as getFaculty
 
@@ -20,7 +21,7 @@ import backend.logic.information.course_of_study as cos
 import backend.logic.information.get_modul_names as gMN
 import backend.logic.information.get_modul_info as gmI
 import backend.logic.information.get_user as getUser
-import backend.logic.information.get_studyPlan_id as getSPID
+import backend.logic.module.get_studyPlan_id as getSPID
 import backend.logic.information.get_studyPlan as getSPlan
 import backend.logic.information.study_plan_module as studyPlanModule
 import backend.logic.password.pass_hash as ph
@@ -29,7 +30,7 @@ import backend.logic.calculation.calculation as calc
 import backend.logic.calculation.study_plan_avrg_calculate as calcAverage
 import backend.logic.module.create_study_plan as createStPl
 import backend.logic.module.add_module as addModule
-import backend.logic.information.get_passed_flag as passedFlag
+import backend.logic.module.get_passed_flag as passedFlag
 
 from backend.logic.user.user import User
 import backend.logic.constants as const
@@ -64,29 +65,26 @@ def load_user(user_id):
 # index.html
 @app.route('/') 
 def index():
-    print('/home')
     return render_template('index.html') 
 
 # login.html
 @app.route('/login', methods=['POST'])
 def login():
-    print('/login')
     if request.method == 'POST':
         form_data = request.form.to_dict()       
-        print(form_data)
         user_id = getUserID.get_user_id_by_first_name(form_data['usernamelogin'], db_path)
-        print(user_id)
         hashed_pass = ph.hash_password(form_data['passwordlogin'])
         if(user_id):
             usr = getUser.get_user_info(user_id, True)
             user = User(usr)
-        print(usr)
+        else:
+            return jsonify({'error': 'die eingegebenen Zugangsdaten sind nicht korrekt!'}), 401 
         if user and user.username == form_data['usernamelogin'] and user.password == hashed_pass and user.valid_flag:
             login_user(user)
             token = token_serializer.dumps({'user_id': user.id})
             return jsonify({'token': token})
         else:
-            return jsonify({'error': 'Invalid credentials'}), 401 
+            return jsonify({'error': 'die eingegebenen Zugangsdaten sind nicht korrekt!'}), 401 
 
 # dashboard.html
 @app.route('/dashboard')
@@ -108,19 +106,19 @@ def dashboard():
                 return render_template('dashboard.html', user_vorname = current_user.first_name, mean_point = study_plan['average_point'], \
                                        mean_percent = study_plan['average_percentage'], ects = study_plan['ects'], progress_value = progress_value ) 
             else:
-                return 'User mismatch.'
+                return render_template('error.html', error_code=401, error_message='Falscher Benutzer!')
             
         except SignatureExpired:
             # Token is expired
             logout_user()
-            return 'Token expired. Please log in again.'
+            return render_template('error.html', error_code=401, error_message='Token abgelaufen!')
         except BadSignature:
             # Token is invalid
             logout_user()
-            return 'Invalid token. Please log in again.'
+            return render_template('error.html', error_code=401, error_message='Token ungülig!')
     else:
         # No token provided
-        return 'Token not provided. Please log in.'
+        return render_template('error.html', error_code=401, error_message='Kein Token vorhanden!')
     #return render_template('dashboard.html', user_vorname = user_vorname) 
 
 # add_module_container and module catalog
@@ -219,21 +217,25 @@ def addNote():
         form_data = request.form.to_dict()       
         print(form_data)
 
-        if(form_data['module_name'] == '' or form_data['note'] == ''):
-            return jsonify({'error': 'Select Module or Enter Note'}), 60
+        if((form_data['module_name'] != 'Reflexionsgespräch') and (form_data['module_name'] == '' or form_data['note'] == '')):
+            return jsonify({'error': 'Modulname oder Note darf nicht leer sein!','info':''}), 60
         
         if(getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))==None):
             createStPl.create_study_plan(current_user.id,int(form_data['is_theoretical']))
 
         studyPlan_id = getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))
+        
+        if(calcECTS.calculate_ects_sum_studyPlan(studyPlan_id) >= 180):
+            return jsonify({'error': '180 ECTS vorhanden! Bitte erst Module Entfernen, um neues hinzufügen zu können','info':''})
+        
         module_code = getModulCode.get_module_code_by_name(form_data['module_name'], db_path)
 
         if(getUngraded.get_ungraded_flag_by_module_code(module_code,db_path)==1):
-            if(form_data['note'].upper()=='BE' or form_data['note'].upper()=='NBE'):
+            if(form_data['note'].upper()=='BE' or form_data['note'].upper()=='NBE' or form_data['note'] == ''):
                 grade_point = 0.0
                 grade_percentage = 0
             else:
-                return jsonify({'error': 'False Input for Ungraded Module (BE or NBE)'}), 50
+                return jsonify({'error': 'Falsche Noteneingabe für unbenotetes Modul!','info':'(BE-NBE)'}), 50
         else:
             try:
                 if(isinstance(int(form_data['note']), int)):
@@ -241,11 +243,11 @@ def addNote():
                         grade_percentage = int(form_data['note'])
                         grade_point = calc.convert_point(grade_percentage)
                     else:
-                        return jsonify({'error': 'False Input for graded Module (0-100)'}), 51
+                        return jsonify({'error': 'Falsche Eingabe für benotetes Modul!', 'info':'(0-100)'}), 51
             except:
-                return jsonify({'error': 'Non-Numeric Input for graded Module'}), 52
+                return jsonify({'error': 'nicht-numerische Eingabe für benotetes Modul'}), 52
     
-        if(form_data['note'].upper()=='NBE'):
+        if(form_data['note'].upper()=='NBE' and form_data['module_name'] != 'Reflexionsgespräch'):
             value = addModule.add_module_in_studyPlan(studyPlan_id,form_data['module_name'],grade_percentage,grade_point,0)
         else:
             value = addModule.add_module_in_studyPlan(studyPlan_id,form_data['module_name'],grade_percentage,grade_point)
@@ -255,12 +257,27 @@ def addNote():
             average = calcAverage.avarage_calculate(studyPlan_module)
             insertSP.insert_into_studyplan(current_user.id,int(form_data['is_theoretical']),average[0],average[1],db_path)
             return jsonify({'message': 'SUCCESSFULL'})
-        elif(value == const.SAME_MODULE_ERROR):
-            return jsonify({'message': 'SAME MODULE'}), 400
+        elif(value == const.SAME_MODULE_ERROR): 
+            return jsonify({'error': 'Das gleiche Modul im StudyPlan vorhanden!', 'info': ''})
         elif(type(value) is tuple):
-            return jsonify(value[1]), 25
+            if(value[0]==const.INTERNSHIP_AVAILABLE):
+                error = 'Wahlpflicht Praktikum vorhanden!'
+                info = getModulName.retrieve_module_name([value[1]['module_internship']], db_path)
+            elif(value[0]==const.MAIN_SEMESTER_CHECK_NOT_OK):
+                error = 'Du solltest 4 von folgenden 6 Module und 60 ECTS haben!'
+                info = value[1]['six_modules']
+            elif(value[0]==const.BACHELOR_WORK_NOT_APPROVED):
+                error = 'Du solltest alle Module und 165 ECTS haben!'
+                info = ''
+            elif(value[0]==const.REQUIRED_MODULES_NOT_AVAILABLE):
+                error = 'Du solltest folgende Module haben!'
+                info = value[1]               
+            else:
+                error = 'Unbekannter Fehler!'
+                info = ''
+            return jsonify({'error': error,'info':info})
         else:
-            return jsonify({'error': 'DB Error'}), 500
+            return jsonify({'error': 'DB Fehler. Versuch mal später!', 'info':'' }), 500
 
 # delete note
 @app.route('/delete_note', methods=['POST'])
@@ -273,11 +290,17 @@ def delete_note():
         studyPlan_id = getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))
         if(deleteNote.delete_studyplan_module_entry(studyPlan_id, form_data['module_code'], db_path)):
             studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan_id)
-            average = calcAverage.avarage_calculate(studyPlan_module)
+            if(len(studyPlan_module)!=0):
+                average = calcAverage.avarage_calculate(studyPlan_module)
+            else:
+                average = []
+                average.append(0.0)
+                average.append(0)
+                
             insertSP.insert_into_studyplan(current_user.id,int(form_data['is_theoretical']),average[0],average[1],db_path)
             return jsonify({'message': 'SUCCESSFULL'})
         else:
-            return jsonify({'error': 'DB Error'}), 500
+            return jsonify({'error': 'DB Fehler. Versuch mal später!', 'info':'' }), 500
 
 # delete all notes
 @app.route('/delete_all_note', methods=['POST'])
@@ -292,7 +315,7 @@ def delete_all_note():
             insertSP.insert_into_studyplan(current_user.id,int(form_data['is_theoretical']),0,0,db_path)
             return jsonify({'message': 'SUCCESSFULL'})
         else:
-            return jsonify({'error': 'DB Error'}), 500
+            return jsonify({'error': 'DB Fehler. Versuch mal später!', 'info':'' }), 500
                 
 # update note
 @app.route('/update_note', methods=['POST'])
@@ -304,7 +327,7 @@ def update_note():
         print(form_data)
 
         if(form_data['module_update'] == ''):
-            return jsonify({'error': 'Enter Note/State'}), 60
+            return jsonify({'error': 'Bitte Note eingeben!'}), 60
         
         studyPlan_id = getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))
 
@@ -313,7 +336,7 @@ def update_note():
                 grade_point = 0.0
                 grade_percentage = 0
             else:
-                return jsonify({'error': 'False Input for Ungraded Module (BE or NBE)'}), 50
+                return jsonify({'error': 'Falsche Noteneingabe für unbenotetes Modul!','info':'(BE-NBE)'}), 50
         else:
             try:
                 if(isinstance(int(form_data['module_update']), int)):
@@ -327,7 +350,8 @@ def update_note():
         
         if(int(form_data['is_ungraded'])==1):
             if((passedFlag.get_passed_flag(studyPlan_id,form_data['module_code'])==1 and form_data['module_update'].upper() == 'BE') or \
-               (passedFlag.get_passed_flag(studyPlan_id,form_data['module_code'])==0 and form_data['module_update'].upper() == 'NBE')):
+               (passedFlag.get_passed_flag(studyPlan_id,form_data['module_code'])==0 and form_data['module_update'].upper() == 'NBE') or \
+                studyPlan_id,form_data['module_code'] == '9000001'):
                 return jsonify({'message': 'SUCCESSFULL'})
             else:
                 if(form_data['module_update'].upper() == 'BE'):
@@ -376,7 +400,7 @@ def submit():
         if(value == const.DB_INSERT_ERROR):
             return jsonify({'error': 'DB Error'}), 500
         elif(value == const.USER_EXIST):
-            return jsonify({'message': 'USER EXISTS'}), 400
+            return jsonify({'error': 'USER EXISTS'}), 400
         else:
             return jsonify({'message': 'SUCCESSFULL REGISTRATION'}) 
 
