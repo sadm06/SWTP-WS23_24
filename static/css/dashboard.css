@@ -167,6 +167,11 @@ a.sidebar-link:hover {
     transition: opacity 0.35s ease-in-out;
 }
 
+#home-section h5 {
+    font-weight: 600;
+    font-size: #2c2e43;
+}
+
 #profile-logo {
     position: fixed;
     top: 0;
