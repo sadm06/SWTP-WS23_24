@@ -501,32 +501,35 @@
             <!-- TODO: Replace placeholders with current data in database (the one that was filled in registration) -->
             <div class="form-group">
               <label for="profileName">Name</label>
-              <input type="text" class="form-control" id="profileName" placeholder="Your Name"
+              <input type="text" class="form-control" id="profileName" placeholder=""
                 style="margin-bottom: 10px;">
             </div>
             <div class="form-group">
               <label for="profileVorname">Vorname</label>
-              <input type="text" class="form-control" id="profileVorname" placeholder="Your Vorname"
+              <input type="text" class="form-control" id="profileVorname" placeholder=""
                 style="margin-bottom: 10px;">
             </div>
             <div class="form-group">
               <label for="profileGender">Geschlecht</label>
               <select class="form-control" id="profileGender" style="margin-bottom: 10px;">
+                <option id="profileGender" disabled selected></option>
+                <!--
                 <option value="male">Männlich</option>
                 <option value="female">Weiblich</option>
                 <option value="other">Andere</option>
+                -->
               </select>
             </div>
             <div class="form-group">
               <label for="profileCourse">Studiengang</label>
-              <input type="text" class="form-control" id="profileCourse" placeholder="Your Course of Study"
+              <input type="text" class="form-control" id="profileCourse" placeholder=""
                 style="margin-bottom: 10px;">
             </div>
           </form>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" onclick="closeProfileModal()">Close</button>
-          <button type="button" class="btn btn-primary" id="saveButton">Save Changes</button>
+          <!--<button type="button" class="btn btn-primary" id="saveButton">Save Changes</button>-->
         </div>
       </div>
     </div>

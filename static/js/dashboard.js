@@ -370,6 +370,22 @@ function deleteRow(event, button, is_theoretical) {
 }
 
 function openProfileModal() {
+
+    $.ajax({
+        url: '/get_user_info',
+        type: 'GET',
+        success: function (userInfo) {
+            // Update the modal content
+            document.getElementById('profileName').placeholder = userInfo.name;
+            document.getElementById('profileVorname').placeholder = userInfo.first_name;
+            document.getElementById('profileCourse').placeholder = userInfo.course_of_study;
+            document.getElementById('profileGender').options[0].textContent = userInfo.gender;
+        },
+        error: function (error) {
+            console.log('Error:', error);
+        }
+    });
+
     $('#profileModal').modal('show');
 }
 

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Vorlage</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<h1>PDF Erstellungs-Vorlage</h1>
+
+<button onclick="generatePDF()">PDF generieren</button>
+
+<script>
+function generatePDF() {
+    // Erstelle ein neues jsPDF-Objekt
+    var pdf = new jsPDF();
+
+    // Füge den Inhalt zur PDF hinzu
+    pdf.text('Dies ist ein Beispieltext für die PDF.', 20, 30);
+
+    // Speichere oder öffne die PDF (je nach Bedarf)
+    // Speichern als Datei
+    //pdf.save('beispiel.pdf');
+
+    // Oder öffnen in einem neuen Fenster (ohne Speichern)
+    pdf.output('dataurlnewwindow');
+}
+</script>
+
+</body>
+</html>
