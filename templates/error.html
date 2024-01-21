@@ -69,10 +69,13 @@
 
 <body>
     <div class="error-container">
-        <p class="error-code">500</p>
-        <p class="error-message">Internal Server Error</p>
+        <p class="error-code">{{error_code}}</p>
+        <p class="error-message">{{error_message}}</p>
         <!-- Add dynamic content based on backend response if needed -->
-        <button type="submit" class="btn btn-primary" id="returnButton">zurück</button>
+        <form action="/" method="get">
+            <button type="submit" class="btn btn-primary" id="returnButton">zurück</button>
+        </form>
+
     </div>
 </body>
 

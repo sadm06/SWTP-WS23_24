@@ -233,13 +233,27 @@ function addNote(event, is_theoretical) {
         method: 'POST',
         body: formData
     })
+        .then(response => response.json())
+        .then(data => {
+
+            if (is_theoretical == 1) {
+                showAddNote();
+            } else {
+                showNote();
+            }
+
+            if (data.error) {
+                alert('Fehler: ' + data.error + ' Zusätzliche Info: ' + data.info  );
+            } 
+        })
+        /*
         .then(response => {
             if (response.ok) {
                 return response.json();
             } else {
                 // Handle the case where the server returns an error
                 if (response.status === 400) {
-                    alert('Module in StudyPlan!');
+                    alert('Das gleiche Modul im StudyPlan vorhanden!');
                 } else if (response.status === 25) {
                     alert('Required Module(s): ');
                 } else if(response.status === 60){
@@ -263,7 +277,7 @@ function addNote(event, is_theoretical) {
                 showNote();
             }
 
-        })
+        }) */
         .catch(error => {
             console.error('Error:', error);
         });
@@ -308,16 +322,16 @@ function editRow(event,button,is_theoretical,is_ungraded) {
             if (response.ok) {
                 return response.json();
             } else if(response.status === 60){
-                alert('Enter Note'); 
+                alert('Bitte Note eingeben!'); 
             } else if(response.status === 50){
-                alert('False Input for Ungraded Module (BE or NBE)');
+                alert('Falsche Noteneingabe für unbenotetes Modul! (BE-NBE)');
             } else if(response.status === 51){
-                alert('False Input for graded Module (0-100)');
+                alert('Falsche Eingabe für benotetes Modul! (0-100)');
             } else if(response.status === 52){
-                alert('Non-Numeric Input for graded Module');
+                alert('nicht-numerische Eingabe für benotetes Modul');
             }else {
                 // Handle the case where the server returns an error
-                alert('An error occurred. Please try again later.');
+                alert('Fehler passiert. Bitte später versuchen!');
                 throw new Error('Update failed'); // Ensure that the Promise is rejected for non-ok responses
             }
         })
@@ -352,7 +366,7 @@ function deleteRow(event, button, is_theoretical) {
                 return response.json();
             } else {
                 // Handle the case where the server returns an error
-                alert('An error occurred. Please try again later.');
+                alert('Fehler passiert. Bitte später versuchen!');
                 throw new Error('Delete failed'); // Ensure that the Promise is rejected for non-ok responses
             }
         })
@@ -408,7 +422,7 @@ function deleteAllRows(event,is_theoretical) {
                 return response.json();
             } else {
                 // Handle the case where the server returns an error
-                alert('An error occurred. Please try again later.');
+                alert('Fehler passiert. Bitte später versuchen!');
                 throw new Error('Delete failed'); // Ensure that the Promise is rejected for non-ok responses
             }
         })

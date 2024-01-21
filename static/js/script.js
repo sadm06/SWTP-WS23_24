@@ -103,9 +103,9 @@ function submitRegistrationForm(event) {
             } else {
                 // Handle the case where the server returns an error
                 if (response.status === 400) {
-                    alert('User exists. Try to log in!');
+                    alert('Benutzer mit gleichen Zugangsdaten vorhanden! Bitte anmelden!');
                 } else {
-                    alert('An error occurred. Please try again later.');
+                    alert('Fehler passiert. Bitte später versuchen!');
                 }
                 throw new Error('Registration failed'); // Ensure that the Promise is rejected for non-ok responses
             }
@@ -141,9 +141,9 @@ function submitLoginForm(event) {
         } else {
             // Handle the case where the server returns an error
             if (response.status === 401) {
-                alert('Invalid credentials. Please try again.');
+                alert('Fehlerhafte Zugangsdaten! Bitte noch einmal versuchen!');
             } else {
-                alert('An error occurred. Please try again later.');
+                alert('Fehler. Bitte später versuchen!');
             }
             throw new Error('Login failed'); // Ensure that the Promise is rejected for non-ok responses
         }
