@@ -1,8 +1,9 @@
 import os
-from flask import Flask, request, render_template, url_for, redirect, jsonify
+from flask import Flask, request, render_template, url_for, redirect, jsonify, Response, make_response
 from flask_login import LoginManager, login_user, login_required, logout_user, current_user
 from itsdangerous import URLSafeTimedSerializer as Serializer
 from itsdangerous import SignatureExpired, BadSignature
+import pdfkit
 
 import backend.db_interface.get_user_id as getUserID
 import backend.db_interface.insert_StudyPlan as insertSP
@@ -66,12 +67,6 @@ def index():
     print('/home')
     return render_template('index.html') 
 
-# document.html
-@app.route('/document') 
-def document():
-    print('/document')
-    return render_template('document.html') 
-
 # login.html
 @app.route('/login', methods=['POST'])
 def login():
@@ -132,15 +127,15 @@ def dashboard():
 @login_required
 def list_module(containerId):
 
-    is_thoretical = 0
+    is_theoretical = 0
     studyPlan_module = []
     module_list = gMN.get_module_names()
     print('/list_module')
 
     if(containerId=="addnote-section" or containerId=="note-section"):
         if(containerId=="addnote-section"):
-            is_thoretical = 1
-        studyPlan = getSPlan.get_studyPlan_info(current_user.id, is_thoretical)
+            is_theoretical = 1
+        studyPlan = getSPlan.get_studyPlan_info(current_user.id, is_theoretical)
         if(studyPlan['studyPlan_id']):
             studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan['studyPlan_id'])
             if(len(studyPlan_module)!=0):
@@ -175,6 +170,37 @@ def get_user_info():
     userInfo['course_of_study'] = getFaculty.get_course_name(current_user.course_of_study_id, db_path)
     print(userInfo)
     return jsonify(userInfo)
+
+# document.html
+@app.route('/pdf_export', methods = ['POST'])
+@login_required 
+def pdf_export():
+    if request.method == 'POST':
+        form_data = request.form.to_dict()       
+        print(form_data)
+        print('/pdf_export')
+        studyPlan = getSPlan.get_studyPlan_info(current_user.id, int(form_data['is_theoretical']))
+        studyPlan['ects'] = calcECTS.calculate_ects_sum_studyPlan(studyPlan['studyPlan_id'])
+        studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan['studyPlan_id'])
+        if(int(form_data['is_theoretical'])==1):
+            title = 'Dein Studienplan'
+        else:
+            title = 'Deine Leistungsübersicht'
+        print(studyPlan)
+        print(studyPlan_module) 
+
+        config = pdfkit.configuration(wkhtmltopdf=r'C:\Program Files\wkhtmltopdf\bin\wkhtmltopdf.exe')
+        html_content =  render_template('document.html', title=title,last_name=current_user.name,first_name=current_user.first_name,\
+                                        study_program=getFaculty.get_course_name(current_user.course_of_study_id, db_path),\
+                                            modules=studyPlan_module,average_point=studyPlan['average_point'],average_percentage=studyPlan['average_percentage'],\
+                                                ects_sum=studyPlan['ects'])
+        
+        pdf_data = pdfkit.from_string(html_content, False, configuration=config, options={'disable-local-file-access': None})
+        response = make_response(pdf_data)
+        response.headers['Content-Type'] = 'application/pdf'
+        response.headers['Content-Disposition'] = 'inline; filename=output.pdf'
+
+        return response
 
 # modulecatalog
 @app.route('/dashboard/get_modules', methods=['GET'])
