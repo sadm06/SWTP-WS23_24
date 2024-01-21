@@ -56,7 +56,7 @@ def create_account(user_data, role):
         # create hashed_pass
         hashed_pass = ph.hash_password(user_data['password'])
         # insert hashed_pass in User_pass Table
-        if(iup.insert_user_password(hashed_pass, user_id, 0, db_path) != 0):
+        if(iup.insert_user_password(hashed_pass, user_id, 1, db_path) != 0):
             return const.DB_INSERT_ERROR #-10
         
         return const.ACCOUNT_CREATE_SUCCESS #101
