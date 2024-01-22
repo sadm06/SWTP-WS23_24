@@ -318,6 +318,7 @@ function editRow(event,button,is_theoretical,is_ungraded) {
         method: 'POST',
         body: formData
     })
+
         .then(response => {
             if (response.ok) {
                 return response.json();
@@ -329,7 +330,13 @@ function editRow(event,button,is_theoretical,is_ungraded) {
                 alert('Falsche Eingabe für benotetes Modul! (0-100)');
             } else if(response.status === 52){
                 alert('nicht-numerische Eingabe für benotetes Modul');
-            }else {
+            } else if(response.status === 61){
+                alert('Kein Modul kann entfernt werden, denn Bachelor Arbeit in Study-Plan!');
+            } else if(response.status === -52){
+                alert('Modul kann nicht entfernt werden, denn es ist für mindestens ein Modul von Haupstudim in Study-Plan vorausgesetzt!');
+            } else if(response.status === 53){
+                alert('Modul kann nicht entfernt werden, denn es ist für mindestens ein Modul in Study-Plan vorausgesetzt!');
+            } else {
                 // Handle the case where the server returns an error
                 alert('Fehler passiert. Bitte später versuchen!');
                 throw new Error('Update failed'); // Ensure that the Promise is rejected for non-ok responses
@@ -364,7 +371,13 @@ function deleteRow(event, button, is_theoretical) {
         .then(response => {
             if (response.ok) {
                 return response.json();
-            } else {
+            } else if(response.status === 50){
+                alert('Kein Modul kann entfernt werden, denn Bachelor Arbeit in Study-Plan!');
+            } else if(response.status === 52){
+                alert('Modul kann nicht entfernt werden, denn es ist für mindestens ein Modul von Haupstudim in Study-Plan vorausgesetzt!');
+            } else if(response.status === 53){
+                alert('Modul kann nicht entfernt werden, denn es ist für mindestens ein Modul in Study-Plan vorausgesetzt!');
+            }else {
                 // Handle the case where the server returns an error
                 alert('Fehler passiert. Bitte später versuchen!');
                 throw new Error('Delete failed'); // Ensure that the Promise is rejected for non-ok responses

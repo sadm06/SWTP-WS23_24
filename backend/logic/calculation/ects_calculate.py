@@ -21,3 +21,16 @@ def calculate_ects_sum_studyPlan(studyPlan_id):
         return sum_ects
     else:
         return const.DB_FETCH_ERROR #-13
+    
+def calculate_ects_sum(studyPlan_id):
+    study_plan = spM.get_studyplan_module_by_id(studyPlan_id, db_path)
+    if(study_plan != None):
+        ects_list = []
+        for obj in study_plan:
+            if(obj[4]==1):
+                ects = getECTS.get_ects(obj[1], db_path)
+                ects_list.append(ects)
+        sum_ects = sum(ects_list)
+        return sum_ects
+    else:
+        return const.DB_FETCH_ERROR #-13

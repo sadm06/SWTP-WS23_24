@@ -39,7 +39,8 @@ def bachelor_work_requirements_check(studyPlan_id):
             break
     req_dic['internship'] = internship
 
-    sum_ects = calcECTS.calculate_ects_sum_studyPlan(studyPlan_id)
+    #sum_ects = calcECTS.calculate_ects_sum_studyPlan(studyPlan_id)
+    sum_ects = calcECTS.calculate_ects_sum(studyPlan_id)
     if(sum_ects<target_ects):
         req_dic['required_ects'] = target_ects-sum_ects
     else:
@@ -49,6 +50,14 @@ def bachelor_work_requirements_check(studyPlan_id):
         return const.BACHELOR_WORK_APPROVED, req_dic
     else:
         return const.BACHELOR_WORK_NOT_APPROVED, req_dic
+    
+def bachelor_work_backward_check(studyPlan_id):
+    if(checkModuleSP.check_entry_in_studyplan_module(studyPlan_id, bachelor_work, db_path)==1):
+        return const.BACHELOR_WORK_AVAILABLE
+    else:
+        return const.BACHELOR_WORK_NOT_AVAILABLE
+
+
     
     
         
