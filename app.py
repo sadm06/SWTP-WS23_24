@@ -208,7 +208,8 @@ def pdf_export():
         print(studyPlan)
         print(studyPlan_module) 
 
-        config = pdfkit.configuration(wkhtmltopdf=r'C:\Program Files\wkhtmltopdf\bin\wkhtmltopdf.exe')
+        #config = pdfkit.configuration(wkhtmltopdf=r'C:\Program Files\wkhtmltopdf\bin\wkhtmltopdf.exe')
+        config = pdfkit.configuration(wkhtmltopdf='/usr/bin/wkhtmltopdf')
         html_content =  render_template('document.html', title=title,last_name=current_user.name,first_name=current_user.first_name,\
                                         study_program=getFaculty.get_course_name(current_user.course_of_study_id, db_path),\
                                             modules=studyPlan_module,average_point=studyPlan['average_point'],average_percentage=studyPlan['average_percentage'],\
