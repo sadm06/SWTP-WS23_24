@@ -31,6 +31,7 @@ import backend.logic.calculation.study_plan_avrg_calculate as calcAverage
 import backend.logic.module.create_study_plan as createStPl
 import backend.logic.module.add_module as addModule
 import backend.logic.module.get_passed_flag as passedFlag
+import backend.logic.information.get_three_top as top3
 
 from backend.logic.user.user import User
 import backend.logic.constants as const
@@ -96,6 +97,12 @@ def dashboard():
             data = token_serializer.loads(token, max_age=TOKEN_EXPIRATION_TIME)
             user_id = data['user_id']
             progress_value = 0
+            gold_module = ''
+            gold_point = ''
+            silver_module = ''
+            silver_point = ''
+            bronze_module = ''
+            bronze_point = ''
 
             if current_user.id == user_id:
                 # Token is valid
@@ -103,8 +110,17 @@ def dashboard():
                 if(study_plan['studyPlan_id'] and len(studyPlanModule.get_all_modules_studyPlan(study_plan['studyPlan_id'])) !=0):
                     study_plan['ects'] = calcECTS.calculate_ects_sum_studyPlan(study_plan['studyPlan_id'])
                     progress_value = int((study_plan['ects'] / 180)*100)
+                    top_module = top3.get_top_three_modules(study_plan['studyPlan_id'])
+                    gold_module = top_module['gold_module']
+                    gold_point = top_module['gold_point']
+                    silver_module = top_module['silver_module']
+                    silver_point = top_module['silver_point']
+                    bronze_module = top_module['bronze_module']
+                    bronze_point = top_module['bronze_point']
                 return render_template('dashboard.html', user_vorname = current_user.first_name, mean_point = study_plan['average_point'], \
-                                       mean_percent = study_plan['average_percentage'], ects = study_plan['ects'], progress_value = progress_value ) 
+                                       mean_percent = study_plan['average_percentage'], ects = study_plan['ects'], progress_value = progress_value, \
+                                         gold_module=gold_module, gold_note=gold_point, silver_module=silver_module,silver_note=silver_point, \
+                                            bronze_module=bronze_module, bronze_note=bronze_point ) 
             else:
                 return render_template('error.html', error_code=401, error_message='Falscher Benutzer!')
             
