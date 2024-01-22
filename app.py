@@ -32,6 +32,8 @@ import backend.logic.module.create_study_plan as createStPl
 import backend.logic.module.add_module as addModule
 import backend.logic.module.get_passed_flag as passedFlag
 import backend.logic.information.get_three_top as top3
+import backend.logic.module.delete_module as deleteModule
+import backend.logic.module.edit_module as editModule
 
 from backend.logic.user.user import User
 import backend.logic.constants as const
@@ -108,7 +110,8 @@ def dashboard():
                 # Token is valid
                 study_plan = getSPlan.get_studyPlan_info(current_user.id,0)
                 if(study_plan['studyPlan_id'] and len(studyPlanModule.get_all_modules_studyPlan(study_plan['studyPlan_id'])) !=0):
-                    study_plan['ects'] = calcECTS.calculate_ects_sum_studyPlan(study_plan['studyPlan_id'])
+                    #study_plan['ects'] = calcECTS.calculate_ects_sum_studyPlan(study_plan['studyPlan_id'])
+                    study_plan['ects'] = calcECTS.calculate_ects_sum(study_plan['studyPlan_id'])
                     progress_value = int((study_plan['ects'] / 180)*100)
                     top_module = top3.get_top_three_modules(study_plan['studyPlan_id'])
                     gold_module = top_module['gold_module']
@@ -154,7 +157,8 @@ def list_module(containerId):
         if(studyPlan['studyPlan_id']):
             studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan['studyPlan_id'])
             if(len(studyPlan_module)!=0):
-                studyPlan['ects'] = calcECTS.calculate_ects_sum_studyPlan(studyPlan['studyPlan_id'])
+                #studyPlan['ects'] = calcECTS.calculate_ects_sum_studyPlan(studyPlan['studyPlan_id'])
+                studyPlan['ects'] = calcECTS.calculate_ects_sum(studyPlan['studyPlan_id'])
         return jsonify({'options': module_list, 'studyPlan': studyPlan, 'studyPlan_module': studyPlan_module})
     elif(containerId=='modulkatalog-section'):
         print('/show_catalogue')
@@ -304,7 +308,9 @@ def delete_note():
         form_data = request.form.to_dict()       
         print(form_data)
         studyPlan_id = getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))
-        if(deleteNote.delete_studyplan_module_entry(studyPlan_id, form_data['module_code'], db_path)):
+        #deleteNote.delete_studyplan_module_entry(studyPlan_id, form_data['module_code'], db_path)
+        value = deleteModule.delete_module(studyPlan_id,form_data['module_code'])
+        if(value):
             studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan_id)
             if(len(studyPlan_module)!=0):
                 average = calcAverage.avarage_calculate(studyPlan_module)
@@ -315,6 +321,12 @@ def delete_note():
                 
             insertSP.insert_into_studyplan(current_user.id,int(form_data['is_theoretical']),average[0],average[1],db_path)
             return jsonify({'message': 'SUCCESSFULL'})
+        elif(value == const.BACHELOR_WORK_AVAILABLE):
+            return jsonify({'error': 'Bachelor Arbeit in StudyPlan'}), 50
+        elif(value == const.MAIN_SEMESTER_DANGER):
+            return jsonify({'error': 'Haupt-Studium Module'}), 52
+        elif(value == const.REQUIREMENT_MODULE_AVALIABLE):
+            return jsonify({'error': 'Vorausgesetztes Module'}),53
         else:
             return jsonify({'error': 'DB Fehler. Versuch mal später!', 'info':'' }), 500
 
@@ -382,11 +394,19 @@ def update_note():
                     passed_flag = 1
                 else: 
                     passed_flag = 0
-        if(updateNote.insert_into_studyplan_module(studyPlan_id,form_data['module_code'],grade_point, grade_percentage,passed_flag,db_path)):
+        #updateNote.insert_into_studyplan_module(studyPlan_id,form_data['module_code'],grade_point, grade_percentage,passed_flag,db_path)
+        value = editModule.update_module(studyPlan_id,form_data['module_code'],grade_point, grade_percentage,passed_flag)
+        if(value):
             studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan_id)
             average = calcAverage.avarage_calculate(studyPlan_module)
             insertSP.insert_into_studyplan(current_user.id,int(form_data['is_theoretical']),average[0],average[1],db_path)
             return jsonify({'message': 'SUCCESSFULL'})
+        elif(value == const.BACHELOR_WORK_AVAILABLE):
+            return jsonify({'error': 'Bachelor Arbeit in StudyPlan'}),61
+        elif(value == const.MAIN_SEMESTER_DANGER):
+            return jsonify({'error': 'Haupt-Studium Module'}),-52
+        elif(value == const.REQUIREMENT_MODULE_AVALIABLE):
+            return jsonify({'error': 'Vorausgesetztes Module'}),53
         else:
             return jsonify({'error': 'DB Error'}), 500
         
