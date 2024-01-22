@@ -1,0 +1,41 @@
+import os
+import backend.db_interface.get_module_ects as getECTS
+import backend.db_interface.check_module_studyPlan as cmSP
+import backend.db_interface.del_entry_studyPlan_Module as deleteNote
+import backend.logic.module.bachelor_work_check as bachelorCheck
+import backend.logic.module.main_semester_check as mainSemesterCheck
+import backend.logic.module.check_requirements as checkRequirements
+
+import backend.logic.constants as const
+
+six_modules_list = ['CS1013', 'CS1014', 'MN1007', 'CS1016', 'MN1009', 'CS1017']
+main_semesters_list = ['CS2315','CS2320','CS2327','CS2330','CS2331','CS2333','CS2334','CS2335','CS2339','CS2345','CS2348','CS2349','CS2350','CS2352',\
+                       'CS2353','CS2355','CS2356','CS2358','CS2359','CS2360','CS2361','CS2362','CS2363','CS2364','CS2365','CS2368','CS2369','CS2370',\
+                       'CS2371','CS2372','CS2373','CS2374','CS2375','CS2376','CS2377','CS2378','CS2379','CS2380','CS2381','CS2382','CS2383','CS2384',\
+                       'CS2385','CS2011','CS2012','CS2015','CS2016','CS2018','CS2019','CS2020','CS2021','CS2022','CS2023','II1006',\
+                        'CS1022','CS1023','SK1007','BA1005','CS1025','CS3004','CS3005']
+
+# actual sys-directory
+basedir = os.getcwd()
+
+# DB Directory
+db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
+
+def delete_module(studyPlan_id, module_code):
+    if(bachelorCheck.bachelor_work_backward_check(studyPlan_id) == const.BACHELOR_WORK_AVAILABLE):
+        return const.BACHELOR_WORK_AVAILABLE
+    
+    for module in main_semesters_list:
+        if(cmSP.check_entry_in_studyplan_module(studyPlan_id,module,db_path)==1):
+            if(mainSemesterCheck.main_semesters_backward_check(studyPlan_id,module_code,getECTS.get_ects(module_code,db_path))==const.MAIN_SEMESTER_DANGER):
+                return const.MAIN_SEMESTER_DANGER
+            
+    if(checkRequirements.check_modul_req_backward(studyPlan_id,module_code)==const.REQUIREMENT_MODULE_AVALIABLE):
+        return const.REQUIREMENT_MODULE_AVALIABLE
+    
+    if(deleteNote.delete_studyplan_module_entry(studyPlan_id,module_code,db_path)):
+        return True
+    else:
+        return False
+            
+    
