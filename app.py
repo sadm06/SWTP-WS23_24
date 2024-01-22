@@ -199,7 +199,7 @@ def pdf_export():
         print(form_data)
         print('/pdf_export')
         studyPlan = getSPlan.get_studyPlan_info(current_user.id, int(form_data['is_theoretical']))
-        studyPlan['ects'] = calcECTS.calculate_ects_sum_studyPlan(studyPlan['studyPlan_id'])
+        studyPlan['ects'] = calcECTS.calculate_ects_sum(studyPlan['studyPlan_id'])
         studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan['studyPlan_id'])
         if(int(form_data['is_theoretical'])==1):
             title = 'Dein Studienplan'

@@ -24,7 +24,6 @@ db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 
 def update_module(studyPlan_id, module_code,grade_point,grade_percentage,passed_flag):
     if(passed_flag==0):
-
         if(bachelorCheck.bachelor_work_backward_check(studyPlan_id) == const.BACHELOR_WORK_AVAILABLE):
             return const.BACHELOR_WORK_AVAILABLE
     
@@ -35,6 +34,11 @@ def update_module(studyPlan_id, module_code,grade_point,grade_percentage,passed_
             
         if(checkRequirements.check_modul_req_backward(studyPlan_id,module_code)==const.REQUIREMENT_MODULE_AVALIABLE):
             return const.REQUIREMENT_MODULE_AVALIABLE
+        
+        if(updateNote.insert_into_studyplan_module(studyPlan_id,module_code,grade_point,grade_percentage,passed_flag,db_path)):
+            return True
+        else:
+            return False
     else:
     
         if(updateNote.insert_into_studyplan_module(studyPlan_id,module_code,grade_point,grade_percentage,passed_flag,db_path)):

@@ -51,13 +51,15 @@ def check_modul_req_backward(studyPlan_id,modul_code):
 
     requirement_modules = getRequirement.get_module_requirements(modul_code, db_path)
     for module in main_semesters_list:
-        if(module in requirement_modules):
-            requirement_modules.remove(module)
-    for mod in requirement_modules:
-        if(cmSP.check_entry_in_studyplan_module(studyPlan_id, mod, db_path) == 1):
-            return const.REQUIREMENT_MODULE_AVALIABLE
-        else:
-            return const.REQUIREMENT_MODULE_NOT_AVALIABLE 
+        if(requirement_modules):
+            if(module in requirement_modules):
+                requirement_modules.remove(module)
+    if(requirement_modules):
+        for mod in requirement_modules:
+            if(cmSP.check_entry_in_studyplan_module(studyPlan_id, mod, db_path) == 1):
+                return const.REQUIREMENT_MODULE_AVALIABLE
+            else:
+                return const.REQUIREMENT_MODULE_NOT_AVALIABLE 
 
 
 
