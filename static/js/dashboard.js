@@ -133,8 +133,8 @@ function fetchOptions(url, containerSelector, is_theoretical) {
                     <td id="' + td_id_gradePercent + '" value="' + module.grade_percentage + '"> '+ module.grade_percentage + '</td> \
                     <td> ' + module.passed + ' </td> \
                     <td> ' + module.ects + ' </td> \
-                    <td><button id="' + buttonID_edit + '" type="submit" class="btn btn-sm btn-primary" onclick="editRow(event,this,' + is_theoretical + ',' + module.is_ungraded + ' )">Edit</button> \
-                    <button id="' + buttonID_delete + '" type="submit" class="btn btn-sm btn-danger" onclick="deleteRow(event,this,' + is_theoretical + ' )">Delete</button> \
+                    <td><button id="' + buttonID_edit + '" type="submit" class="btn btn-sm btn-primary" onclick="editRow(event,this,' + is_theoretical + ',' + module.is_ungraded + ' )"><i class="lni lni-pencil"></i></button> \
+                    <button id="' + buttonID_delete + '" type="submit" class="btn btn-sm btn-danger" onclick="deleteRow(event,this,' + is_theoretical + ' )"><i class="lni lni-trash-can"></i></button> \
                     </td></tr>';
                     /*
                     if(module.is_ungraded == 0){
