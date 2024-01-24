@@ -157,6 +157,7 @@ def list_module(containerId):
         if(studyPlan['studyPlan_id']):
             studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan['studyPlan_id'])
             if(len(studyPlan_module)!=0):
+                module_list = gMN.get_excepted_module_names(studyPlan['studyPlan_id'])
                 #studyPlan['ects'] = calcECTS.calculate_ects_sum_studyPlan(studyPlan['studyPlan_id'])
                 studyPlan['ects'] = calcECTS.calculate_ects_sum(studyPlan['studyPlan_id'])
         return jsonify({'options': module_list, 'studyPlan': studyPlan, 'studyPlan_module': studyPlan_module})
@@ -311,6 +312,7 @@ def delete_note():
         studyPlan_id = getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))
         #deleteNote.delete_studyplan_module_entry(studyPlan_id, form_data['module_code'], db_path)
         value = deleteModule.delete_module(studyPlan_id,form_data['module_code'])
+        print(value)
         if(value):
             studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan_id)
             if(len(studyPlan_module)!=0):
