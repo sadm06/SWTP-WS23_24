@@ -18,5 +18,5 @@ def delete_all_studyplan_module_entries(studyplan_id, db_path):
         return True
 
     except sqlite3.Error as e:
-        print(f"Fehler beim Löschen der Einträge: {e}")
+        #print(f"Fehler beim Löschen der Einträge: {e}")
         return False

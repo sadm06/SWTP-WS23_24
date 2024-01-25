@@ -18,13 +18,13 @@ def check_username_in_user_table(username, db_path):
 
         if user_data:
             # Der Username existiert in der Tabelle
-            print(f"Der Username '{username}' existiert in der Tabelle") 
+            #print(f"Der Username '{username}' existiert in der Tabelle") 
             return 0  # Rückgabe, dass der Username gefunden wurde
         else:
             # Der Username existiert nicht in der Tabelle
-            print(f"Der Username '{username}' existiert nicht in der Tabelle") 
+            #print(f"Der Username '{username}' existiert nicht in der Tabelle") 
             return -1  # Rückgabe, dass der Username nicht gefunden wurde
         
     except sqlite3.Error as e:
-        print(f"Fehler beim Überprüfen des Usernames: {e}")
+        #print(f"Fehler beim Überprüfen des Usernames: {e}")
         return -2  # Bei einem Fehler wird -2 zurückgegeben

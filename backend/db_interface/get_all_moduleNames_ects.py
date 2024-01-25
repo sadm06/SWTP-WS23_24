@@ -12,16 +12,16 @@ def get_module_info(db_path):
         rows = cursor.fetchall()
 
         value_pairs = []
-        print("module_name = ects")
+        #print("module_name = ects")
         for row in rows:
             module_name = row[0]
             ects = row[1]
             value_pairs.append([module_name, ects])
-            print(f"{module_name} = {ects} ECTS")
+            #print(f"{module_name} = {ects} ECTS")
 
         conn.close()
         return value_pairs
 
     except sqlite3.Error as e:
-        print(f"Fehler beim Zugriff auf die SQLite-Datenbank: {e}")
+        #print(f"Fehler beim Zugriff auf die SQLite-Datenbank: {e}")
         return None

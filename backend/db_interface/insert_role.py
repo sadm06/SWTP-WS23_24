@@ -50,10 +50,10 @@ def update_role_in_user(user_id, role, db_path):
             conn.commit()
             conn.close()
 
-            print(f"Rolle '{role}' erfolgreich aktualisiert. ID: {role_id} für User ID: {user_id}")
+            #print(f"Rolle '{role}' erfolgreich aktualisiert. ID: {role_id} für User ID: {user_id}")
             return role_id
         else:
-            print("Ungültige Rolle.")
+            #print("Ungültige Rolle.")
             return -1
 
     except sqlite3.Error as e:

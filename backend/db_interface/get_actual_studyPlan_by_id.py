@@ -23,5 +23,5 @@ def get_actual_studyplan_by_id(user_id, db_path):
         return {columns[i]: result[i] for i in range(len(columns))} if result else None
 
     except sqlite3.Error as e:
-        print(f"Fehler beim Zugriff auf die SQLite-Datenbank: {e}")
+        #print(f"Fehler beim Zugriff auf die SQLite-Datenbank: {e}")
         return None

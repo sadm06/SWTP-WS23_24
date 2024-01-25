@@ -30,18 +30,18 @@ def check_user_password(password, user_id, db_path):
         rows = cursor.fetchall()
 
         if rows:
-            print("Eintrag gefunden.")
+            #print("Eintrag gefunden.")
              #Flag für pass ckeck of Passwort
             return 0
             
         else:
-            print("Kein entsprechender Eintrag gefunden.")
+            #print("Kein entsprechender Eintrag gefunden.")
              #Flag für pass ckeck of Passwort
             return -1
              
 
     except sqlite3.Error as error:
-        print("Fehler beim Vergleichen der Einträge:", error)
+        #print("Fehler beim Vergleichen der Einträge:", error)
         return -2
      
     finally:
