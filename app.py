@@ -52,7 +52,7 @@ app.config['SECRET_KEY']='my_secret_key'
 
 TOKEN_EXPIRATION_TIME = 10800
 TOKEN_SECRET_KEY = 'your_token_secret_key'
-INACTIVITY_TIMEOUT = 50 #1500
+INACTIVITY_TIMEOUT = 1500
 
 login_manager = LoginManager(app)
 login_manager.login_view = '/'
