@@ -1,9 +1,11 @@
 import os
-from flask import Flask, request, render_template, url_for, redirect, jsonify, Response, make_response
+from flask import Flask, request, render_template, url_for, redirect, jsonify, Response, make_response, session, g
 from flask_login import LoginManager, login_user, login_required, logout_user, current_user
 from itsdangerous import URLSafeTimedSerializer as Serializer
 from itsdangerous import SignatureExpired, BadSignature
+from datetime import datetime, timedelta
 import pdfkit
+from zoneinfo import ZoneInfo
 
 import backend.db_interface.get_user_id as getUserID
 import backend.db_interface.insert_StudyPlan as insertSP
@@ -48,13 +50,15 @@ db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 app = Flask(__name__)
 app.config['SECRET_KEY']='my_secret_key'
 
-TOKEN_EXPIRATION_TIME = 3600
+TOKEN_EXPIRATION_TIME = 10800
 TOKEN_SECRET_KEY = 'your_token_secret_key'
+INACTIVITY_TIMEOUT = 50 #1500
 
 login_manager = LoginManager(app)
 login_manager.login_view = '/'
 
 token_serializer = Serializer(TOKEN_SECRET_KEY)
+
 
 @login_manager.user_loader
 def load_user(user_id):
@@ -64,6 +68,21 @@ def load_user(user_id):
         return User(user)
     else:
         return None
+
+@app.before_request
+def before_request():
+
+    if('user_id' in session):
+        if request.endpoint and request.endpoint not in ['static']:
+            elapsed_time = datetime.now(ZoneInfo('UTC')) - session.get('last_activity', datetime.now(ZoneInfo('UTC')))
+            if elapsed_time.total_seconds() > INACTIVITY_TIMEOUT:
+                session.pop('user_id')
+                logout_user()   
+                return redirect(url_for('index'))
+            else:     
+                session['last_activity'] = datetime.now(ZoneInfo('UTC'))
+
+
 
 # index.html
 @app.route('/') 
@@ -84,6 +103,8 @@ def login():
             return jsonify({'error': 'die eingegebenen Zugangsdaten sind nicht korrekt!'}), 401 
         if user and user.username == form_data['usernamelogin'] and user.password == hashed_pass and user.valid_flag:
             login_user(user)
+            session['user_id'] = user_id
+            session['last_activity'] = datetime.now(ZoneInfo('UTC'))
             token = token_serializer.dumps({'user_id': user.id})
             return jsonify({'token': token})
         else:
@@ -97,6 +118,7 @@ def dashboard():
     if token:
         try:
             data = token_serializer.loads(token, max_age=TOKEN_EXPIRATION_TIME)
+            #data = token_serializer.loads(token)
             user_id = data['user_id']
             progress_value = 0
             gold_module = ''
@@ -129,11 +151,13 @@ def dashboard():
             
         except SignatureExpired:
             # Token is expired
-            logout_user()
+            session.pop('user_id')
+            logout_user()     
             return render_template('error.html', error_code=401, error_message='Token abgelaufen!')
         except BadSignature:
             # Token is invalid
-            logout_user()
+            session.pop('user_id')
+            logout_user()   
             return render_template('error.html', error_code=401, error_message='Token ungülig!')
     else:
         # No token provided
@@ -148,7 +172,6 @@ def list_module(containerId):
     is_theoretical = 0
     studyPlan_module = []
     module_list = gMN.get_module_names()
-    print('/list_module')
 
     if(containerId=="addnote-section" or containerId=="note-section"):
         if(containerId=="addnote-section"):
@@ -162,16 +185,13 @@ def list_module(containerId):
                 studyPlan['ects'] = calcECTS.calculate_ects_sum(studyPlan['studyPlan_id'])
         return jsonify({'options': module_list, 'studyPlan': studyPlan, 'studyPlan_module': studyPlan_module})
     elif(containerId=='modulkatalog-section'):
-        print('/show_catalogue')
         return jsonify(module_list)
 
 # module info-box
 @app.route('/get_module_info/<moduleName>', methods=['GET'])
 @login_required
 def get_modul_info(moduleName):
-    print(moduleName)
     moduleInfo = gmI.get_modul_info(moduleName)
-    print(moduleInfo)
     return jsonify(moduleInfo)
 
 # user info-box
@@ -188,7 +208,6 @@ def get_user_info():
     else:
         userInfo['gender'] = 'Andere'
     userInfo['course_of_study'] = getFaculty.get_course_name(current_user.course_of_study_id, db_path)
-    print(userInfo)
     return jsonify(userInfo)
 
 # document.html
@@ -197,8 +216,6 @@ def get_user_info():
 def pdf_export():
     if request.method == 'POST':
         form_data = request.form.to_dict()       
-        print(form_data)
-        print('/pdf_export')
         studyPlan = getSPlan.get_studyPlan_info(current_user.id, int(form_data['is_theoretical']))
         studyPlan['ects'] = calcECTS.calculate_ects_sum(studyPlan['studyPlan_id'])
         studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan['studyPlan_id'])
@@ -206,8 +223,6 @@ def pdf_export():
             title = 'Dein Studienplan'
         else:
             title = 'Deine Leistungsübersicht'
-        print(studyPlan)
-        print(studyPlan_module) 
 
         #config = pdfkit.configuration(wkhtmltopdf=r'C:\Program Files\wkhtmltopdf\bin\wkhtmltopdf.exe')
         config = pdfkit.configuration(wkhtmltopdf='/usr/bin/wkhtmltopdf')
@@ -234,10 +249,8 @@ def get_modules():
 @app.route('/add_note', methods=['POST'])
 @login_required
 def addNote():
-    print('/add_note')
     if request.method == 'POST':
         form_data = request.form.to_dict()       
-        print(form_data)
 
         if((form_data['module_name'] != 'Reflexionsgespräch') and (form_data['module_name'] == '' or form_data['note'] == '')):
             return jsonify({'error': 'Modulname oder Note darf nicht leer sein!','info':''}), 60
@@ -305,14 +318,11 @@ def addNote():
 @app.route('/delete_note', methods=['POST'])
 @login_required
 def delete_note():
-    print('/delete_note')
     if request.method == 'POST':
         form_data = request.form.to_dict()       
-        print(form_data)
         studyPlan_id = getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))
         #deleteNote.delete_studyplan_module_entry(studyPlan_id, form_data['module_code'], db_path)
         value = deleteModule.delete_module(studyPlan_id,form_data['module_code'])
-        print(value)
         if(value):
             studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan_id)
             if(len(studyPlan_module)!=0):
@@ -337,10 +347,8 @@ def delete_note():
 @app.route('/delete_all_note', methods=['POST'])
 @login_required
 def delete_all_note():
-    print('/delete_all_note')
     if request.method == 'POST':
         form_data = request.form.to_dict()       
-        print(form_data)
         studyPlan_id = getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))
         if(deleteAllNote.delete_all_studyplan_module_entries(studyPlan_id,db_path)):
             insertSP.insert_into_studyplan(current_user.id,int(form_data['is_theoretical']),0,0,db_path)
@@ -352,10 +360,8 @@ def delete_all_note():
 @app.route('/update_note', methods=['POST'])
 @login_required
 def update_note():
-    print('/update_note')
     if request.method == 'POST':
         form_data = request.form.to_dict()       
-        print(form_data)
 
         if(form_data['module_update'] == ''):
             return jsonify({'error': 'Bitte Note eingeben!'}), 60
@@ -417,13 +423,13 @@ def update_note():
 @app.route('/logout')
 @login_required
 def logout():
-    logout_user()
+    session.pop('user_id')
+    logout_user()   
     return redirect(url_for('index'))        
         
 # register.html
 @app.route('/register', methods=['GET'])
 def register():
-    print('/register')
     studiengang_list = cos.get_courses()
     return jsonify({'options': studiengang_list})
 
@@ -433,9 +439,7 @@ def submit():
     if request.method == 'POST':
 
         form_data = request.form.to_dict()       
-        print(form_data) 
         value = cac.create_account(form_data,'user')
-        print(value)
         if(value == const.DB_INSERT_ERROR):
             return jsonify({'error': 'DB Error'}), 500
         elif(value == const.USER_EXIST):
