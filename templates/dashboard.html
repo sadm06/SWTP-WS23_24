@@ -63,6 +63,12 @@
           </a>
         </li>
         <li class="sidebar-item">
+          <a href="#" class="sidebar-link" onclick="showError()">
+            <i class="lni lni-add-files"></i>
+            <span>error</span>
+          </a>
+        </li>
+        <li class="sidebar-item">
           <a href="#" class="sidebar-link collapsed has-dropdown" data-bs-toggle="collapse" data-bs-target="#auth"
             aria-expanded="false" aria-controls="auth">
             <i class="lni lni-cog"></i>
@@ -535,6 +541,35 @@
       </div>
     </div>
   </div>
+
+  <!-- Error -->
+  <div id="error-section" class="main p-3" style="display: none;">
+    <div class="text-center" style="margin-bottom: 24px;">
+      <h1 id="error_title" class="error-message">
+        
+      </h1>
+    </div>
+    <div id="profile-logo" style="cursor: pointer;" onclick="openProfileModal()">
+      <!-- New element for the profile logo -->
+      <i class="lni lni-user"></i>
+    </div>
+    <main class="content px-3 py-2">
+      <div class="error-container">
+        <p id="error_code" class="error-code"></p>
+        <p  id="error_message" class="error-message"></p>
+        <div class="card-body">
+          
+          <table class="table">
+            <tbody id="error_table">
+            </tbody>
+          </table>
+        </div>
+        <!-- Add dynamic content based on backend response if needed -->
+        <button id="error_button" onclick="" type="submit" class="btn btn-primary" id="returnButton">zurück</button>
+    </div>
+    </main>
+  </div>
+  
 
   <!-- jQuery import for ajax -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

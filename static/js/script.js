@@ -99,23 +99,34 @@ function submitRegistrationForm(event) {
             .then(response => {
                 if (response.ok) {
                 // Extract and use the token from the response
-                return response.json();
-            } else {
-                // Handle the case where the server returns an error
-                if (response.status === 400) {
-                    alert('Benutzer mit gleichen Zugangsdaten vorhanden! Bitte anmelden!');
+                    return response.json();
+                } else if (response.status === 409 || response.status === 500) {
+                    return response.json().then(data => {
+                        const encodedData = encodeURIComponent(JSON.stringify({
+                            message: data.error,
+                            errorCode: data.errorCode,
+                            errorTitle: data.title,
+                            routing: '/'  // Example routing, modify as needed
+                        }));
+                        window.location.href = '/error?data=' + encodedData;
+                    });
                 } else {
-                    alert('Fehler passiert. Bitte später versuchen!');
+                    const defaultError = {
+                        message: 'unerwarteter Fehler aufgetreten!',
+                        errorCode: 'UNERWARTETER FEHLER',
+                        errorTitle: 'Unerwarteter Fehler',
+                        routing: '/'  // Example routing, modify as needed
+                    };
+                    const encodedData = encodeURIComponent(JSON.stringify(defaultError));
+                    window.location.href = '/error?message=' + encodedData;
                 }
-                throw new Error('Registration failed'); // Ensure that the Promise is rejected for non-ok responses
-            }
             })
             .then(data => {
                 console.log(data);
+                if(data && data.message === 'SUCCESSFULL REGISTRATION'){
+                    showSuccessRegisterContainer();
+                }
                 
-                // Optionally, update the UI or perform additional actions based on the server response
-                // Doesn't work yet
-                showSuccessRegisterContainer();
             })
             .catch(error => {
                 console.error('Error:', error);
@@ -138,22 +149,35 @@ function submitLoginForm(event) {
             if (response.ok) {
             // Extract and use the token from the response
             return response.json();
-        } else {
-            // Handle the case where the server returns an error
-            if (response.status === 401) {
-                alert('Fehlerhafte Zugangsdaten! Bitte noch einmal versuchen!');
+            } else if (response.status === 401) {
+                return response.json().then(data => {
+                const encodedData = encodeURIComponent(JSON.stringify({
+                    message: data.error,
+                    errorCode: data.errorCode,
+                    errorTitle: data.title,
+                    routing: '/'  // Example routing, modify as needed
+                }));
+                window.location.href = '/error?data=' + encodedData;
+            });
             } else {
-                alert('Fehler. Bitte später versuchen!');
+            const defaultError = {
+                message: 'unerwarteter Fehler aufgetreten!',
+                errorCode: 'UNERWARTETER FEHLER',
+                errorTitle: 'Unerwarteter Fehler',
+                routing: '/'  // Example routing, modify as needed
+            };
+            const encodedData = encodeURIComponent(JSON.stringify(defaultError));
+            window.location.href = '/error?message=' + encodedData;
             }
-            throw new Error('Login failed'); // Ensure that the Promise is rejected for non-ok responses
-        }
         })
         .then(data => {
-            // Use the token for further actions (e.g., store it in localStorage)
-            const token = data.token;
+            if (data.token){
+                // Use the token for further actions (e.g., store it in localStorage)
+                const token = data.token;
 
-            // Redirect to the dashboard
-            window.location.href = `/dashboard?token=${token}`;
+                // Redirect to the dashboard
+                window.location.href = `/dashboard?token=${token}`;
+            }
         })
         .catch(error => {
             console.error('Error:', error);

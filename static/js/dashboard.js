@@ -28,6 +28,15 @@ function showHome() {
     document.getElementById('modulkatalog-section').style.display = 'none';
     document.getElementById('addnote-section').style.display = 'none';
     document.getElementById('note-section').style.display = 'none';
+    document.getElementById('error-section').style.display = 'none';
+}
+
+function showError() {
+    document.getElementById('home-section').style.display = 'none';
+    document.getElementById('modulkatalog-section').style.display = 'none';
+    document.getElementById('addnote-section').style.display = 'none';
+    document.getElementById('note-section').style.display = 'none';
+    document.getElementById('error-section').style.display = 'block';
 }
 
 function showModulkatalog() {
@@ -61,6 +70,7 @@ function showModulkatalog() {
     document.getElementById('modulkatalog-section').style.display = 'block';
     document.getElementById('addnote-section').style.display = 'none';
     document.getElementById('note-section').style.display = 'none';
+    document.getElementById('error-section').style.display = 'none';
 }
 
 function searchModules() {
@@ -87,6 +97,7 @@ function showAddNote() {
     document.getElementById('modulkatalog-section').style.display = 'none';
     document.getElementById('addnote-section').style.display = 'block';
     document.getElementById('note-section').style.display = 'none';
+    document.getElementById('error-section').style.display = 'none';
 }
 
 function showNote() {
@@ -95,6 +106,7 @@ function showNote() {
     document.getElementById('modulkatalog-section').style.display = 'none';
     document.getElementById('addnote-section').style.display = 'none';
     document.getElementById('note-section').style.display = 'block';
+    document.getElementById('error-section').style.display = 'none';
 }
 
 function fetchOptions(url, containerSelector, is_theoretical) {
@@ -233,18 +245,53 @@ function addNote(event, is_theoretical) {
         method: 'POST',
         body: formData
     })
-        .then(response => response.json())
-        .then(data => {
-
-            if (is_theoretical == 1) {
-                showAddNote();
+        //.then(response => response.json())
+        .then(response => {
+            if (response.ok) {
+            // Extract and use the token from the response
+                return response.json();
+            } else if (response.status === 1 || response.status === 0 ||  response.status === 50 ||  response.status === 51 ||  response.status === 52 ||  response.status === 68 ||  response.status === 60 ||  response.status === 57 ||  response.status === 59 ||  response.status === 71 ||  response.status === 500) {
+                return response.json().then(data => {
+                    $('#error_title').text(data.title);
+                    $('#error_code').text(data.errorCode);
+                    $('#error_message').text(data.error);
+                    var table_info = '';
+                    if (data.info.length == 0) {
+                        table_info += '<tr><td></td></tr>';
+                    } else {
+                        data.info.forEach(function (module) {
+                            table_info += '<tr><td class="error-message"> ' + ' * ' + module + ' </td></tr>';
+                        });
+                        
+                    }
+                    $('#error_table').html(table_info);
+                    if(is_theoretical == 1){
+                    document.getElementById('error_button').onclick = showAddNote;
+                    } else {
+                    document.getElementById('error_button').onclick = showNote;
+                    }
+                    showError();
+                });                
             } else {
-                showNote();
+                $('#error_title').text('Unerwarteter Fehler');
+                $('#error_code').text('UNERWARTETER FEHLER');
+                $('#error_message').text('unerwarteter Fehler aufgetreten!');
+                if(is_theoretical == 1){
+                    document.getElementById('error_button').onclick = showAddNote;
+                } else {
+                    document.getElementById('error_button').onclick = showNote;
+                }
+                showError();
             }
-
-            if (data.error) {
-                alert('Fehler: ' + data.error + ' Zusätzliche Info: ' + data.info  );
-            } 
+        })
+        .then(data => {
+            if(data && data.message === 'SUCCESSFULL'){
+                if (is_theoretical == 1) {
+                    showAddNote();
+                } else {
+                    showNote();
+                }
+            }
         })
         /*
         .then(response => {

@@ -288,6 +288,34 @@ a.sidebar-link:hover {
     justify-content: space-between;
 }
 
+.error-container {
+    text-align: center;
+  }
+
+  .error-code {
+    font-size: 8em;
+    font-weight: bold;
+    margin: 0;
+  }
+
+  .error-message {
+    font-size: 1.5em;
+    margin-top: 10px;
+  }
+
+  #returnButton {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 400;
+    background-color: #618BB2;
+    color: #f7f4ee;
+    border: 0px;
+  }
+
+  #returnButton:hover {
+    background-color: #4b6e95;
+    color: #ffffff;
+  } 
+
 /* css for progress bar */
 @keyframes progress {
     0% { --percentage: 0; }
