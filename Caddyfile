@@ -1,3 +1,7 @@
 http://10.48.16.220 {
     reverse_proxy localhost:8000
 }
+
+studytrackr.mni.thm.de {
+    reverse_proxy localhost:8000
+}
