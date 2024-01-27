@@ -358,9 +358,8 @@ def delete_note():
     if request.method == 'POST':
         form_data = request.form.to_dict()       
         studyPlan_id = getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))
-        #deleteNote.delete_studyplan_module_entry(studyPlan_id, form_data['module_code'], db_path)
         value = deleteModule.delete_module(studyPlan_id,form_data['module_code'])
-        if(value):
+        if(value == True):
             studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan_id)
             if(len(studyPlan_module)!=0):
                 average = calcAverage.avarage_calculate(studyPlan_module)
@@ -372,13 +371,26 @@ def delete_note():
             insertSP.insert_into_studyplan(current_user.id,int(form_data['is_theoretical']),average[0],average[1],db_path)
             return jsonify({'message': 'SUCCESSFULL'})
         elif(value == const.BACHELOR_WORK_AVAILABLE):
-            return jsonify({'error': 'Bachelor Arbeit in StudyPlan'}), 50
+            error = 'Bachelor-Arbeit in Studienplan! Module können nicht entfernt werden!'
+            error_code = const.BACHELOR_WORK_AVAILABLE
+            title = "Voraussetzung-Fehler"
+            info = []
         elif(value == const.MAIN_SEMESTER_DANGER):
-            return jsonify({'error': 'Haupt-Studium Module'}), 52
+            error = 'Mindestens ein Modul von Hauptsemester im Studienplan. Modul kann nicht entfernt werden!'
+            error_code = const.MAIN_SEMESTER_DANGER
+            title = "Voraussetzung-Fehler"
+            info = []
         elif(value == const.REQUIREMENT_MODULE_AVALIABLE):
-            return jsonify({'error': 'Vorausgesetztes Module'}),53
+            error = 'Modul ist mindestens für ein anderes Modul vorausgesetzt. Modul kann nicht entfernt werden!'
+            error_code = const.REQUIREMENT_MODULE_AVALIABLE
+            title = "Voraussetzung-Fehler"
+            info = []
         else:
-            return jsonify({'error': 'DB Fehler. Versuch mal später!', 'info':'' }), 500
+            error = 'Unbekannter Fehler!'
+            error_code = 'Unbekannter Fehler!'
+            title = 'Unbekannter Fehler!'                
+            info = []
+        return jsonify({'error': error, 'errorCode': error_code, 'title': title, 'info': info }),error_code
 
 # delete all notes
 @app.route('/delete_all_note', methods=['POST'])
@@ -391,7 +403,8 @@ def delete_all_note():
             insertSP.insert_into_studyplan(current_user.id,int(form_data['is_theoretical']),0,0,db_path)
             return jsonify({'message': 'SUCCESSFULL'})
         else:
-            return jsonify({'error': 'DB Fehler. Versuch mal später!', 'info':'' }), 500
+            return jsonify({'error': 'DB-Fehler! Bitte später versuchen!', 'errorCode': 500, 'title': 'Datenbank-Fehler', \
+                    'info': [] }),500
                 
 # update note
 @app.route('/update_note', methods=['POST'])
@@ -401,7 +414,8 @@ def update_note():
         form_data = request.form.to_dict()       
 
         if(form_data['module_update'] == ''):
-            return jsonify({'error': 'Bitte Note eingeben!'}), 60
+            return jsonify({'error': 'Note darf nicht leer sein!', 'errorCode': 1, 'title': 'Eingabe-Fehler', \
+                    'info': [] }),1
         
         studyPlan_id = getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))
 
@@ -410,7 +424,8 @@ def update_note():
                 grade_point = 0.0
                 grade_percentage = 0
             else:
-                return jsonify({'error': 'Falsche Noteneingabe für unbenotetes Modul!','info':'(BE-NBE)'}), 50
+                return jsonify({'error': 'Falsche Noteneingabe für unbenotetes Modul! (BE-NBE)', 'errorCode': 2, 'title': 'Eingabe-Fehler', \
+                        'info': [] }),2
         else:
             try:
                 if(isinstance(int(form_data['module_update']), int)):
@@ -418,9 +433,11 @@ def update_note():
                         grade_percentage = int(form_data['module_update'])
                         grade_point = calc.convert_point(grade_percentage)
                     else:
-                        return jsonify({'error': 'False Input for graded Module (0-100)'}), 51
+                        return jsonify({'error': 'Falsche Noteneingabe für benotetes Modul! (0-100)', 'errorCode': 3, 'title': 'Eingabe-Fehler', \
+                                'info': [] }),3
             except:
-                return jsonify({'error': 'Non-Numeric Input for graded Module'}), 52
+                return jsonify({'error': 'nicht-numerische Eingabe für benotetes Modul', 'errorCode': 4, 'title': 'Eingabe-Fehler', \
+                        'info': [] }),4
         
         if(int(form_data['is_ungraded'])==1):
             if((passedFlag.get_passed_flag(studyPlan_id,form_data['module_code'])==1 and form_data['module_update'].upper() == 'BE') or \
@@ -440,21 +457,33 @@ def update_note():
                     passed_flag = 1
                 else: 
                     passed_flag = 0
-        #updateNote.insert_into_studyplan_module(studyPlan_id,form_data['module_code'],grade_point, grade_percentage,passed_flag,db_path)
         value = editModule.update_module(studyPlan_id,form_data['module_code'],grade_point, grade_percentage,passed_flag)
-        if(value):
+        if(value==True):
             studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan_id)
             average = calcAverage.avarage_calculate(studyPlan_module)
             insertSP.insert_into_studyplan(current_user.id,int(form_data['is_theoretical']),average[0],average[1],db_path)
             return jsonify({'message': 'SUCCESSFULL'})
         elif(value == const.BACHELOR_WORK_AVAILABLE):
-            return jsonify({'error': 'Bachelor Arbeit in StudyPlan'}),61
+            error = 'Bachelor-Arbeit in Studienplan! Module können nicht als NBE aktualisiert werden!'
+            error_code = const.BACHELOR_WORK_AVAILABLE
+            title = "Voraussetzung-Fehler"
+            info = []
         elif(value == const.MAIN_SEMESTER_DANGER):
-            return jsonify({'error': 'Haupt-Studium Module'}),52
+            error = 'Mindestens ein Modul von Hauptsemester im Studienplan. Modul kann nicht als NBE aktualisiert werden!'
+            error_code = const.MAIN_SEMESTER_DANGER
+            title = "Voraussetzung-Fehler"
+            info = []
         elif(value == const.REQUIREMENT_MODULE_AVALIABLE):
-            return jsonify({'error': 'Vorausgesetztes Module'}),53
+            error = 'Modul ist mindestens für ein anderes Modul vorausgesetzt. Modul kann nicht als NBE aktualisiert werden!'
+            error_code = const.REQUIREMENT_MODULE_AVALIABLE
+            title = "Voraussetzung-Fehler"
+            info = []
         else:
-            return jsonify({'error': 'DB Error'}), 500
+            error = 'Unbekannter Fehler!'
+            error_code = 'Unbekannter Fehler!'
+            title = 'Unbekannter Fehler!'                
+            info = []
+        return jsonify({'error': error, 'errorCode': error_code, 'title': title, 'info': info }),error_code
         
 # Logout route
 @app.route('/logout')
