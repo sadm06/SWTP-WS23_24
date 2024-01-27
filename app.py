@@ -390,6 +390,10 @@ def delete_note():
             error_code = 'Unbekannter Fehler!'
             title = 'Unbekannter Fehler!'                
             info = []
+        print(error)
+        print(error_code)
+        print(title)
+        print(info)
         return jsonify({'error': error, 'errorCode': error_code, 'title': title, 'info': info }),error_code
 
 # delete all notes
