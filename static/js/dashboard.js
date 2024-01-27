@@ -436,6 +436,7 @@ function deleteRow(event, button, is_theoretical) {
             if (response.ok) {
                 return response.json();
             } else if(response.status === 50 || response.status === 52 ||  response.status === 54){
+                console.log(response.status)
                 return response.json().then(data => {
                     $('#error_title').text(data.title);
                     $('#error_code').text(data.errorCode);
@@ -458,6 +459,7 @@ function deleteRow(event, button, is_theoretical) {
                     showError();
                 });    
             } else {
+                console.log(response.status)
                 $('#error_title').text('Unerwarteter Fehler');
                 $('#error_code').text('UNERWARTETER FEHLER');
                 $('#error_message').text('unerwarteter Fehler aufgetreten!');
