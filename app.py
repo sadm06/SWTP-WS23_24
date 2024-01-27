@@ -6,6 +6,7 @@ from itsdangerous import SignatureExpired, BadSignature
 from datetime import datetime, timedelta
 import pdfkit, json
 from zoneinfo import ZoneInfo
+from flask_cors import CORS
 
 import backend.db_interface.get_user_id as getUserID
 import backend.db_interface.insert_StudyPlan as insertSP
@@ -48,6 +49,7 @@ basedir = os.getcwd()
 db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 
 app = Flask(__name__)
+CORS(app)
 app.config['SECRET_KEY']='my_secret_key'
 
 TOKEN_EXPIRATION_TIME = 10800
