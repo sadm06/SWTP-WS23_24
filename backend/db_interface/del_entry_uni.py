@@ -14,10 +14,10 @@ def delete_university_by_id(university_id, db_path):
         if cursor.rowcount > 0:
             conn.commit()
             conn.close()
-            print(f"Daten mit university_id {university_id} wurden erfolgreich gelöscht.")
+            #print(f"Daten mit university_id {university_id} wurden erfolgreich gelöscht.")
         else:
             conn.close()
-            print(f"Kein Datensatz mit university_id {university_id} gefunden.")
+            #print(f"Kein Datensatz mit university_id {university_id} gefunden.")
 
     except sqlite3.Error as e:
         print(f"Fehler beim Löschen der Daten: {e}")

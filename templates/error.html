@@ -69,14 +69,19 @@
 
 <body>
     <div class="error-container">
-        <p class="error-code">{{error_code}}</p>
-        <p class="error-message">{{error_message}}</p>
+        <!--<p class="error-code">{{error_code}}</p>
+        <p class="error-message">{{error_message}}</p>-->
+        <h1 class="error-message">{{ error.errorTitle }}</h1>
+        <p class="error-code">{{ error.errorCode }}</p>
+        <p class="error-message">{{ error.message }}</p>
         <!-- Add dynamic content based on backend response if needed -->
-        <form action="/" method="get">
+        <form action="{{error.routing}}" method="get"> 
             <button type="submit" class="btn btn-primary" id="returnButton">zurück</button>
-        </form>
-
+         </form>   
+        
+        
     </div>
+
 </body>
 
 </html>

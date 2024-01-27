@@ -21,7 +21,7 @@ def delete_from_studyplan(studyPlan_id,db_path):
             cursor.execute("DELETE FROM Studyplan WHERE studyPlan_id = ?", (studyPlan_id,))
             conn.commit()
             conn.close()
-            print(f"Eintrag mit studyPlan_id '{studyPlan_id}' wurde erfolgreich gelöscht.")
+            #print(f"Eintrag mit studyPlan_id '{studyPlan_id}' wurde erfolgreich gelöscht.")
         else:
             conn.close()
             raise ValueError(f"Eintrag mit studyPlan_id '{studyPlan_id}' existiert nicht.")

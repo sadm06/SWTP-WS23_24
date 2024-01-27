@@ -17,10 +17,10 @@ def get_user_roles(db_path):
         conn.close()
 
         if rows:
-            print("Ergebnisse:")
+            #print("Ergebnisse:")
             for row in rows:
                 username, is_admin, is_guest, is_user = row
-                print(f"Username: {username}, is_admin: {is_admin}, is_guest: {is_guest}, is_user: {is_user}")
+                #print(f"Username: {username}, is_admin: {is_admin}, is_guest: {is_guest}, is_user: {is_user}")
         else:
             print("Keine Ergebnisse gefunden.")
 

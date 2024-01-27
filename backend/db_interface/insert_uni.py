@@ -16,7 +16,7 @@ def insert_university(university_data, db_path):
         conn.commit()
         conn.close()
         
-        print("Daten erfolgreich in die Tabelle 'University' eingefügt.")
+        #print("Daten erfolgreich in die Tabelle 'University' eingefügt.")
 
     except sqlite3.Error as e:
         print(f"Fehler beim Einfügen der Daten: {e}")

@@ -1,9 +1,11 @@
 import os
-from flask import Flask, request, render_template, url_for, redirect, jsonify, Response, make_response
+from flask import Flask, request, render_template, url_for, redirect, jsonify, Response, make_response, session, g
 from flask_login import LoginManager, login_user, login_required, logout_user, current_user
 from itsdangerous import URLSafeTimedSerializer as Serializer
 from itsdangerous import SignatureExpired, BadSignature
-import pdfkit
+from datetime import datetime, timedelta
+import pdfkit, json
+from zoneinfo import ZoneInfo
 
 import backend.db_interface.get_user_id as getUserID
 import backend.db_interface.insert_StudyPlan as insertSP
@@ -48,13 +50,15 @@ db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 app = Flask(__name__)
 app.config['SECRET_KEY']='my_secret_key'
 
-TOKEN_EXPIRATION_TIME = 3600
+TOKEN_EXPIRATION_TIME = 10800
 TOKEN_SECRET_KEY = 'your_token_secret_key'
+INACTIVITY_TIMEOUT = 1500
 
 login_manager = LoginManager(app)
 login_manager.login_view = '/'
 
 token_serializer = Serializer(TOKEN_SECRET_KEY)
+
 
 @login_manager.user_loader
 def load_user(user_id):
@@ -64,6 +68,21 @@ def load_user(user_id):
         return User(user)
     else:
         return None
+
+@app.before_request
+def before_request():
+
+    if('user_id' in session):
+        if request.endpoint and request.endpoint not in ['static']:
+            elapsed_time = datetime.now(ZoneInfo('UTC')) - session.get('last_activity', datetime.now(ZoneInfo('UTC')))
+            if elapsed_time.total_seconds() > INACTIVITY_TIMEOUT:
+                session.pop('user_id')
+                logout_user()   
+                return redirect(url_for('index'))
+            else:     
+                session['last_activity'] = datetime.now(ZoneInfo('UTC'))
+
+
 
 # index.html
 @app.route('/') 
@@ -81,13 +100,15 @@ def login():
             usr = getUser.get_user_info(user_id, True)
             user = User(usr)
         else:
-            return jsonify({'error': 'die eingegebenen Zugangsdaten sind nicht korrekt!'}), 401 
+            return jsonify({'error': 'die eingegebenen Zugangsdaten sind nicht korrekt!', 'errorCode': 401, 'title': 'Fehlerhafte Zugangsdaten'}), 401
         if user and user.username == form_data['usernamelogin'] and user.password == hashed_pass and user.valid_flag:
             login_user(user)
+            session['user_id'] = user_id
+            session['last_activity'] = datetime.now(ZoneInfo('UTC'))
             token = token_serializer.dumps({'user_id': user.id})
             return jsonify({'token': token})
         else:
-            return jsonify({'error': 'die eingegebenen Zugangsdaten sind nicht korrekt!'}), 401 
+            return jsonify({'error': 'die eingegebenen Zugangsdaten sind nicht korrekt!', 'errorCode': 401, 'title': 'Fehlerhafte Zugangsdaten'}), 401
 
 # dashboard.html
 @app.route('/dashboard')
@@ -97,6 +118,7 @@ def dashboard():
     if token:
         try:
             data = token_serializer.loads(token, max_age=TOKEN_EXPIRATION_TIME)
+            #data = token_serializer.loads(token)
             user_id = data['user_id']
             progress_value = 0
             gold_module = ''
@@ -125,20 +147,42 @@ def dashboard():
                                          gold_module=gold_module, gold_note=gold_point, silver_module=silver_module,silver_note=silver_point, \
                                             bronze_module=bronze_module, bronze_note=bronze_point ) 
             else:
-                return render_template('error.html', error_code=401, error_message='Falscher Benutzer!')
+                error = {}
+                error['errorTitle'] = 'Benutzer-Fehler'
+                error['errorCode'] = 401
+                error['message'] = 'Ungültige Token!'
+                error['routing'] = '/'
+                return render_template('error.html', error=error)
             
         except SignatureExpired:
             # Token is expired
+            session.pop('user_id')
             logout_user()
-            return render_template('error.html', error_code=401, error_message='Token abgelaufen!')
+            error = {}
+            error['errorTitle'] = 'Benutzer-Fehler'
+            error['errorCode'] = 401
+            error['message'] = 'Token abgelaufen!'
+            error['routing'] = '/'
+            return render_template('error.html', error=error)     
         except BadSignature:
             # Token is invalid
+            session.pop('user_id')
             logout_user()
-            return render_template('error.html', error_code=401, error_message='Token ungülig!')
+            error = {}
+            error['errorTitle'] = 'Benutzer-Fehler'
+            error['errorCode'] = 401
+            error['message'] = 'Token ungülig!'
+            error['routing'] = '/'
+            return render_template('error.html', error=error)                 
     else:
         # No token provided
-        return render_template('error.html', error_code=401, error_message='Kein Token vorhanden!')
-    #return render_template('dashboard.html', user_vorname = user_vorname) 
+        error = {}
+        error['errorTitle'] = 'Benutzer-Fehler'
+        error['errorCode'] = 401
+        error['message'] = 'Kein Token vorhanden!'
+        error['routing'] = '/'
+        return render_template('error.html', error=error)
+    
 
 # add_module_container and module catalog
 @app.route('/dashboard/<containerId>', methods=['GET'])
@@ -148,7 +192,6 @@ def list_module(containerId):
     is_theoretical = 0
     studyPlan_module = []
     module_list = gMN.get_module_names()
-    print('/list_module')
 
     if(containerId=="addnote-section" or containerId=="note-section"):
         if(containerId=="addnote-section"):
@@ -157,20 +200,17 @@ def list_module(containerId):
         if(studyPlan['studyPlan_id']):
             studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan['studyPlan_id'])
             if(len(studyPlan_module)!=0):
-                #studyPlan['ects'] = calcECTS.calculate_ects_sum_studyPlan(studyPlan['studyPlan_id'])
+                module_list = gMN.get_excepted_module_names(studyPlan['studyPlan_id'])
                 studyPlan['ects'] = calcECTS.calculate_ects_sum(studyPlan['studyPlan_id'])
         return jsonify({'options': module_list, 'studyPlan': studyPlan, 'studyPlan_module': studyPlan_module})
     elif(containerId=='modulkatalog-section'):
-        print('/show_catalogue')
         return jsonify(module_list)
 
 # module info-box
 @app.route('/get_module_info/<moduleName>', methods=['GET'])
 @login_required
 def get_modul_info(moduleName):
-    print(moduleName)
     moduleInfo = gmI.get_modul_info(moduleName)
-    print(moduleInfo)
     return jsonify(moduleInfo)
 
 # user info-box
@@ -187,7 +227,6 @@ def get_user_info():
     else:
         userInfo['gender'] = 'Andere'
     userInfo['course_of_study'] = getFaculty.get_course_name(current_user.course_of_study_id, db_path)
-    print(userInfo)
     return jsonify(userInfo)
 
 # document.html
@@ -196,8 +235,6 @@ def get_user_info():
 def pdf_export():
     if request.method == 'POST':
         form_data = request.form.to_dict()       
-        print(form_data)
-        print('/pdf_export')
         studyPlan = getSPlan.get_studyPlan_info(current_user.id, int(form_data['is_theoretical']))
         studyPlan['ects'] = calcECTS.calculate_ects_sum(studyPlan['studyPlan_id'])
         studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan['studyPlan_id'])
@@ -205,8 +242,6 @@ def pdf_export():
             title = 'Dein Studienplan'
         else:
             title = 'Deine Leistungsübersicht'
-        print(studyPlan)
-        print(studyPlan_module) 
 
         #config = pdfkit.configuration(wkhtmltopdf=r'C:\Program Files\wkhtmltopdf\bin\wkhtmltopdf.exe')
         config = pdfkit.configuration(wkhtmltopdf='/usr/bin/wkhtmltopdf')
@@ -233,13 +268,12 @@ def get_modules():
 @app.route('/add_note', methods=['POST'])
 @login_required
 def addNote():
-    print('/add_note')
     if request.method == 'POST':
         form_data = request.form.to_dict()       
-        print(form_data)
 
         if((form_data['module_name'] != 'Reflexionsgespräch') and (form_data['module_name'] == '' or form_data['note'] == '')):
-            return jsonify({'error': 'Modulname oder Note darf nicht leer sein!','info':''}), 60
+            return jsonify({'error': 'Modulname oder Note darf nicht leer sein!', 'errorCode': 1, 'title': 'Eingabe-Fehler', \
+                        'info': [] }),1
         
         if(getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))==None):
             createStPl.create_study_plan(current_user.id,int(form_data['is_theoretical']))
@@ -247,7 +281,8 @@ def addNote():
         studyPlan_id = getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))
         
         if(calcECTS.calculate_ects_sum_studyPlan(studyPlan_id) >= 180):
-            return jsonify({'error': '180 ECTS vorhanden! Bitte erst Module Entfernen, um neues hinzufügen zu können','info':''})
+            return jsonify({'error': '180 ECTS vorhanden! Bitte erst Module entfernen, um neues hinzufügen zu können!', 'errorCode': 0, 'title': 'ECTS-Fehler', \
+                        'info': [] }),0
         
         module_code = getModulCode.get_module_code_by_name(form_data['module_name'], db_path)
 
@@ -256,7 +291,8 @@ def addNote():
                 grade_point = 0.0
                 grade_percentage = 0
             else:
-                return jsonify({'error': 'Falsche Noteneingabe für unbenotetes Modul!','info':'(BE-NBE)'}), 50
+                return jsonify({'error': 'Falsche Noteneingabe für unbenotetes Modul! (BE-NBE)', 'errorCode': 50, 'title': 'Eingabe-Fehler', \
+                        'info': [] }),50
         else:
             try:
                 if(isinstance(int(form_data['note']), int)):
@@ -264,9 +300,11 @@ def addNote():
                         grade_percentage = int(form_data['note'])
                         grade_point = calc.convert_point(grade_percentage)
                     else:
-                        return jsonify({'error': 'Falsche Eingabe für benotetes Modul!', 'info':'(0-100)'}), 51
+                        return jsonify({'error': 'Falsche Noteneingabe für benotetes Modul! (0-100)', 'errorCode': 51, 'title': 'Eingabe-Fehler', \
+                                'info': [] }),51
             except:
-                return jsonify({'error': 'nicht-numerische Eingabe für benotetes Modul'}), 52
+                return jsonify({'error': 'nicht-numerische Eingabe für benotetes Modul', 'errorCode': 52, 'title': 'Eingabe-Fehler', \
+                        'info': [] }),52
     
         if(form_data['note'].upper()=='NBE' and form_data['module_name'] != 'Reflexionsgespräch'):
             value = addModule.add_module_in_studyPlan(studyPlan_id,form_data['module_name'],grade_percentage,grade_point,0)
@@ -278,40 +316,50 @@ def addNote():
             average = calcAverage.avarage_calculate(studyPlan_module)
             insertSP.insert_into_studyplan(current_user.id,int(form_data['is_theoretical']),average[0],average[1],db_path)
             return jsonify({'message': 'SUCCESSFULL'})
-        elif(value == const.SAME_MODULE_ERROR): 
-            return jsonify({'error': 'Das gleiche Modul im StudyPlan vorhanden!', 'info': ''})
+        elif(value == const.SAME_MODULE_ERROR):
+            return jsonify({'error': 'Das gleiche Modul im StudyPlan vorhanden!', 'errorCode': 68, 'title': 'Modul-Fehler', \
+                    'info': [] }),68            
         elif(type(value) is tuple):
             if(value[0]==const.INTERNSHIP_AVAILABLE):
-                error = 'Wahlpflicht Praktikum vorhanden!'
-                info = getModulName.retrieve_module_name([value[1]['module_internship']], db_path)
+                error = 'Wahlpflicht Praktikum im Studyplan vorhanden!'
+                error_code = const.INTERNSHIP_AVAILABLE
+                title = "Modul-Fehler"
+                info = [getModulName.retrieve_module_name([value[1]['module_internship']], db_path)]
             elif(value[0]==const.MAIN_SEMESTER_CHECK_NOT_OK):
-                error = 'Du solltest 4 von folgenden 6 Module und 60 ECTS haben!'
+                error = '4 von folgenden 6 Module und 60 ECTS sind erforderlich!'
+                error_code = const.MAIN_SEMESTER_CHECK_NOT_OK
+                title = "Voraussetzung-Fehler"
                 info = value[1]['six_modules']
             elif(value[0]==const.BACHELOR_WORK_NOT_APPROVED):
-                error = 'Du solltest alle Module und 165 ECTS haben!'
-                info = ''
+                error = 'Für Bachelor-Arbeit sind alle Module und mindestens 165 ECTS erforderlich!'
+                error_code = const.BACHELOR_WORK_NOT_APPROVED
+                title = "Voraussetzung-Fehler"                
+                info = []
             elif(value[0]==const.REQUIRED_MODULES_NOT_AVAILABLE):
-                error = 'Du solltest folgende Module haben!'
+                error = 'Folgende Modul(e) sind erforderlich!'
+                error_code = const.REQUIRED_MODULES_NOT_AVAILABLE
+                title = "Voraussetzung-Fehler"                   
                 info = value[1]               
             else:
                 error = 'Unbekannter Fehler!'
-                info = ''
-            return jsonify({'error': error,'info':info})
+                error_code = 'Unbekannter Fehler!'
+                title = 'Unbekannter Fehler!'                
+                info = []
+            return jsonify({'error': error, 'errorCode': error_code, 'title': title, \
+                    'info': info }),error_code
         else:
-            return jsonify({'error': 'DB Fehler. Versuch mal später!', 'info':'' }), 500
+            return jsonify({'error': 'DB-Fehler! Bitte später versuchen!', 'errorCode': 500, 'title': 'Datenbank-Fehler', \
+                    'info': [] }),500
 
 # delete note
 @app.route('/delete_note', methods=['POST'])
 @login_required
 def delete_note():
-    print('/delete_note')
     if request.method == 'POST':
         form_data = request.form.to_dict()       
-        print(form_data)
         studyPlan_id = getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))
-        #deleteNote.delete_studyplan_module_entry(studyPlan_id, form_data['module_code'], db_path)
         value = deleteModule.delete_module(studyPlan_id,form_data['module_code'])
-        if(value):
+        if(value == True):
             studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan_id)
             if(len(studyPlan_module)!=0):
                 average = calcAverage.avarage_calculate(studyPlan_module)
@@ -323,40 +371,51 @@ def delete_note():
             insertSP.insert_into_studyplan(current_user.id,int(form_data['is_theoretical']),average[0],average[1],db_path)
             return jsonify({'message': 'SUCCESSFULL'})
         elif(value == const.BACHELOR_WORK_AVAILABLE):
-            return jsonify({'error': 'Bachelor Arbeit in StudyPlan'}), 50
+            error = 'Bachelor-Arbeit in Studienplan! Module können nicht entfernt werden!'
+            error_code = const.BACHELOR_WORK_AVAILABLE
+            title = "Voraussetzung-Fehler"
+            info = []
         elif(value == const.MAIN_SEMESTER_DANGER):
-            return jsonify({'error': 'Haupt-Studium Module'}), 52
+            error = 'Mindestens ein Modul von Hauptsemester im Studienplan. Modul kann nicht entfernt werden!'
+            error_code = const.MAIN_SEMESTER_DANGER
+            title = "Voraussetzung-Fehler"
+            info = []
         elif(value == const.REQUIREMENT_MODULE_AVALIABLE):
-            return jsonify({'error': 'Vorausgesetztes Module'}),53
+            error = 'Modul ist mindestens für ein anderes Modul vorausgesetzt. Modul kann nicht entfernt werden!'
+            error_code = const.REQUIREMENT_MODULE_AVALIABLE
+            title = "Voraussetzung-Fehler"
+            info = []
         else:
-            return jsonify({'error': 'DB Fehler. Versuch mal später!', 'info':'' }), 500
+            error = 'Unbekannter Fehler!'
+            error_code = 'Unbekannter Fehler!'
+            title = 'Unbekannter Fehler!'                
+            info = []
+        return jsonify({'error': error, 'errorCode': error_code, 'title': title, 'info': info }),error_code
 
 # delete all notes
 @app.route('/delete_all_note', methods=['POST'])
 @login_required
 def delete_all_note():
-    print('/delete_all_note')
     if request.method == 'POST':
         form_data = request.form.to_dict()       
-        print(form_data)
         studyPlan_id = getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))
         if(deleteAllNote.delete_all_studyplan_module_entries(studyPlan_id,db_path)):
             insertSP.insert_into_studyplan(current_user.id,int(form_data['is_theoretical']),0,0,db_path)
             return jsonify({'message': 'SUCCESSFULL'})
         else:
-            return jsonify({'error': 'DB Fehler. Versuch mal später!', 'info':'' }), 500
+            return jsonify({'error': 'DB-Fehler! Bitte später versuchen!', 'errorCode': 500, 'title': 'Datenbank-Fehler', \
+                    'info': [] }),500
                 
 # update note
 @app.route('/update_note', methods=['POST'])
 @login_required
 def update_note():
-    print('/update_note')
     if request.method == 'POST':
         form_data = request.form.to_dict()       
-        print(form_data)
 
         if(form_data['module_update'] == ''):
-            return jsonify({'error': 'Bitte Note eingeben!'}), 60
+            return jsonify({'error': 'Note darf nicht leer sein!', 'errorCode': 1, 'title': 'Eingabe-Fehler', \
+                    'info': [] }),1
         
         studyPlan_id = getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))
 
@@ -365,7 +424,8 @@ def update_note():
                 grade_point = 0.0
                 grade_percentage = 0
             else:
-                return jsonify({'error': 'Falsche Noteneingabe für unbenotetes Modul!','info':'(BE-NBE)'}), 50
+                return jsonify({'error': 'Falsche Noteneingabe für unbenotetes Modul! (BE-NBE)', 'errorCode': 2, 'title': 'Eingabe-Fehler', \
+                        'info': [] }),2
         else:
             try:
                 if(isinstance(int(form_data['module_update']), int)):
@@ -373,9 +433,11 @@ def update_note():
                         grade_percentage = int(form_data['module_update'])
                         grade_point = calc.convert_point(grade_percentage)
                     else:
-                        return jsonify({'error': 'False Input for graded Module (0-100)'}), 51
+                        return jsonify({'error': 'Falsche Noteneingabe für benotetes Modul! (0-100)', 'errorCode': 3, 'title': 'Eingabe-Fehler', \
+                                'info': [] }),3
             except:
-                return jsonify({'error': 'Non-Numeric Input for graded Module'}), 52
+                return jsonify({'error': 'nicht-numerische Eingabe für benotetes Modul', 'errorCode': 4, 'title': 'Eingabe-Fehler', \
+                        'info': [] }),4
         
         if(int(form_data['is_ungraded'])==1):
             if((passedFlag.get_passed_flag(studyPlan_id,form_data['module_code'])==1 and form_data['module_update'].upper() == 'BE') or \
@@ -395,33 +457,45 @@ def update_note():
                     passed_flag = 1
                 else: 
                     passed_flag = 0
-        #updateNote.insert_into_studyplan_module(studyPlan_id,form_data['module_code'],grade_point, grade_percentage,passed_flag,db_path)
         value = editModule.update_module(studyPlan_id,form_data['module_code'],grade_point, grade_percentage,passed_flag)
-        if(value):
+        if(value==True):
             studyPlan_module = studyPlanModule.get_all_modules_studyPlan(studyPlan_id)
             average = calcAverage.avarage_calculate(studyPlan_module)
             insertSP.insert_into_studyplan(current_user.id,int(form_data['is_theoretical']),average[0],average[1],db_path)
             return jsonify({'message': 'SUCCESSFULL'})
         elif(value == const.BACHELOR_WORK_AVAILABLE):
-            return jsonify({'error': 'Bachelor Arbeit in StudyPlan'}),61
+            error = 'Bachelor-Arbeit in Studienplan! Module können nicht als NBE aktualisiert werden!'
+            error_code = const.BACHELOR_WORK_AVAILABLE
+            title = "Voraussetzung-Fehler"
+            info = []
         elif(value == const.MAIN_SEMESTER_DANGER):
-            return jsonify({'error': 'Haupt-Studium Module'}),-52
+            error = 'Mindestens ein Modul von Hauptsemester im Studienplan. Modul kann nicht als NBE aktualisiert werden!'
+            error_code = const.MAIN_SEMESTER_DANGER
+            title = "Voraussetzung-Fehler"
+            info = []
         elif(value == const.REQUIREMENT_MODULE_AVALIABLE):
-            return jsonify({'error': 'Vorausgesetztes Module'}),53
+            error = 'Modul ist mindestens für ein anderes Modul vorausgesetzt. Modul kann nicht als NBE aktualisiert werden!'
+            error_code = const.REQUIREMENT_MODULE_AVALIABLE
+            title = "Voraussetzung-Fehler"
+            info = []
         else:
-            return jsonify({'error': 'DB Error'}), 500
+            error = 'Unbekannter Fehler!'
+            error_code = 'Unbekannter Fehler!'
+            title = 'Unbekannter Fehler!'                
+            info = []
+        return jsonify({'error': error, 'errorCode': error_code, 'title': title, 'info': info }),error_code
         
 # Logout route
 @app.route('/logout')
 @login_required
 def logout():
-    logout_user()
+    session.pop('user_id')
+    logout_user()   
     return redirect(url_for('index'))        
         
 # register.html
 @app.route('/register', methods=['GET'])
 def register():
-    print('/register')
     studiengang_list = cos.get_courses()
     return jsonify({'options': studiengang_list})
 
@@ -431,15 +505,24 @@ def submit():
     if request.method == 'POST':
 
         form_data = request.form.to_dict()       
-        print(form_data) 
         value = cac.create_account(form_data,'user')
-        print(value)
         if(value == const.DB_INSERT_ERROR):
-            return jsonify({'error': 'DB Error'}), 500
+            return jsonify({'error': 'Fehler aufgetreten! Bitte später versuchen!', 'errorCode': 500, 'title': 'Datenbank-Fehler'}), 500
         elif(value == const.USER_EXIST):
-            return jsonify({'error': 'USER EXISTS'}), 400
+            return jsonify({'error': 'Benutzer ist bereits vorhanden!', 'errorCode': 409, 'title': 'Benutzer-Existenz-Konflikt'}), 409
         else:
             return jsonify({'message': 'SUCCESSFULL REGISTRATION'}) 
+        
+
+@app.route('/error')
+def error():
+    error_data = request.args.get('data', '{}')
+    decoded_data = json.loads(error_data)
+    return render_template('error.html', error=decoded_data)
+
+@app.errorhandler(404)
+def page_not_found(error):
+    return render_template('404.html'), 404
 
 if __name__ == '__main__':
     app.run(debug=True)

@@ -15,9 +15,9 @@ def delete_studyplan_module_entry(studyplan_id, module_code, db_path):
         conn.commit()
         conn.close()
 
-        print(f"Eintrag mit studyPlan_id {studyplan_id} und module_code {module_code} wurde gelöscht.")
+        #print(f"Eintrag mit studyPlan_id {studyplan_id} und module_code {module_code} wurde gelöscht.")
         return True
 
     except sqlite3.Error as e:
-        print(f"Fehler beim Zugriff auf die SQLite-Datenbank: {e}")
+        #print(f"Fehler beim Zugriff auf die SQLite-Datenbank: {e}")
         return False

@@ -20,5 +20,5 @@ def get_average_percentage_by_studyplan_id(studyplan_id, db_path):
         return result[0] if result else None
 
     except sqlite3.Error as e:
-        print(f"Fehler beim Zugriff auf die SQLite-Datenbank: {e}")
+        #print(f"Fehler beim Zugriff auf die SQLite-Datenbank: {e}")
         return None
