@@ -22,6 +22,8 @@ mainContent.addEventListener("click", function () {
     }
 });
 
+
+
 function showHome() {
     location.reload();
     document.getElementById('home-section').style.display = 'block';
@@ -146,7 +148,7 @@ function fetchOptions(url, containerSelector, is_theoretical) {
                     <td> ' + module.passed + ' </td> \
                     <td> ' + module.ects + ' </td> \
                     <td><button id="' + buttonID_edit + '" type="submit" class="btn btn-sm btn-primary" onclick="editRow(event,this,' + is_theoretical + ',' + module.is_ungraded + ' )"><i class="lni lni-pencil"></i></button> \
-                    <button id="' + buttonID_delete + '" type="submit" class="btn btn-sm btn-danger" onclick="deleteRow(event,this,' + is_theoretical + ' )"><i class="lni lni-trash-can"></i></button> \
+                    <button id="' + buttonID_delete + '" type="submit" class="btn btn-sm btn-danger" onclick="deleteRow(event,this,' + is_theoretical + ' )" ><i class="lni lni-trash-can"></i></button> \
                     </td></tr>';
                     /*
                     if(module.is_ungraded == 0){
@@ -158,8 +160,8 @@ function fetchOptions(url, containerSelector, is_theoretical) {
                 });
 
                 if(data.studyPlan_module.length > 1){
-                    buttonDelAll += '<div class="col-auto"> \
-                    <button class="btn btn-danger" onclick="deleteAllRows(event,' + is_theoretical + ')">Alle Einträge löschen</button> \
+                    buttonDelAll += '<div id="deleteAll" class="col-auto"> \
+                    <button class="btn btn-danger" onclick="deleteAllRows(event,' + is_theoretical + ')" >Alle Einträge löschen</button> \
                     </div>';
                 }
 
@@ -369,33 +371,48 @@ function editRow(event,button,is_theoretical,is_ungraded) {
         .then(response => {
             if (response.ok) {
                 return response.json();
-            } else if(response.status === 60){
-                alert('Bitte Note eingeben!'); 
-            } else if(response.status === 50){
-                alert('Falsche Noteneingabe für unbenotetes Modul! (BE-NBE)');
-            } else if(response.status === 51){
-                alert('Falsche Eingabe für benotetes Modul! (0-100)');
-            } else if(response.status === 52){
-                alert('nicht-numerische Eingabe für benotetes Modul');
-            } else if(response.status === 61){
-                alert('Kein Modul kann entfernt werden, denn Bachelor Arbeit in Study-Plan!');
-            } else if(response.status === -52){
-                alert('Modul kann nicht entfernt werden, denn es ist für mindestens ein Modul von Haupstudim in Study-Plan vorausgesetzt!');
-            } else if(response.status === 53){
-                alert('Modul kann nicht entfernt werden, denn es ist für mindestens ein Modul in Study-Plan vorausgesetzt!');
+            } else if(response.status === 1 || response.status === 2 ||  response.status === 3 ||  response.status === 4 ||  response.status === 50 ||  response.status === 52 ||  response.status === 54){
+                return response.json().then(data => {
+                    $('#error_title').text(data.title);
+                    $('#error_code').text(data.errorCode);
+                    $('#error_message').text(data.error);
+                    var table_info = '';
+                    if (data.info.length == 0) {
+                        table_info += '<tr><td></td></tr>';
+                    } else {
+                        data.info.forEach(function (module) {
+                            table_info += '<tr><td class="error-message"> ' + ' * ' + module + ' </td></tr>';
+                        });
+                        
+                    }
+                    $('#error_table').html(table_info);
+                    if(is_theoretical == 1){
+                    document.getElementById('error_button').onclick = showAddNote;
+                    } else {
+                    document.getElementById('error_button').onclick = showNote;
+                    }
+                    showError();
+                });    
             } else {
-                // Handle the case where the server returns an error
-                alert('Fehler passiert. Bitte später versuchen!');
-                throw new Error('Update failed'); // Ensure that the Promise is rejected for non-ok responses
+                $('#error_title').text('Unerwarteter Fehler');
+                $('#error_code').text('UNERWARTETER FEHLER');
+                $('#error_message').text('unerwarteter Fehler aufgetreten!');
+                if(is_theoretical == 1){
+                    document.getElementById('error_button').onclick = showAddNote;
+                } else {
+                    document.getElementById('error_button').onclick = showNote;
+                }
+                showError();
             }
         })
         .then(data => {
-            if (is_theoretical == 1) {
-                showAddNote();
-            } else {
-                showNote();
+            if(data && data.message === 'SUCCESSFULL'){
+                if (is_theoretical == 1) {
+                    showAddNote();
+                } else {
+                    showNote();
+                }
             }
-
         })
         .catch(error => {
             console.error('Error:', error);
@@ -418,25 +435,48 @@ function deleteRow(event, button, is_theoretical) {
         .then(response => {
             if (response.ok) {
                 return response.json();
-            } else if(response.status === 50){
-                alert('Kein Modul kann entfernt werden, denn Bachelor Arbeit in Study-Plan!');
-            } else if(response.status === 52){
-                alert('Modul kann nicht entfernt werden, denn es ist für mindestens ein Modul von Haupstudim in Study-Plan vorausgesetzt!');
-            } else if(response.status === 53){
-                alert('Modul kann nicht entfernt werden, denn es ist für mindestens ein Modul in Study-Plan vorausgesetzt!');
-            }else {
-                // Handle the case where the server returns an error
-                alert('Fehler passiert. Bitte später versuchen!');
-                throw new Error('Delete failed'); // Ensure that the Promise is rejected for non-ok responses
+            } else if(response.status === 50 || response.status === 52 ||  response.status === 54){
+                return response.json().then(data => {
+                    $('#error_title').text(data.title);
+                    $('#error_code').text(data.errorCode);
+                    $('#error_message').text(data.error);
+                    var table_info = '';
+                    if (data.info.length == 0) {
+                        table_info += '<tr><td></td></tr>';
+                    } else {
+                        data.info.forEach(function (module) {
+                            table_info += '<tr><td class="error-message"> ' + ' * ' + module + ' </td></tr>';
+                        });
+                        
+                    }
+                    $('#error_table').html(table_info);
+                    if(is_theoretical == 1){
+                    document.getElementById('error_button').onclick = showAddNote;
+                    } else {
+                    document.getElementById('error_button').onclick = showNote;
+                    }
+                    showError();
+                });    
+            } else {
+                $('#error_title').text('Unerwarteter Fehler');
+                $('#error_code').text('UNERWARTETER FEHLER');
+                $('#error_message').text('unerwarteter Fehler aufgetreten!');
+                if(is_theoretical == 1){
+                    document.getElementById('error_button').onclick = showAddNote;
+                } else {
+                    document.getElementById('error_button').onclick = showNote;
+                }
+                showError();
             }
         })
         .then(data => {
-            if (is_theoretical == 1) {
-                showAddNote();
-            } else {
-                showNote();
+            if(data && data.message === 'SUCCESSFULL'){
+                if (is_theoretical == 1) {
+                    showAddNote();
+                } else {
+                    showNote();
+                }
             }
-
         })
         .catch(error => {
             console.error('Error:', error);
@@ -480,19 +520,48 @@ function deleteAllRows(event,is_theoretical) {
         .then(response => {
             if (response.ok) {
                 return response.json();
+            } else if(response.status === 500){
+                return response.json().then(data => {
+                    $('#error_title').text(data.title);
+                    $('#error_code').text(data.errorCode);
+                    $('#error_message').text(data.error);
+                    var table_info = '';
+                    if (data.info.length == 0) {
+                        table_info += '<tr><td></td></tr>';
+                    } else {
+                        data.info.forEach(function (module) {
+                            table_info += '<tr><td class="error-message"> ' + ' * ' + module + ' </td></tr>';
+                        });
+                        
+                    }
+                    $('#error_table').html(table_info);
+                    if(is_theoretical == 1){
+                    document.getElementById('error_button').onclick = showAddNote;
+                    } else {
+                    document.getElementById('error_button').onclick = showNote;
+                    }
+                    showError();
+                });    
             } else {
-                // Handle the case where the server returns an error
-                alert('Fehler passiert. Bitte später versuchen!');
-                throw new Error('Delete failed'); // Ensure that the Promise is rejected for non-ok responses
+                $('#error_title').text('Unerwarteter Fehler');
+                $('#error_code').text('UNERWARTETER FEHLER');
+                $('#error_message').text('unerwarteter Fehler aufgetreten!');
+                if(is_theoretical == 1){
+                    document.getElementById('error_button').onclick = showAddNote;
+                } else {
+                    document.getElementById('error_button').onclick = showNote;
+                }
+                showError();
             }
         })
         .then(data => {
-            if (is_theoretical == 1) {
-                showAddNote();
-            } else {
-                showNote();
+            if(data && data.message === 'SUCCESSFULL'){
+                if (is_theoretical == 1) {
+                    showAddNote();
+                } else {
+                    showNote();
+                }
             }
-
         })
         .catch(error => {
             console.error('Error:', error);
@@ -566,3 +635,4 @@ function downloadPlan(event,is_theoretical){
             console.error('Error:', error);
         });*/
 }
+
