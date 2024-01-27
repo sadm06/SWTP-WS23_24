@@ -53,7 +53,7 @@
         <li class="sidebar-item">
           <a href="#" class="sidebar-link" onclick="showModulkatalog()">
             <i class="lni lni-notepad"></i>
-            <span>modulen</span>
+            <span>module</span>
           </a>
         </li>
         <li class="sidebar-item">
@@ -160,7 +160,7 @@
                       <div class="p-3 m-1">
                         <!-- TODO: this text is supposed to be filled with actual credit points -->
                         <!-- TODO: Too small, make it bigger -->
-                        <p class="mb-0" style="font-size: 60px; font-weight: 600; color: #2c2e43">{{ects}}</p>
+                        <p class="mb-0" style="font-size: 60px; font-weight: 600; color: #2c2e43">{{ects}}/180</p>
                       </div>
                     </div>
                   </div>
@@ -535,6 +535,35 @@
       </div>
     </div>
   </div>
+
+  <!-- Error -->
+  <div id="error-section" class="main p-3" style="display: none;">
+    <div class="text-center" style="margin-bottom: 24px;">
+      <h1 id="error_title" class="error-message">
+        
+      </h1>
+    </div>
+    <div id="profile-logo" style="cursor: pointer;" onclick="openProfileModal()">
+      <!-- New element for the profile logo -->
+      <i class="lni lni-user"></i>
+    </div>
+    <main class="content px-3 py-2">
+      <div class="error-container">
+        <p id="error_code" class="error-code"></p>
+        <p  id="error_message" class="error-message"></p>
+        <div class="card-body">
+          
+          <table class="table">
+            <tbody id="error_table">
+            </tbody>
+          </table>
+        </div>
+        <!-- Add dynamic content based on backend response if needed -->
+        <button id="error_button" onclick="" type="submit" class="btn btn-primary" id="returnButton">zurück</button>
+    </div>
+    </main>
+  </div>
+  
 
   <!-- jQuery import for ajax -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

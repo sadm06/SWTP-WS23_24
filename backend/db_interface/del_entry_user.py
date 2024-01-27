@@ -14,7 +14,7 @@ def delete_from_user(user_id, db_path):
             cursor.execute("DELETE FROM User WHERE user_id = ?", (user_id,))
             conn.commit()
             conn.close()
-            print(f"Eintrag mit user_id '{user_id}' wurde erfolgreich gelöscht.")
+            #print(f"Eintrag mit user_id '{user_id}' wurde erfolgreich gelöscht.")
         else:
             conn.close()
             raise ValueError(f"Eintrag mit user_id '{user_id}' existiert nicht.")

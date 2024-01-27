@@ -19,5 +19,5 @@ def get_ects_sum(module_code_entry1, module_code_entry2, db_path):
         return total_ects
 
     except sqlite3.Error as e:
-        print(f"Fehler beim Zugriff auf die SQLite-Datenbank: {e}")
+        #print(f"Fehler beim Zugriff auf die SQLite-Datenbank: {e}")
         return None

@@ -1,5 +1,6 @@
 import os
 import backend.db_interface.check_module_studyPlan as checkModuleSP
+import backend.db_interface.get_module_name_by_code as getModulName
 import backend.logic.calculation.ects_calculate as calcECTS
 import backend.logic.constants as const
 
@@ -30,7 +31,10 @@ def main_semesters_check(studyPlan_id):
 
     dic['number_of_modules'] = number_of_modules
     dic['ects_sum'] = ects_sum
-    dic['six_modules'] = six_modules_list
+    six_mod = []
+    for mod in six_modules_list:
+        six_mod.append(getModulName.retrieve_module_name([mod], db_path))
+    dic['six_modules'] = six_mod
 
     if(number_of_modules < 4 or ects_sum < 60):
         return const.MAIN_SEMESTER_CHECK_NOT_OK, dic
