@@ -1,5 +1,23 @@
 tls off
 
 http:// http://10.48.16.220 {
-    reverse_proxy localhost:8000
+    encode gzip
+    log /home/devops/studytrackr
+    reverse_proxy localhost:8000{
+        header_up Access-Control-Allow-Origin *
+        header_up Access-Control-Allow-Methods "GET, POST, OPTIONS"
+        header_up Access-Control-Allow-Headers "Content-Type"
+        transparent
+    }
+}
+
+http://studytrackr.mni.thm.de/ {
+        encode gzip
+    log /home/devops/studytrackr
+    reverse_proxy localhost:8000{
+        header_up Access-Control-Allow-Origin *
+        header_up Access-Control-Allow-Methods "GET, POST, OPTIONS"
+        header_up Access-Control-Allow-Headers "Content-Type"
+        transparent
+    }
 }
