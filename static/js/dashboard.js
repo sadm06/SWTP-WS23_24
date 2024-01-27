@@ -421,70 +421,68 @@ function editRow(event,button,is_theoretical,is_ungraded) {
 
 }
 
-async function deleteRow(event, button, is_theoretical) {
+function deleteRow(event, button, is_theoretical) {
     event.preventDefault();
     var row = button.parentNode.parentNode; 
     const formData = new FormData();
     formData.append('is_theoretical', is_theoretical); 
     formData.append('module_code', row.cells[0].innerText);
 
-    try {
-        const response = await fetch('/delete_note', {
-            method: 'POST',
-            body: formData
-        });
-
-        if (response.ok) {
-            const data = await response.json();
-
-            if (data && data.message === 'SUCCESSFULL') {
+    fetch('/delete_note', {
+        method: 'POST',
+        body: formData
+    })
+        .then(response => {
+            if (response.ok) {
+                return response.json();
+            } else if(parseInt(response.status) === 50 || parseInt(response.status) === 52 ||  parseInt(response.status) === 54){
+                console.log(response.status)
+                return response.json().then(data => {
+                    $('#error_title').text(data.title);
+                    $('#error_code').text(data.errorCode);
+                    $('#error_message').text(data.error);
+                    var table_info = '';
+                    if (data.info.length == 0) {
+                        table_info += '<tr><td></td></tr>';
+                    } else {
+                        data.info.forEach(function (module) {
+                            table_info += '<tr><td class="error-message"> ' + ' * ' + module + ' </td></tr>';
+                        });
+                        
+                    }
+                    $('#error_table').html(table_info);
+                    if(is_theoretical == 1){
+                    document.getElementById('error_button').onclick = showAddNote;
+                    } else {
+                    document.getElementById('error_button').onclick = showNote;
+                    }
+                    showError();
+                });    
+            } else {
+                console.log(response.status)
+                $('#error_title').text('Unerwarteter Fehler');
+                $('#error_code').text('UNERWARTETER FEHLER');
+                $('#error_message').text('unerwarteter Fehler aufgetreten!');
+                if(is_theoretical == 1){
+                    document.getElementById('error_button').onclick = showAddNote;
+                } else {
+                    document.getElementById('error_button').onclick = showNote;
+                }
+                showError();
+            }
+        })
+        .then(data => {
+            if(data && data.message === 'SUCCESSFULL'){
                 if (is_theoretical == 1) {
                     showAddNote();
                 } else {
                     showNote();
                 }
             }
-        } else if (parseInt(response.status) === 50 || parseInt(response.status) === 52 ||  parseInt(response.status) === 54) {
-            console.log(response.status);
-            const data = await response.json();
-            // Handle error response and display it to the user
-            $('#error_title').text(data.title);
-            $('#error_code').text(data.errorCode);
-            $('#error_message').text(data.error);
-
-            var table_info = '';
-            if (data.info.length == 0) {
-                table_info += '<tr><td></td></tr>';
-            } else {
-                data.info.forEach(function (module) {
-                    table_info += '<tr><td class="error-message"> ' + ' * ' + module + ' </td></tr>';
-                });
-            }
-            $('#error_table').html(table_info);
-
-            if (is_theoretical == 1) {
-                document.getElementById('error_button').onclick = showAddNote;
-            } else {
-                document.getElementById('error_button').onclick = showNote;
-            }
-            showError();
-        } else {
-            console.log(response.status);
-            $('#error_title').text('Unerwarteter Fehler');
-            $('#error_code').text('UNERWARTETER FEHLER');
-            $('#error_message').text('unerwarteter Fehler aufgetreten!');
-
-            if (is_theoretical == 1) {
-                document.getElementById('error_button').onclick = showAddNote;
-            } else {
-                document.getElementById('error_button').onclick = showNote;
-            }
-            showError();
-        }
-    } catch (error) {
-        // Handle any fetch or parsing errors
-        console.error('Error:', error);
-    }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
 
 }
 
