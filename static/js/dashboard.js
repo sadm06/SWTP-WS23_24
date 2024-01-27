@@ -435,7 +435,7 @@ function deleteRow(event, button, is_theoretical) {
         .then(response => {
             if (response.ok) {
                 return response.json();
-            } else if(response.status === 50 || response.status === 52 ||  response.status === 54){
+            } else if(parseInt(response.status) === 50 || parseInt(response.status) === 52 ||  parseInt(response.status) === 54){
                 console.log(response.status)
                 return response.json().then(data => {
                     $('#error_title').text(data.title);
