@@ -275,7 +275,7 @@ def addNote():
 
         if((form_data['module_name'] != 'Reflexionsgespräch') and (form_data['module_name'] == '' or form_data['note'] == '')):
             return jsonify({'error': 'Modulname oder Note darf nicht leer sein!', 'errorCode': 1, 'title': 'Eingabe-Fehler', \
-                        'info': [] }),1
+                        'info': [] }), 1
         
         if(getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))==None):
             createStPl.create_study_plan(current_user.id,int(form_data['is_theoretical']))
@@ -284,7 +284,7 @@ def addNote():
         
         if(calcECTS.calculate_ects_sum_studyPlan(studyPlan_id) >= 180):
             return jsonify({'error': '180 ECTS vorhanden! Bitte erst Module entfernen, um neues hinzufügen zu können!', 'errorCode': 0, 'title': 'ECTS-Fehler', \
-                        'info': [] }),0
+                        'info': [] }), 0
         
         module_code = getModulCode.get_module_code_by_name(form_data['module_name'], db_path)
 
@@ -294,7 +294,7 @@ def addNote():
                 grade_percentage = 0
             else:
                 return jsonify({'error': 'Falsche Noteneingabe für unbenotetes Modul! (BE-NBE)', 'errorCode': 50, 'title': 'Eingabe-Fehler', \
-                        'info': [] }),50
+                        'info': [] }), 50
         else:
             try:
                 if(isinstance(int(form_data['note']), int)):
@@ -303,10 +303,10 @@ def addNote():
                         grade_point = calc.convert_point(grade_percentage)
                     else:
                         return jsonify({'error': 'Falsche Noteneingabe für benotetes Modul! (0-100)', 'errorCode': 51, 'title': 'Eingabe-Fehler', \
-                                'info': [] }),51
+                                'info': [] }), 51
             except:
                 return jsonify({'error': 'nicht-numerische Eingabe für benotetes Modul', 'errorCode': 52, 'title': 'Eingabe-Fehler', \
-                        'info': [] }),52
+                        'info': [] }), 52
     
         if(form_data['note'].upper()=='NBE' and form_data['module_name'] != 'Reflexionsgespräch'):
             value = addModule.add_module_in_studyPlan(studyPlan_id,form_data['module_name'],grade_percentage,grade_point,0)
@@ -320,7 +320,7 @@ def addNote():
             return jsonify({'message': 'SUCCESSFULL'})
         elif(value == const.SAME_MODULE_ERROR):
             return jsonify({'error': 'Das gleiche Modul im StudyPlan vorhanden!', 'errorCode': 68, 'title': 'Modul-Fehler', \
-                    'info': [] }),68            
+                    'info': [] }), 68            
         elif(type(value) is tuple):
             if(value[0]==const.INTERNSHIP_AVAILABLE):
                 error = 'Wahlpflicht Praktikum im Studyplan vorhanden!'
@@ -348,10 +348,10 @@ def addNote():
                 title = 'Unbekannter Fehler!'                
                 info = []
             return jsonify({'error': error, 'errorCode': error_code, 'title': title, \
-                    'info': info }),error_code
+                    'info': info }), error_code
         else:
             return jsonify({'error': 'DB-Fehler! Bitte später versuchen!', 'errorCode': 500, 'title': 'Datenbank-Fehler', \
-                    'info': [] }),500
+                    'info': [] }), 500
 
 # delete note
 @app.route('/delete_note', methods=['POST'])
@@ -396,7 +396,7 @@ def delete_note():
         print(error_code)
         print(title)
         print(info)
-        return jsonify({'error': error, 'errorCode': error_code, 'title': title, 'info': info }),error_code
+        return jsonify({'error': error, 'errorCode': error_code, 'title': title, 'info': info }), error_code
 
 # delete all notes
 @app.route('/delete_all_note', methods=['POST'])
@@ -410,7 +410,7 @@ def delete_all_note():
             return jsonify({'message': 'SUCCESSFULL'})
         else:
             return jsonify({'error': 'DB-Fehler! Bitte später versuchen!', 'errorCode': 500, 'title': 'Datenbank-Fehler', \
-                    'info': [] }),500
+                    'info': [] }), 500
                 
 # update note
 @app.route('/update_note', methods=['POST'])
@@ -421,7 +421,7 @@ def update_note():
 
         if(form_data['module_update'] == ''):
             return jsonify({'error': 'Note darf nicht leer sein!', 'errorCode': 1, 'title': 'Eingabe-Fehler', \
-                    'info': [] }),1
+                    'info': [] }), 1
         
         studyPlan_id = getSPID.get_studyPlan_id(current_user.id,int(form_data['is_theoretical']))
 
@@ -431,7 +431,7 @@ def update_note():
                 grade_percentage = 0
             else:
                 return jsonify({'error': 'Falsche Noteneingabe für unbenotetes Modul! (BE-NBE)', 'errorCode': 2, 'title': 'Eingabe-Fehler', \
-                        'info': [] }),2
+                        'info': [] }), 2
         else:
             try:
                 if(isinstance(int(form_data['module_update']), int)):
@@ -440,10 +440,10 @@ def update_note():
                         grade_point = calc.convert_point(grade_percentage)
                     else:
                         return jsonify({'error': 'Falsche Noteneingabe für benotetes Modul! (0-100)', 'errorCode': 3, 'title': 'Eingabe-Fehler', \
-                                'info': [] }),3
+                                'info': [] }), 3
             except:
                 return jsonify({'error': 'nicht-numerische Eingabe für benotetes Modul', 'errorCode': 4, 'title': 'Eingabe-Fehler', \
-                        'info': [] }),4
+                        'info': [] }), 4
         
         if(int(form_data['is_ungraded'])==1):
             if((passedFlag.get_passed_flag(studyPlan_id,form_data['module_code'])==1 and form_data['module_update'].upper() == 'BE') or \
@@ -489,7 +489,7 @@ def update_note():
             error_code = 'Unbekannter Fehler!'
             title = 'Unbekannter Fehler!'                
             info = []
-        return jsonify({'error': error, 'errorCode': error_code, 'title': title, 'info': info }),error_code
+        return jsonify({'error': error, 'errorCode': error_code, 'title': title, 'info': info }), error_code
         
 # Logout route
 @app.route('/logout')
