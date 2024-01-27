@@ -1,4 +1,4 @@
-# Dieser Code ermöglicht es, die Eingabe eines Passworts für einen bestimmten Benutzer in der Datenbank zu überprüfen, 
+# Die Funktion check_user_password überprüft die Eingabe eines Passworts für einen bestimmten Benutzer in der Datenbank, 
 # indem es das Passwort hashet und mit dem in der Datenbank gespeicherten gehashten Passwort vergleicht. 
 # Es handelt sich um eine grundlegende Funktion zur Überprüfung von Passwörtern in einer SQLite-Datenbank.
 
