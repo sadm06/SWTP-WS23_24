@@ -201,11 +201,11 @@
                 <div class="mb-3">
                     <label for="usernamelogin" class="form-label">Benutzername</label>
                     <input type="usernamelogin" class="form-control" id="usernamelogin" name="usernamelogin"
-                        aria-describedby="inputUsername">
+                        aria-describedby="inputUsername" required>
                 </div>
                 <div class="mb-3">
                     <label for="passwordlogin" class="form-label">Passwort</label>
-                    <input type="password" class="form-control" id="passwordlogin" name="passwordlogin">
+                    <input type="password" class="form-control" id="passwordlogin" name="passwordlogin" required>
                 </div>
                 <button type="submit" class="btn btn-primary" onclick="submitLoginForm(event)"
                     id="logButton">Anmelden</button>
@@ -231,11 +231,11 @@
                     <!-- Register form fields go here -->
                     <div class="mb-3">
                         <label for="name" class="form-label">Name</label>
-                        <input type="text" class="form-control" id="name" name="name">
+                        <input type="text" class="form-control" id="name" name="name" required>
                     </div>
                     <div class="mb-3">
                         <label for="vorname" class="form-label">Vorname</label>
-                        <input type="text" class="form-control" id="vorname" name="vorname">
+                        <input type="text" class="form-control" id="vorname" name="vorname" required>
                     </div>
                     <div class="mb-3">
                         <label for="gender" class="form-label">Geschlecht</label>
@@ -258,18 +258,18 @@
                     <div class="mb-3">
                         <label for="username" class="form-label">Benutzername</label>
                         <input type="username" class="form-control" id="username" name="username"
-                            aria-describedby="inputUsername">
+                            aria-describedby="inputUsername" required>
                     </div>
                     <div class="mb-3">
                         <label for="email" class="form-label">E-Mail-Adresse</label>
-                        <input type="email" class="form-control" id="email" name="email" aria-describedby="inputEmail">
+                        <input type="email" class="form-control" id="email" name="email" aria-describedby="inputEmail" required>
                         <div id="emailHelp" class="form-text">wir geben Ihre E-Mail-Adresse niemals an Dritte weiter.
                         </div>
                     </div>
                     <div class="mb-3 form-control-with-icon">
                         <label for="password" class="form-label">Passwort</label>
                         <div class="d-flex align-items-center">
-                            <input type="password" class="form-control" id="password" name="password">
+                            <input type="password" class="form-control" id="password" name="password" required>
                             <i class="fa-solid fa-eye-slash position-absolute end-0"
                                 style="cursor: pointer; margin-right: 10px;"
                                 onclick="togglePasswordVisibility('password')"></i>
@@ -278,7 +278,7 @@
                     <div class="mb-3">
                         <label for="confirmPassword" class="form-label">Passwort bestätigen</label>
                         <div class="d-flex align-items-center">
-                            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword">
+                            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required>
                             <i class="fa-solid fa-eye-slash position-absolute end-0"
                                 style="cursor: pointer; margin-right: 10px;"
                                 onclick="togglePasswordVisibility('confirmPassword')"></i>
