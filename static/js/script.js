@@ -207,3 +207,24 @@ function fetchOptions(url, containerSelector) {
         }
     });
 }
+
+function submitRegistrationForm(event) {
+    var form = document.getElementById('regForm');
+    var elements = form.elements;
+
+    // Check the validity of each input field
+    var isValid = true;
+    for (var i = 0; i < elements.length; i++) {
+        if (elements[i].checkValidity() === false) {
+            isValid = false;
+            elements[i].classList.add('error');
+        } else {
+            elements[i].classList.remove('error');
+        }
+    }
+
+    // If any field is not valid, prevent form submission
+    if (!isValid) {
+        event.preventDefault();
+    }
+}
