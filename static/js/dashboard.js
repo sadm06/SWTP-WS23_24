@@ -119,6 +119,7 @@ function fetchOptions(url, containerSelector, is_theoretical) {
             console.log(data)
             var optionsSelect = $(containerSelector);
             optionsSelect.empty();
+            optionsSelect.append('<option value=""></option>')
             $.each(data.options, function (_, option) {
                 optionsSelect.append('<option value="' + option + '">' + option + '</option>');
             });
@@ -289,8 +290,10 @@ function addNote(event, is_theoretical) {
         .then(data => {
             if(data && data.message === 'SUCCESSFULL'){
                 if (is_theoretical == 1) {
+                    $('#noteT').val('');
                     showAddNote();
                 } else {
+                    $('#noteR').val('');
                     showNote();
                 }
             }
@@ -408,8 +411,10 @@ function editRow(event,button,is_theoretical,is_ungraded) {
         .then(data => {
             if(data && data.message === 'SUCCESSFULL'){
                 if (is_theoretical == 1) {
+                    $('#noteT').val('');
                     showAddNote();
                 } else {
+                    $('#noteR').val('');
                     showNote();
                 }
             }
@@ -474,8 +479,10 @@ function deleteRow(event, button, is_theoretical) {
         .then(data => {
             if(data && data.message === 'SUCCESSFULL'){
                 if (is_theoretical == 1) {
+                    $('#noteT').val('');
                     showAddNote();
                 } else {
+                    $('#noteR').val('');
                     showNote();
                 }
             }
@@ -496,7 +503,7 @@ function openProfileModal() {
             document.getElementById('profileName').placeholder = userInfo.name;
             document.getElementById('profileVorname').placeholder = userInfo.first_name;
             document.getElementById('profileCourse').placeholder = userInfo.course_of_study;
-            document.getElementById('profileGender').options[0].textContent = userInfo.gender;
+            document.getElementById('profileGender').placeholder = userInfo.gender;
         },
         error: function (error) {
             console.log('Error:', error);
@@ -559,8 +566,10 @@ function deleteAllRows(event,is_theoretical) {
         .then(data => {
             if(data && data.message === 'SUCCESSFULL'){
                 if (is_theoretical == 1) {
+                    $('#noteT').val('');
                     showAddNote();
                 } else {
+                    $('#noteR').val('');
                     showNote();
                 }
             }

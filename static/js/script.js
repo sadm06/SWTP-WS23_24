@@ -271,6 +271,7 @@ function fetchOptions(url, containerSelector) {
             console.log(data)
             var optionsSelect = $(containerSelector);
             optionsSelect.empty();
+            optionsSelect.append('<option value="" disabled selected hidden></option>');
             $.each(data.options, function (_, option) {
                 optionsSelect.append('<option value="' + option + '">' + option + '</option>');
             });
