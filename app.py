@@ -10,10 +10,8 @@ from flask_cors import CORS
 
 import backend.db_interface.get_user_id as getUserID
 import backend.db_interface.insert_StudyPlan as insertSP
-import backend.db_interface.del_entry_studyPlan_Module as deleteNote
 import backend.db_interface.del_all_entrys_studyPlan_module as deleteAllNote
 import backend.db_interface.get_StudyPlan_Module_grade_percentage as getGradePercent
-import backend.db_interface.insert_studyPlan_module as updateNote
 import backend.db_interface.get_module_code as getModulCode
 import backend.db_interface.get_module_name_by_code as getModulName
 import backend.db_interface.get_modul_ungraded_flag as getUngraded
@@ -22,6 +20,7 @@ import backend.db_interface.get_course_of_study_name as getFaculty
 import backend.logic.user.create_user_account as cac
 import backend.logic.information.course_of_study as cos
 import backend.logic.information.get_modul_names as gMN
+import backend.logic.information.get_filtered_modules as getFiltered
 import backend.logic.information.get_modul_info as gmI
 import backend.logic.information.get_user as getUser
 import backend.logic.module.get_studyPlan_id as getSPID
@@ -194,6 +193,7 @@ def list_module(containerId):
     is_theoretical = 0
     studyPlan_module = []
     module_list = gMN.get_module_names()
+    filtered_module_list = getFiltered.get_filtered_modules()
 
     if(containerId=="addnote-section" or containerId=="note-section"):
         if(containerId=="addnote-section"):
@@ -206,7 +206,7 @@ def list_module(containerId):
                 studyPlan['ects'] = calcECTS.calculate_ects_sum(studyPlan['studyPlan_id'])
         return jsonify({'options': module_list, 'studyPlan': studyPlan, 'studyPlan_module': studyPlan_module})
     elif(containerId=='modulkatalog-section'):
-        return jsonify(module_list)
+        return jsonify(filtered_module_list)
 
 # module info-box
 @app.route('/get_module_info/<moduleName>', methods=['GET'])
