@@ -1,6 +1,7 @@
 const hamBurger = document.querySelector(".toggle-btn");
 const sidebar = document.querySelector("#sidebar");
 const overlay = document.querySelector("#overlay");
+var filter = document.getElementById('filter-semester')
 
 hamBurger.addEventListener("click", function () {
     sidebar.classList.toggle("expand");
@@ -22,6 +23,11 @@ mainContent.addEventListener("click", function () {
     }
 });
 
+filter.addEventListener("click", function () {
+    var selectedFilter = filter.value;
+    showModulkatalog(selectedFilter)
+});
+
 
 
 function showHome() {
@@ -41,18 +47,52 @@ function showError() {
     document.getElementById('error-section').style.display = 'block';
 }
 
-function showModulkatalog() {
+function showModulkatalog(selectedFilter) {
 
     $(document).ready(function () {
         // Fetch product names
         $.ajax({
             url: '/dashboard/modulkatalog-section',
             type: 'GET',
-            success: function (module_list) {
+            success: function (filtered_module_list) {
                 // Generate list items dynamically
                 var listHtml = '';
-                module_list.forEach(function (moduleName) {
-                    listHtml += '<li class="col-md-2"><button id="modulButton" type="button" class="btn btn-link module-button custom-size text-truncate" data-bs-toggle="modal" data-bs-target="#moduleModal" data-module="' + moduleName + '">' + moduleName + '</button></li>';
+                filtered_module_list.forEach(function (module) {
+                    if (selectedFilter === 'all' || selectedFilter === '') {
+                        listHtml += '<li class="col-md-2"><button id="modulButton" type="button" class="btn btn-link module-button custom-size text-truncate" data-bs-toggle="modal" data-bs-target="#moduleModal" data-module="' + module.name + '">' + module.name + '</button></li>';      
+                    } else if(selectedFilter === 'semester1') {
+                        if(module.semester === 1){
+                            listHtml += '<li class="col-md-2"><button id="modulButton" type="button" class="btn btn-link module-button custom-size text-truncate" data-bs-toggle="modal" data-bs-target="#moduleModal" data-module="' + module.name + '">' + module.name + '</button></li>';
+                        }
+                    } else if(selectedFilter === 'semester2') {
+                        if(module.semester === 2){
+                            listHtml += '<li class="col-md-2"><button id="modulButton" type="button" class="btn btn-link module-button custom-size text-truncate" data-bs-toggle="modal" data-bs-target="#moduleModal" data-module="' + module.name + '">' + module.name + '</button></li>';
+                        }  
+                    } else if(selectedFilter === 'semester3') {
+                        if(module.semester === 3){
+                            listHtml += '<li class="col-md-2"><button id="modulButton" type="button" class="btn btn-link module-button custom-size text-truncate" data-bs-toggle="modal" data-bs-target="#moduleModal" data-module="' + module.name + '">' + module.name + '</button></li>';
+                        }  
+                    } else if(selectedFilter === 'hauptstudium') {
+                        if(module.semester === 45){
+                            listHtml += '<li class="col-md-2"><button id="modulButton" type="button" class="btn btn-link module-button custom-size text-truncate" data-bs-toggle="modal" data-bs-target="#moduleModal" data-module="' + module.name + '">' + module.name + '</button></li>';
+                        }  
+                    } else if(selectedFilter === 'abschluss') {
+                        if(module.semester === 0){
+                            listHtml += '<li class="col-md-2"><button id="modulButton" type="button" class="btn btn-link module-button custom-size text-truncate" data-bs-toggle="modal" data-bs-target="#moduleModal" data-module="' + module.name + '">' + module.name + '</button></li>';
+                        }  
+                    } else if(selectedFilter === 'pflichtmodule') {
+                        if(module.compulsary === 1){
+                            listHtml += '<li class="col-md-2"><button id="modulButton" type="button" class="btn btn-link module-button custom-size text-truncate" data-bs-toggle="modal" data-bs-target="#moduleModal" data-module="' + module.name + '">' + module.name + '</button></li>';
+                        }  
+                    } else if(selectedFilter === 'wahlpflichtmodule') {
+                        if(module.optional === 1){
+                            listHtml += '<li class="col-md-2"><button id="modulButton" type="button" class="btn btn-link module-button custom-size text-truncate" data-bs-toggle="modal" data-bs-target="#moduleModal" data-module="' + module.name + '">' + module.name + '</button></li>';
+                        }  
+                    } else if(selectedFilter === 'wahlpflichtpraktika') {
+                        if(module.internship === 1){
+                            listHtml += '<li class="col-md-2"><button id="modulButton" type="button" class="btn btn-link module-button custom-size text-truncate" data-bs-toggle="modal" data-bs-target="#moduleModal" data-module="' + module.name + '">' + module.name + '</button></li>';
+                        }  
+                    } 
                 });
                 $('#moduleList').html(listHtml);
 
