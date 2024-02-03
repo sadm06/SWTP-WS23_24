@@ -38,16 +38,16 @@ class User(UserMixin):
 # Returns:
 #    - bool: True if the user is active, False otherwise.
         
-@property
-def is_active(self):
-    return self._is_active
+    @property
+    def is_active(self):
+        return self._is_active
 
 # Setter for the is_active property.
 
 # Args:
 # - value (bool): New value for the is_active property.
     
-@is_active.setter
-def is_active(self, value):
-    self._is_active = value
+    @is_active.setter
+    def is_active(self, value):
+        self._is_active = value
 
