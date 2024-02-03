@@ -1,3 +1,4 @@
+# Import necessary modules
 import os
 from flask import Flask, request, render_template, url_for, redirect, jsonify, Response, make_response, session, g
 from flask_login import LoginManager, login_user, login_required, logout_user, current_user
@@ -8,6 +9,7 @@ import pdfkit, json
 from zoneinfo import ZoneInfo
 from flask_cors import CORS
 
+# ... (other imports)
 import backend.db_interface.get_user_id as getUserID
 import backend.db_interface.insert_StudyPlan as insertSP
 import backend.db_interface.del_all_entrys_studyPlan_module as deleteAllNote
@@ -41,26 +43,28 @@ from backend.logic.user.user import User
 import backend.logic.constants as const
 
 
-# actual sys-directory
+# Define database paths and directories
 basedir = os.getcwd()
-
-# DB Directory
 db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 
+# Set up Flask application
 app = Flask(__name__)
 CORS(app)
 app.config['SECRET_KEY']='my_secret_key'
 
+# Define constants
 TOKEN_EXPIRATION_TIME = 10800
 TOKEN_SECRET_KEY = 'your_token_secret_key'
 INACTIVITY_TIMEOUT = 1500
 
+# Set up Flask-Login
 login_manager = LoginManager(app)
 login_manager.login_view = '/'
 
+# Set up token serializer
 token_serializer = Serializer(TOKEN_SECRET_KEY)
 
-
+# Define the user loader function for Flask-Login
 @login_manager.user_loader
 def load_user(user_id):
     user = getUser.get_user_info(user_id, True)
@@ -70,6 +74,7 @@ def load_user(user_id):
     else:
         return None
 
+# Set up a before request handler to check user activity
 @app.before_request
 def before_request():
 
@@ -519,13 +524,14 @@ def submit():
         else:
             return jsonify({'message': 'SUCCESSFULL REGISTRATION'}) 
         
-
+# error.html
 @app.route('/error')
 def error():
     error_data = request.args.get('data', '{}')
     decoded_data = json.loads(error_data)
     return render_template('error.html', error=decoded_data)
 
+# error handler for 404
 @app.errorhandler(404)
 def page_not_found(error):
     return render_template('404.html'), 404

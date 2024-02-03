@@ -1,5 +1,4 @@
 function showLoginContainer() {
-    //getUrl('/login')
 
     document.getElementById("login-register-buttons").style.display = "none";
     document.getElementById("loginContainer").style.display = "block";
@@ -9,7 +8,6 @@ function showLoginContainer() {
 
 function showRegisterContainer() {
 
-    //getUrl('/register')
 
     fetchOptions('/register', '#studieng');
 
@@ -124,9 +122,12 @@ function checkStrength(password) {
     }
 }
 
+// Function to submit the registration form
 function submitRegistrationForm(event) {
+    // Prevent the default form submission behavior
     event.preventDefault();
 
+    // Get the form and its elements
     var form = document.getElementById('regForm');
     var elements = form.elements;
 
@@ -159,6 +160,7 @@ function submitRegistrationForm(event) {
     // All checks passed, proceed with form submission
     const formData = new FormData(form);
 
+    // Make a POST request to the server to submit the registration form
     fetch('/submit', {
         method: 'POST',
         body: formData

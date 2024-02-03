@@ -1,4 +1,5 @@
 Flask==3.0.0
+Flask-Cors==4.0.0
 Flask-DebugToolbar==0.14.1
 Flask-Login==0.6.3
 flash==1.0.3

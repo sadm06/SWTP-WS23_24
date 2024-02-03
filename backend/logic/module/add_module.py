@@ -10,6 +10,7 @@ import backend.logic.module.main_semester_check as mainSemesterCheck
 import backend.logic.module.check_requirements as cR
 import backend.logic.constants as const
 
+# Define constants and lists for bachelor work, internship, main semesters, and six modules.
 bachelor_work = 'CS3006'
 internship_list = ['CS2021', 'CS2011', 'CS2023', 'CS2015', 'CS2012', 'II1006']
 main_semesters_list = ['CS2315','CS2320','CS2327','CS2330','CS2331','CS2333','CS2334','CS2335','CS2339','CS2345','CS2348','CS2349','CS2350','CS2352',\
@@ -20,53 +21,54 @@ main_semesters_list = ['CS2315','CS2320','CS2327','CS2330','CS2331','CS2333','CS
                        
 six_modules_list = ['CS1013', 'CS1014', 'MN1007', 'CS1016', 'MN1009', 'CS1017']
 
-# actual sys-directory
+# Get the current working directory.
 basedir = os.getcwd()
 
-# DB Directory
+# Define the path to the database.
 db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 
-# TODO: für unbenotete module - add only erforderliche Info und check also/punkte 0, note leer/bestanden 1
-#       semester info
-#       
-
-# add module in studyPlan
-# get modul_code by module-name from frontend
-# check module is in StudyPlan saved / if yes return SAME_MODULE_ERROR
-# check if any required module / if yes return REQUIRED_MODULES_NOT_AVAILABLE and list of required modules
-# ungraded and passed for Ungraded_modules
-
+# Function to add a module to a study plan after various checks.
+# Output: Constants indicating success or specific error codes.
 def add_module_after_check(studyPlan_id, module_code, grade_percentage, grade_point, pass_flag, passed_ungraded):
-
+    
+    # Check for ungraded modules and adjust pass flag accordingly.
     if(getUngraded.get_ungraded_flag_by_module_code(module_code,db_path)==1 and passed_ungraded==0):
         pass_flag = 0
 
+    # If module is not ungraded and grade percentage is less than 50, set pass flag to 0.
     if(getUngraded.get_ungraded_flag_by_module_code(module_code,db_path)==0 and grade_percentage < 50):
         pass_flag = 0
 
+    # Insert the module into the study plan.
     if(addM.insert_into_studyplan_module(studyPlan_id,module_code,grade_point,grade_percentage,pass_flag,db_path) == False):
         return const.DB_INSERT_ERROR #-10
     else:
         return const.MODULE_ADD_SUCCESS #12    
 
-
+# Function to add a module to a study plan with additional checks.
+# Output: Constants indicating success or specific error codes.
 def add_module_in_studyPlan(studyPlan_id, module_name, grade_percentage, grade_point, pass_flag = 1, passed_ungraded = 1):
        
+    # Get the module code by module name.   
     module_code = gmC.get_module_code_by_name(module_name, db_path)
 
+    # Check if the module is already in the study plan.
     if(cmSP.check_entry_in_studyplan_module(studyPlan_id, module_code, db_path) == 1):
-        return const.SAME_MODULE_ERROR #-63
+        return const.SAME_MODULE_ERROR # Module already in the study plan.
     
+    # Check if the module is an internship.
     if(module_code in internship_list):
         value = internshipCheck.internship_check(studyPlan_id)
         if(value[0] == const.INTERNSHIP_AVAILABLE):
             return value
         else:
+            # Check main semesters if internship not available.
             value = mainSemesterCheck.main_semesters_check(studyPlan_id)
             if(value[0] == const.MAIN_SEMESTER_CHECK_NOT_OK):
                 return value
             else:
                 return add_module_after_check(studyPlan_id, module_code, grade_percentage, grade_point, pass_flag, passed_ungraded)
+    # Check if the module is a bachelor work.
     elif(module_code == bachelor_work):
         value = bachelorCheck.bachelor_work_requirements_check(studyPlan_id)
         if(value[0] == const.BACHELOR_WORK_NOT_APPROVED):
@@ -74,17 +76,20 @@ def add_module_in_studyPlan(studyPlan_id, module_name, grade_percentage, grade_p
         else:
             return add_module_after_check(studyPlan_id, module_code, grade_percentage, grade_point, pass_flag, passed_ungraded)
     else:
+        # Check main semesters and module requirements for other cases.
         if(module_code in main_semesters_list):
             value = mainSemesterCheck.main_semesters_check(studyPlan_id)
             if(value[0] == const.MAIN_SEMESTER_CHECK_NOT_OK):
                 return value
             else: 
+                # Check module requirements.
                 check_result = cR.check_modul_req(studyPlan_id, module_code)
             if(type(check_result) is list):
                 return const.REQUIRED_MODULES_NOT_AVAILABLE, check_result #-65
             else:
                 return add_module_after_check(studyPlan_id, module_code, grade_percentage, grade_point, pass_flag, passed_ungraded)
         else:
+            # Check module requirements for other cases.
             check_result = cR.check_modul_req(studyPlan_id, module_code)
             if(type(check_result) is list):
                 return const.REQUIRED_MODULES_NOT_AVAILABLE, check_result #-65

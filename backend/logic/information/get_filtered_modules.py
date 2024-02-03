@@ -3,12 +3,13 @@ import backend.db_interface.get_all_moduleNames_ects as gMN
 import backend.db_interface.get_module_code as getModulCode
 import backend.db_interface.get_module_name_by_code as getModulName
 
-# actual sys-directory
+# Get the current working directory.
 basedir = os.getcwd()
 
-# DB Directory
+# Define the path to the database.
 db_path = os.path.abspath(os.path.join(basedir,'backend','db','Studytrackr.db'))
 
+# Lists of module codes categorized by semesters and other criteria.
 semester_1 = ['CS1013', 'CS1014', 'CS1028', 'MN1007', 'MN1008']
 semester_2 = ['CS1016', 'CS1017', 'BA1004', 'MN1009', 'CS1024', 'SK1005']
 semester_3 = ['CS1018', 'CS1019', 'CS1020', 'CS1021', 'MN1017']
@@ -38,18 +39,30 @@ optional = ['BI1017', 'CS2345', 'MN1011', 'CS2012', 'IT2001', 'CS2375', 'SK2036'
         'CS2374', 'CS2360', 'CS2320', 'CS2330', 'CS2348', 'CS2334', 'CS2376', 'CS2381', 'II2024', 'BI1012', 'CS2365', 'II2010', \
         'II2026', 'EB2006', 'CS2369', 'CS2335', 'IT2000']
 
+# Function to filter and categorize modules based on semester, internship, compulsory, and optional status.
+# Output: List of dictionaries containing module information and categorization.
 def get_filtered_modules():
+    # Retrieve a list of all module names and ECTS from the database.
     module_list = gMN.get_module_info(db_path)
+
+    # Initialize an empty list to store module codes.
     module_codes = []
+
+    # Iterate through each module in the list and get its code.
     for module in module_list:
         module_codes.append(getModulCode.get_module_code_by_name(module[0], db_path))
-    
+
+    # Initialize an empty list to store filtered module information.
     filtered_modules_list = []
+
+    # Iterate through each module code and create a dictionary with categorization information.
     for module_code in module_codes:
         dic = {}
 
+        # Retrieve the module name based on the module code.
         dic['name'] = getModulName.retrieve_module_name([module_code], db_path)
 
+        # Categorize the module based on the semester it belongs to.
         if(module_code in semester_1):
             dic['semester'] = 1
         elif(module_code in semester_2):
@@ -61,21 +74,25 @@ def get_filtered_modules():
         else:
             dic['semester'] = 0
 
+        # Mark the module as an internship or not.
         if(module_code in internship):
             dic['internship'] = 1
         else:
             dic['internship'] = 0
         
+        # Mark the module as compulsory or not.
         if(module_code in compulsary):
             dic['compulsary'] = 1
         else:
             dic['compulsary'] = 0            
 
+        # Mark the module as optional or not.
         if(module_code in optional):
             dic['optional'] = 1
         else:
             dic['optional'] = 0
 
+        # Append the dictionary to the filtered_modules_list.
         filtered_modules_list.append(dic)
         
     return filtered_modules_list
