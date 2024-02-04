@@ -65,40 +65,40 @@ function showModulkatalog(selectedFilter) {
                 filtered_module_list.forEach(function (module) {
                     // Check the selected filter and apply appropriate conditions
                     if (selectedFilter === 'all' || selectedFilter === '') {
-                        listHtml += '<li class="col-md-2"><button id="modulButton" type="button" class="btn btn-link module-button custom-size text-truncate" data-bs-toggle="modal" data-bs-target="#moduleModal" data-module="' + module.name + '">' + module.name + '</button></li>';      
-                    } else if(selectedFilter === 'semester1') {
-                        if(module.semester === 1){
+                        listHtml += '<li class="col-md-2"><button id="modulButton" type="button" class="btn btn-link module-button custom-size text-truncate" data-bs-toggle="modal" data-bs-target="#moduleModal" data-module="' + module.name + '">' + module.name + '</button></li>';
+                    } else if (selectedFilter === 'semester1') {
+                        if (module.semester === 1) {
                             listHtml += '<li class="col-md-2"><button id="modulButton" type="button" class="btn btn-link module-button custom-size text-truncate" data-bs-toggle="modal" data-bs-target="#moduleModal" data-module="' + module.name + '">' + module.name + '</button></li>';
                         }
-                    } else if(selectedFilter === 'semester2') {
-                        if(module.semester === 2){
+                    } else if (selectedFilter === 'semester2') {
+                        if (module.semester === 2) {
                             listHtml += '<li class="col-md-2"><button id="modulButton" type="button" class="btn btn-link module-button custom-size text-truncate" data-bs-toggle="modal" data-bs-target="#moduleModal" data-module="' + module.name + '">' + module.name + '</button></li>';
-                        }  
-                    } else if(selectedFilter === 'semester3') {
-                        if(module.semester === 3){
+                        }
+                    } else if (selectedFilter === 'semester3') {
+                        if (module.semester === 3) {
                             listHtml += '<li class="col-md-2"><button id="modulButton" type="button" class="btn btn-link module-button custom-size text-truncate" data-bs-toggle="modal" data-bs-target="#moduleModal" data-module="' + module.name + '">' + module.name + '</button></li>';
-                        }  
-                    } else if(selectedFilter === 'hauptstudium') {
-                        if(module.semester === 45){
+                        }
+                    } else if (selectedFilter === 'hauptstudium') {
+                        if (module.semester === 45) {
                             listHtml += '<li class="col-md-2"><button id="modulButton" type="button" class="btn btn-link module-button custom-size text-truncate" data-bs-toggle="modal" data-bs-target="#moduleModal" data-module="' + module.name + '">' + module.name + '</button></li>';
-                        }  
-                    } else if(selectedFilter === 'abschluss') {
-                        if(module.semester === 0){
+                        }
+                    } else if (selectedFilter === 'abschluss') {
+                        if (module.semester === 0) {
                             listHtml += '<li class="col-md-2"><button id="modulButton" type="button" class="btn btn-link module-button custom-size text-truncate" data-bs-toggle="modal" data-bs-target="#moduleModal" data-module="' + module.name + '">' + module.name + '</button></li>';
-                        }  
-                    } else if(selectedFilter === 'pflichtmodule') {
-                        if(module.compulsary === 1){
+                        }
+                    } else if (selectedFilter === 'pflichtmodule') {
+                        if (module.compulsary === 1) {
                             listHtml += '<li class="col-md-2"><button id="modulButton" type="button" class="btn btn-link module-button custom-size text-truncate" data-bs-toggle="modal" data-bs-target="#moduleModal" data-module="' + module.name + '">' + module.name + '</button></li>';
-                        }  
-                    } else if(selectedFilter === 'wahlpflichtmodule') {
-                        if(module.optional === 1){
+                        }
+                    } else if (selectedFilter === 'wahlpflichtmodule') {
+                        if (module.optional === 1) {
                             listHtml += '<li class="col-md-2"><button id="modulButton" type="button" class="btn btn-link module-button custom-size text-truncate" data-bs-toggle="modal" data-bs-target="#moduleModal" data-module="' + module.name + '">' + module.name + '</button></li>';
-                        }  
-                    } else if(selectedFilter === 'wahlpflichtpraktika') {
-                        if(module.internship === 1){
+                        }
+                    } else if (selectedFilter === 'wahlpflichtpraktika') {
+                        if (module.internship === 1) {
                             listHtml += '<li class="col-md-2"><button id="modulButton" type="button" class="btn btn-link module-button custom-size text-truncate" data-bs-toggle="modal" data-bs-target="#moduleModal" data-module="' + module.name + '">' + module.name + '</button></li>';
-                        }  
-                    } 
+                        }
+                    }
                 });
                 $('#moduleList').html(listHtml);
                 // Modal event handler
@@ -184,21 +184,21 @@ function fetchOptions(url, containerSelector, is_theoretical) {
             } else {
                 // Loop through study plan modules and generate HTML for each row
                 data.studyPlan_module.forEach(function (module) {
-                    if(is_theoretical == 1){
+                    if (is_theoretical == 1) {
                         buttonID_edit = "editTH";
                         buttonID_delete = "deleteTH";
                         th_id_modulCode = "mCodeTH"
-                        td_id_gradePercent = "gPercentTH" 
+                        td_id_gradePercent = "gPercentTH"
                     } else {
                         buttonID_edit = "editR";
                         buttonID_delete = "deleteR";
                         th_id_modulCode = "mCodeR"
-                        td_id_gradePercent = "gPercentR" 
+                        td_id_gradePercent = "gPercentR"
                     }
                     table_info += '<tr><th scope="row" id="' + th_id_modulCode + '" value="' + module.modul_code + '"> ' + module.modul_code + ' </th> \
                     <td> '+ module.modul_name + ' </td> \
                     <td> '+ module.grade_point + ' </td> \
-                    <td id="' + td_id_gradePercent + '" value="' + module.grade_percentage + '"> '+ module.grade_percentage + '</td> \
+                    <td id="' + td_id_gradePercent + '" value="' + module.grade_percentage + '"> ' + module.grade_percentage + '</td> \
                     <td> ' + module.passed + ' </td> \
                     <td> ' + module.ects + ' </td> \
                     <td><button id="' + buttonID_edit + '" type="submit" class="btn btn-sm btn-primary" onclick="editRow(event,this,' + is_theoretical + ',' + module.is_ungraded + ' )"><i class="lni lni-pencil"></i></button> \
@@ -206,25 +206,25 @@ function fetchOptions(url, containerSelector, is_theoretical) {
                     </td></tr>';
                 });
                 // Display 'Delete All' button if there's more than one study plan module
-                if(data.studyPlan_module.length > 1){
+                if (data.studyPlan_module.length > 1) {
                     buttonDelAll += '<div id="deleteAll" class="col-auto"> \
                     <button class="btn btn-danger" onclick="deleteAllRows(event,' + is_theoretical + ')" >Alle Einträge löschen</button> \
                     </div>';
                 }
-             
+
                 // Display PDF download button
                 buttonPDF += '<h5>als pdf herunterladen</h5> \
                 <button type="submit" class="btn btn-success mx-auto" onclick="downloadPlan(event,' + is_theoretical + ')" id="downloadButton" style="height: 2.5rem;"> \
-                <i class="lni lni-download button-icon"></i></button>'; 
+                <i class="lni lni-download button-icon"></i></button>';
             }
             // Update HTML elements with the generated content
-            if (is_theoretical==1) {
+            if (is_theoretical == 1) {
                 $('#noten_th').html(table_info);
                 $('#pdfTH').html(buttonPDF);
                 $('#deleteAllTH').html(buttonDelAll);
                 $('#averagePoint_th').text(data.studyPlan.average_point);
                 $('#averagePercent_th').text(data.studyPlan.average_percentage);
-                $('#ects_th').text(data.studyPlan.ects);               
+                $('#ects_th').text(data.studyPlan.ects);
             } else {
                 $('#noten_R').html(table_info);
                 $('#pdfR').html(buttonPDF);
@@ -309,9 +309,9 @@ function addNote(event, is_theoretical) {
         //.then(response => response.json())
         .then(response => {
             if (response.ok) {
-            // If the response is okay, parse the JSON data
+                // If the response is okay, parse the JSON data
                 return response.json();
-            } else if (response.status === 1 || response.status === 0 ||  response.status === 50 ||  response.status === 51 ||  response.status === 52 ||  response.status === 68 ||  response.status === 60 ||  response.status === 57 ||  response.status === 59 ||  response.status === 71 ||  response.status === 500) {
+            } else if (response.status === 1 || response.status === 0 || response.status === 50 || response.status === 51 || response.status === 52 || response.status === 68 || response.status === 60 || response.status === 57 || response.status === 59 || response.status === 71 || response.status === 500) {
                 // If there is a specific error status code, handle it accordingly
                 return response.json().then(data => {
                     // Update error modal with error details
@@ -326,24 +326,24 @@ function addNote(event, is_theoretical) {
                         data.info.forEach(function (module) {
                             table_info += '<tr><td class="error-message"> ' + ' * ' + module + ' </td></tr>';
                         });
-                        
+
                     }
                     $('#error_table').html(table_info);
-                    if(is_theoretical == 1){
-                    document.getElementById('error_button').onclick = showAddNote;
+                    if (is_theoretical == 1) {
+                        document.getElementById('error_button').onclick = showAddNote;
                     } else {
-                    document.getElementById('error_button').onclick = showNote;
+                        document.getElementById('error_button').onclick = showNote;
                     }
                     // Show the error modal
                     showError();
-                });                
+                });
             } else {
                 // Handle unexpected errors
                 $('#error_title').text('Unerwarteter Fehler');
                 $('#error_code').text('UNERWARTETER FEHLER');
                 $('#error_message').text('unerwarteter Fehler aufgetreten!');
                 // Set the appropriate button action based on whether it's a theoretical or practical module
-                if(is_theoretical == 1){
+                if (is_theoretical == 1) {
                     document.getElementById('error_button').onclick = showAddNote;
                 } else {
                     document.getElementById('error_button').onclick = showNote;
@@ -354,7 +354,7 @@ function addNote(event, is_theoretical) {
         })
         .then(data => {
             // If the data contains a success message, clear the note input and update the UI accordingly
-            if(data && data.message === 'SUCCESSFULL'){
+            if (data && data.message === 'SUCCESSFULL') {
                 if (is_theoretical == 1) {
                     $('#noteT').val('');
                     showAddNote();
@@ -371,7 +371,7 @@ function addNote(event, is_theoretical) {
 }
 
 // Function to edit a row in the table (update module grade) based on user input
-function editRow(event,button,is_theoretical,is_ungraded) {
+function editRow(event, button, is_theoretical, is_ungraded) {
     // Prevent the default form submission behavior
     event.preventDefault();
     // Get the parent row and its cells
@@ -379,7 +379,7 @@ function editRow(event,button,is_theoretical,is_ungraded) {
     var cells = row.cells;
     // Prompt the user to input a new grade
     var update;
-    if(is_ungraded==1){
+    if (is_ungraded == 1) {
         // For ungraded modules, prompt for the new grade in the 5th cell
         update = prompt("Gib die neue Note ein:", cells[4].innerText);
     } else {
@@ -388,12 +388,12 @@ function editRow(event,button,is_theoretical,is_ungraded) {
     }
     // Update the cell with the new grade if the user provides input
     if (update !== null) {
-        if(is_ungraded==1) {
+        if (is_ungraded == 1) {
             cells[4].innerText = update;
         } else {
             cells[3].innerText = update;
         }
-        
+
     }
     // Create a FormData object to handle form data
     const formData = new FormData();
@@ -418,7 +418,7 @@ function editRow(event,button,is_theoretical,is_ungraded) {
             // Handle different response scenarios
             if (response.ok) {
                 return response.json();
-            } else if(response.status === 1 || response.status === 2 ||  response.status === 3 ||  response.status === 4 ||  response.status === 50 ||  response.status === 52 ||  response.status === 54){
+            } else if (response.status === 1 || response.status === 2 || response.status === 3 || response.status === 4 || response.status === 50 || response.status === 52 || response.status === 54) {
                 // If there is a specific error status code, handle it accordingly
                 return response.json().then(data => {
                     // Update error modal with error details
@@ -433,19 +433,19 @@ function editRow(event,button,is_theoretical,is_ungraded) {
                         data.info.forEach(function (module) {
                             table_info += '<tr><td class="error-message"> ' + ' * ' + module + ' </td></tr>';
                         });
-                        
+
                     }
                     $('#error_table').html(table_info);
 
                     // Set the appropriate button action based on whether it's a theoretical or practical module
-                    if(is_theoretical == 1){
-                    document.getElementById('error_button').onclick = showAddNote;
+                    if (is_theoretical == 1) {
+                        document.getElementById('error_button').onclick = showAddNote;
                     } else {
-                    document.getElementById('error_button').onclick = showNote;
+                        document.getElementById('error_button').onclick = showNote;
                     }
                     // Show the error modal
                     showError();
-                });    
+                });
             } else {
                 // Handle unexpected errors
                 $('#error_title').text('Unerwarteter Fehler');
@@ -453,7 +453,7 @@ function editRow(event,button,is_theoretical,is_ungraded) {
                 $('#error_message').text('unerwarteter Fehler aufgetreten!');
 
                 // Set the appropriate button action based on whether it's a theoretical or practical module
-                if(is_theoretical == 1){
+                if (is_theoretical == 1) {
                     document.getElementById('error_button').onclick = showAddNote;
                 } else {
                     document.getElementById('error_button').onclick = showNote;
@@ -464,7 +464,7 @@ function editRow(event,button,is_theoretical,is_ungraded) {
         })
         .then(data => {
             // If the data contains a success message, clear the note input and update the UI accordingly
-            if(data && data.message === 'SUCCESSFULL'){
+            if (data && data.message === 'SUCCESSFULL') {
                 if (is_theoretical == 1) {
                     $('#noteT').val('');
                     showAddNote();
@@ -491,7 +491,7 @@ function deleteRow(event, button, is_theoretical) {
     var row = button.parentNode.parentNode;
     // Create a FormData object to handle form data 
     const formData = new FormData();
-    formData.append('is_theoretical', is_theoretical); 
+    formData.append('is_theoretical', is_theoretical);
     formData.append('module_code', row.cells[0].innerText);
 
     // Make a POST request to the server to delete the module
@@ -503,7 +503,7 @@ function deleteRow(event, button, is_theoretical) {
             // Handle different response scenarios
             if (response.ok) {
                 return response.json();
-            } else if(response.status === 50 || response.status === 52 ||  response.status === 54){
+            } else if (response.status === 50 || response.status === 52 || response.status === 54) {
                 // If there is a specific error status code, handle it accordingly
                 return response.json().then(data => {
                     // Update error modal with error details
@@ -518,25 +518,25 @@ function deleteRow(event, button, is_theoretical) {
                         data.info.forEach(function (module) {
                             table_info += '<tr><td class="error-message"> ' + ' * ' + module + ' </td></tr>';
                         });
-                        
+
                     }
                     $('#error_table').html(table_info);
                     // Set the appropriate button action based on whether it's a theoretical or practical module
-                    if(is_theoretical == 1){
-                    document.getElementById('error_button').onclick = showAddNote;
+                    if (is_theoretical == 1) {
+                        document.getElementById('error_button').onclick = showAddNote;
                     } else {
-                    document.getElementById('error_button').onclick = showNote;
+                        document.getElementById('error_button').onclick = showNote;
                     }
                     // Show the error modal
                     showError();
-                });    
+                });
             } else {
                 // Handle unexpected errors
                 $('#error_title').text('Unerwarteter Fehler');
                 $('#error_code').text('UNERWARTETER FEHLER');
                 $('#error_message').text('unerwarteter Fehler aufgetreten!');
                 // Set the appropriate button action based on whether it's a theoretical or practical module
-                if(is_theoretical == 1){
+                if (is_theoretical == 1) {
                     document.getElementById('error_button').onclick = showAddNote;
                 } else {
                     document.getElementById('error_button').onclick = showNote;
@@ -547,7 +547,7 @@ function deleteRow(event, button, is_theoretical) {
         })
         .then(data => {
             // If the data contains a success message, clear the note input and update the UI accordingly
-            if(data && data.message === 'SUCCESSFULL'){
+            if (data && data.message === 'SUCCESSFULL') {
                 if (is_theoretical == 1) {
                     $('#noteT').val('');
                     showAddNote();
@@ -589,7 +589,7 @@ function closeProfileModal() {
 }
 
 // Function to delete all rows (remove all modules) from the table
-function deleteAllRows(event,is_theoretical) {
+function deleteAllRows(event, is_theoretical) {
     // Prevent the default form submission behavior
     event.preventDefault();
 
@@ -606,7 +606,7 @@ function deleteAllRows(event,is_theoretical) {
             // Handle different response scenarios
             if (response.ok) {
                 return response.json();
-            } else if(response.status === 500){
+            } else if (response.status === 500) {
                 // If there is a specific error status code, handle it accordingly
                 return response.json().then(data => {
                     // Update error modal with error details
@@ -621,25 +621,25 @@ function deleteAllRows(event,is_theoretical) {
                         data.info.forEach(function (module) {
                             table_info += '<tr><td class="error-message"> ' + ' * ' + module + ' </td></tr>';
                         });
-                        
+
                     }
                     $('#error_table').html(table_info);
                     // Set the appropriate button action based on whether it's a theoretical or practical module
-                    if(is_theoretical == 1){
-                    document.getElementById('error_button').onclick = showAddNote;
+                    if (is_theoretical == 1) {
+                        document.getElementById('error_button').onclick = showAddNote;
                     } else {
-                    document.getElementById('error_button').onclick = showNote;
+                        document.getElementById('error_button').onclick = showNote;
                     }
                     // Show the error modal
                     showError();
-                });    
+                });
             } else {
                 // Handle unexpected errors
                 $('#error_title').text('Unerwarteter Fehler');
                 $('#error_code').text('UNERWARTETER FEHLER');
                 $('#error_message').text('unerwarteter Fehler aufgetreten!');
                 // Set the appropriate button action based on whether it's a theoretical or practical module
-                if(is_theoretical == 1){
+                if (is_theoretical == 1) {
                     document.getElementById('error_button').onclick = showAddNote;
                 } else {
                     document.getElementById('error_button').onclick = showNote;
@@ -650,7 +650,7 @@ function deleteAllRows(event,is_theoretical) {
         })
         .then(data => {
             // If the data contains a success message, clear the note input and update the UI accordingly
-            if(data && data.message === 'SUCCESSFULL'){
+            if (data && data.message === 'SUCCESSFULL') {
                 if (is_theoretical == 1) {
                     $('#noteT').val('');
                     showAddNote();
@@ -668,7 +668,7 @@ function deleteAllRows(event,is_theoretical) {
 }
 
 // Function to download a study plan as a PDF
-function downloadPlan(event,is_theoretical){
+function downloadPlan(event, is_theoretical) {
     // Prevent the default form submission behavior
     event.preventDefault();
     // Create a FormData object to handle form data
@@ -681,24 +681,24 @@ function downloadPlan(event,is_theoretical){
         body: formData
     })
 
-    .then(response => {
-        // Check if the response status is OK (200-299)
-        if (!response.ok) {
-            throw new Error(`HTTP error! Status: ${response.status}`);
-        }
-        // Extract the response as a blob (binary large object)
-        return response.blob();
-    })
-    .then(blob => {
-        // Create a URL for the blob to be opened in a new tab or window
-        const pdfUrl = URL.createObjectURL(blob);
+        .then(response => {
+            // Check if the response status is OK (200-299)
+            if (!response.ok) {
+                throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+            // Extract the response as a blob (binary large object)
+            return response.blob();
+        })
+        .then(blob => {
+            // Create a URL for the blob to be opened in a new tab or window
+            const pdfUrl = URL.createObjectURL(blob);
 
-        // Open the PDF in a new tab or window
-        window.open(pdfUrl, '_blank');
-    })
-    .catch(error => {
-        // Log an error message to the console if there's an issue with the fetch operation
-        console.error('Fetch error:', error);
-    });
+            // Open the PDF in a new tab or window
+            window.open(pdfUrl, '_blank');
+        })
+        .catch(error => {
+            // Log an error message to the console if there's an issue with the fetch operation
+            console.error('Fetch error:', error);
+        });
 }
 

@@ -212,12 +212,21 @@
       <main class="content px-3 py-2">
         <div class="container-fluid">
           <div class="search-bar">
-            <input type="text" id="searchInput" placeholder="Suche ein Modul..." oninput="searchModules()"
-              style="margin-bottom: 10px; width: 300px; height: 30px;">
-             
+            <div style="position: relative;">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16"
+                style="position: absolute; top: 50%; left: 30px; transform: translateY(-50%); fill: #888;">
+                <path d="M0 0h24v24H0V0z" fill="none" />
+                <path
+                  d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 0 0 1.48-5.34c-.47-3.53-3.42-6.42-6.97-6.92a7.001 7.001 0 0 0-8.45 8.45c.5 3.55 3.39 6.5 6.92 6.97a7.001 7.001 0 0 0 5.34-1.48l.27.28v.79l4.25 4.25a1 1 0 0 0 1.41-1.41L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+              </svg>
+              <input type="text" id="searchInput" placeholder="" oninput="searchModules()"
+                style="padding-left: 30px; width: 300px; height: 30px; background-color: #AACFDB; border: 0px; border-radius: 5px;" />
+            </div>
+
           </div>
-          
-          <select id="filter-semester" class="form-control" name="semesterwahl" style="margin-left:25px; margin-bottom: 10px; width: 150px; height: 35px;">
+
+          <select id="filter-semester" class="form-control" name="semesterwahl"
+            style="margin-left:25px; margin-bottom: 10px; width: 200px; height: 35px;">
             <option value="" disabled selected hidden>Filter</option>
             <option value="all">Alle Modulgruppen</option>
             <option value="semester1">1. Semester</option>
@@ -226,9 +235,9 @@
             <option value="hauptstudium">Hauptstudium (4. & 5. Semester)</option>
             <option value="abschluss">Abschlusss-Semester</option>
             <option value="pflichtmodule">Pflichtmodule</option>
-            <option value="wahlpflichtmodule">Wahlpflichtmodule</option> 
-            <option value="wahlpflichtpraktika">Wahlpflichtpraktika</option>      
-          </select> 
+            <option value="wahlpflichtmodule">Wahlpflichtmodule</option>
+            <option value="wahlpflichtpraktika">Wahlpflichtpraktika</option>
+          </select>
 
           <div id="module-container" class="scrollable-container text-light rounded-3">
             <ul id="moduleList" class="list-unstyled row">

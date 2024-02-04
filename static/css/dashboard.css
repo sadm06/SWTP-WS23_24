@@ -196,25 +196,34 @@ a.sidebar-link:hover {
     margin-top: 24px;
 }
 
-#modulkatalog-section {
+#moduleList {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 0;
 }
 
 #module-container {
     margin-bottom: 24px;
     margin-left: 24px;
     margin-top: 24px;
-    max-height: 500px;
-    overflow-y: auto;
+    max-height: 60vh;
     border: 1px solid #ccc;
     padding: 10px;
     background-color: #618BB2;
+    overflow-y: auto;
 }
 
 #module-container .btn {
+    flex: 0 0 calc(25% - 10px);
     background-color: #AACFDB;
     color: #2b2c44;
+    box-sizing: border-box;
+}
+
+#module-container .btn:hover {
+    background-color: #2b2c44;
+    color: #AACFDB;
 }
 
 #modulButton {
@@ -290,45 +299,50 @@ a.sidebar-link:hover {
 
 .error-container {
     text-align: center;
-  }
+}
 
-  .error-code {
+.error-code {
     font-size: 8em;
     font-weight: bold;
     margin: 0;
-  }
+}
 
-  .error-message {
+.error-message {
     font-size: 1.5em;
     margin-top: 10px;
-  }
+}
 
-  #returnButton {
+#returnButton {
     font-family: 'Fredoka', sans-serif;
     font-weight: 400;
     background-color: #618BB2;
     color: #f7f4ee;
     border: 0px;
-  }
+}
 
-  #returnButton:hover {
+#returnButton:hover {
     background-color: #4b6e95;
     color: #ffffff;
-  } 
+}
 
 /* css for progress bar */
 @keyframes progress {
-    0% { --percentage: 0; }
-    100% { --percentage: var(--value); }
-  }
-  
-  @property --percentage {
+    0% {
+        --percentage: 0;
+    }
+
+    100% {
+        --percentage: var(--value);
+    }
+}
+
+@property --percentage {
     syntax: '<number>';
     inherits: true;
     initial-value: 0;
-  }
-  
-  [role="progressbar"] {
+}
+
+[role="progressbar"] {
     --percentage: var(--value);
     --primary: #369;
     --secondary: #adf;
@@ -342,9 +356,9 @@ a.sidebar-link:hover {
     display: flex;
     align-items: flex-end;
     justify-content: center;
-  }
-  
-  [role="progressbar"]::before {
+}
+
+[role="progressbar"]::before {
     content: "";
     position: absolute;
     top: 0;
@@ -356,12 +370,12 @@ a.sidebar-link:hover {
     mask-mode: alpha;
     -webkit-mask: radial-gradient(at 50% 100%, #0000 55%, #000 55.5%);
     -webkit-mask-mode: alpha;
-  }
-  
-  [role="progressbar"]::after {
+}
+
+[role="progressbar"]::after {
     counter-reset: percentage var(--value);
     content: counter(percentage) '%';
     font-family: Fredoka, sans-serif;
     font-size: calc(var(--size) / 5);
     color: var(--primary);
-  }
+}
