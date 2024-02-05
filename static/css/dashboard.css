@@ -196,13 +196,6 @@ a.sidebar-link:hover {
     margin-top: 24px;
 }
 
-#moduleList {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    padding: 0;
-}
-
 #module-container {
     margin-bottom: 24px;
     margin-left: 24px;
@@ -212,13 +205,19 @@ a.sidebar-link:hover {
     padding: 10px;
     background-color: #618BB2;
     overflow-y: auto;
+
+}
+
+#moduleList {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
 }
 
 #module-container .btn {
-    flex: 0 0 calc(25% - 10px);
     background-color: #AACFDB;
     color: #2b2c44;
-    box-sizing: border-box;
 }
 
 #module-container .btn:hover {
@@ -233,8 +232,13 @@ a.sidebar-link:hover {
 }
 
 .custom-size {
-    width: 200px;
+    width: 90%;
     height: 40px;
+
+    @media (max-width: 426px) {
+        width: 100px;
+        /* Adjust the width for smaller screens as needed */
+    }
 }
 
 #addButton {
@@ -376,6 +380,6 @@ a.sidebar-link:hover {
     counter-reset: percentage var(--value);
     content: counter(percentage) '%';
     font-family: Fredoka, sans-serif;
-    font-size: calc(var(--size) / 5);
+    font-size: 200%;
     color: var(--primary);
 }
