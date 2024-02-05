@@ -123,27 +123,27 @@
                   </h5>
                 </div>
                 <div class="card-body p-0 d-flex flex-fill">
-                    <div class="col-6">
-                      <div class="p-3 m-1">
-                        <div class="table-responsive">
-                          <table class="table">
-                            <thead>
-                              <tr>
-                                <th scope="col">Note</th>
-                                <th scope="col">%Punkte</th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              <tr>
-                                <td>{{mean_point}}</td>
-                                <!-- TODO: this text is supposed to be filled with actual Notendurchschnitt -->
-                                <td>{{mean_percent}}</td>
-                                <!-- TODO: this text is supposed to be filled with actual Notendurchschnitt -->
-                              </tr>
-                            </tbody>
-                          </table>
-                        </div>
+                  <div class="col-6">
+                    <div class="p-3 m-1">
+                      <div class="table-responsive">
+                        <table class="table">
+                          <thead>
+                            <tr>
+                              <th scope="col">Note</th>
+                              <th scope="col">%Punkte</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>{{mean_point}}</td>
+                              <!-- TODO: this text is supposed to be filled with actual Notendurchschnitt -->
+                              <td>{{mean_percent}}</td>
+                              <!-- TODO: this text is supposed to be filled with actual Notendurchschnitt -->
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -161,14 +161,14 @@
                     #ects {
                       font-size: 2rem;
                     }
-                  
+
                     /* Adjust font size for smaller screens */
                     @media (max-width: 768px) {
                       #ects {
                         font-size: 1.5rem;
                       }
                     }
-                  
+
                     /* Adjust font size for even smaller screens */
                     @media (max-width: 576px) {
                       #ects {
@@ -299,7 +299,12 @@
       <div class="text-center" style="margin-bottom: 24px;">
         <h1>
           studyplan erstellen
+          <!-- Question mark icon with popover -->
+          <h5><!-- Question mark icon with popover -->
+            <i class="lni lni-question-circle" data-bs-toggle="popover" data-bs-trigger="hover" data-bs-placement="left"
+              data-bs-content="Dies ist ein theoretischer Plan. Etwaige Änderungen dieses Plans haben keine Auswirkungen auf die tatsächliche Leistungsübersicht."></i></h5>
         </h1>
+        
       </div>
       <div id="profile-logo" style="cursor: pointer;" onclick="openProfileModal()">
         <!-- New element for the profile logo -->
