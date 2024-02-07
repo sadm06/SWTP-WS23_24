@@ -1,6 +1,5 @@
 function showLoginContainer() {
-    //getUrl('/login')
-    
+
     document.getElementById("login-register-buttons").style.display = "none";
     document.getElementById("loginContainer").style.display = "block";
     document.getElementById("successRegisterContainer").style.display = "none";
@@ -9,7 +8,6 @@ function showLoginContainer() {
 
 function showRegisterContainer() {
 
-    //getUrl('/register')
 
     fetchOptions('/register', '#studieng');
 
@@ -45,95 +43,164 @@ function togglePasswordVisibility(inputId) {
     }
 }
 
+let state = false;
+let password = document.getElementById("password");
+let passwordStrength = document.getElementById("password-strength");
+let lowUpperCase = document.querySelector(".low-upper-case i");
+let number = document.querySelector(".one-number i");
+let specialChar = document.querySelector(".one-special-char i");
+let eightChar = document.querySelector(".eight-character i");
+
+password.addEventListener("keyup", function () {
+    let pass = document.getElementById("password").value;
+    checkStrength(pass);
+});
+
+function checkStrength(password) {
+    let strength = 0;
+
+    //If password contains both lower and uppercase characters
+    if (password.match(/([a-z].*[A-Z])|([A-Z].*[a-z])/)) {
+        strength += 1;
+        lowUpperCase.classList.remove('fa-circle');
+        lowUpperCase.classList.add('fa-check');
+    } else {
+        lowUpperCase.classList.add('fa-circle');
+        lowUpperCase.classList.remove('fa-check');
+    }
+    //If it has numbers and characters
+    if (password.match(/([0-9])/)) {
+        strength += 1;
+        number.classList.remove('fa-circle');
+        number.classList.add('fa-check');
+    } else {
+        number.classList.add('fa-circle');
+        number.classList.remove('fa-check');
+    }
+    //If it has one special character
+    if (password.match(/([!,%,&,@,#,$,^,*,?,_,~])/)) {
+        strength += 1;
+        specialChar.classList.remove('fa-circle');
+        specialChar.classList.add('fa-check');
+    } else {
+        specialChar.classList.add('fa-circle');
+        specialChar.classList.remove('fa-check');
+    }
+    //If password is greater than 7
+    if (password.length > 7) {
+        strength += 1;
+        eightChar.classList.remove('fa-circle');
+        eightChar.classList.add('fa-check');
+    } else {
+        eightChar.classList.add('fa-circle');
+        eightChar.classList.remove('fa-check');
+    }
+
+    // If value is less than 2
+    if (strength < 2) {
+        passwordStrength.classList.remove('progress-bar-warning');
+        passwordStrength.classList.remove('progress-bar-success');
+        passwordStrength.classList.add('progress-bar-danger');
+        passwordStrength.style = 'width: 10%';
+    } else if (strength == 3) {
+        passwordStrength.classList.remove('progress-bar-success');
+        passwordStrength.classList.remove('progress-bar-danger');
+        passwordStrength.classList.add('progress-bar-warning');
+        passwordStrength.style = 'width: 60%';
+    } else if (strength == 4) {
+        passwordStrength.classList.remove('progress-bar-warning');
+        passwordStrength.classList.remove('progress-bar-danger');
+        passwordStrength.classList.add('progress-bar-success');
+        passwordStrength.style = 'width: 100%';
+        document.getElementById('passwordError').innerHTML = '';
+
+    }
+
+    if (strength < 4) {
+        document.getElementById('passwordError').innerHTML = 'Passwort ist zu schwach. Bitte stärkeres Passwort verwenden.';
+        return;
+    }
+}
+
+// Function to submit the registration form
 function submitRegistrationForm(event) {
+    // Prevent the default form submission behavior
     event.preventDefault();
 
-    /* TODO: Check for name, vorname, and others too */
-    var name = document.getElementById('name').value;
-    var vorname = document.getElementById('vorname').value;
-    var gender = document.getElementById('gender').value;
-    var studieng = document.getElementById('studieng').value;
+    // Get the form and its elements
+    var form = document.getElementById('regForm');
+    var elements = form.elements;
 
-    var username = document.getElementById('username').value;
-    var email = document.getElementById('email').value;
+    // Check the validity of each input field
+    var isValid = true;
+    for (var i = 0; i < elements.length; i++) {
+        if (elements[i].checkValidity() === false) {
+            isValid = false;
+            elements[i].classList.add('error');
+        } else {
+            elements[i].classList.remove('error');
+        }
+    }
+
+    // If any field is not valid, prevent form submission
+    if (!isValid) {
+        return;
+    }
+
+    // Continue with password-specific checks and form submission
     var password = document.getElementById('password').value;
     var confirmPassword = document.getElementById('confirmPassword').value;
 
-    // Check if any input is blank
-    if (name === '' || vorname === '' || gender === '' || studieng === '' || username === '' || email === '' || password === '' || confirmPassword === '') {
-        alert('Bitte füllen Sie vor dem Absenden alle Felder aus.');
-    }
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        alert('E-Mail-Adresse ist ungultig.');
-    }
     // Check if passwords match
-    else if (password !== confirmPassword) {
-        alert('Passwörter stimmen nicht überein.');
+    if (password !== confirmPassword) {
+        document.getElementById('passwordNotSame').innerHTML = 'Passwörter stimmen nicht überein.';
+        return;
     }
-    // Check if password meets requirements
-    else if (password.length < 8) {
-        alert('Passwort muss mindestens 8 Zeichen lang sein');
-    }
-    else if (!/[A-Z]/.test(password)) {
-        alert('Passwort muss mindestens einen Großbuchstaben enthalten');
-    }
-    else if (!/\d/.test(password)) {
-        alert('Passwort muss mindestens eine Zahl enthalten');
-    }
-    else if (!/[!@#$%^&*()_+{}\[\]:;<>,.?~\\/-]/.test(password)) {
-        alert('Passwort muss mindestens ein Symbol enthalten');
-    }
-    else if (password.length > 200) {
-        alert('Passwort darf die maximale Länge von 200 Zeichen nicht überschreitet');
-    }
-    // All checks passed
 
-    else {
-        const form = document.getElementById('regForm');
-        const formData = new FormData(form);
+    // All checks passed, proceed with form submission
+    const formData = new FormData(form);
 
-        fetch('/submit', {
-            method: 'POST',
-            body: formData
-        })
-            .then(response => {
-                if (response.ok) {
+    // Make a POST request to the server to submit the registration form
+    fetch('/submit', {
+        method: 'POST',
+        body: formData
+    })
+        .then(response => {
+            if (response.ok) {
                 // Extract and use the token from the response
-                    return response.json();
-                } else if (response.status === 409 || response.status === 500) {
-                    return response.json().then(data => {
-                        const encodedData = encodeURIComponent(JSON.stringify({
-                            message: data.error,
-                            errorCode: data.errorCode,
-                            errorTitle: data.title,
-                            routing: '/'  // Example routing, modify as needed
-                        }));
-                        window.location.href = '/error?data=' + encodedData;
-                    });
-                } else {
-                    const defaultError = {
-                        message: 'unerwarteter Fehler aufgetreten!',
-                        errorCode: 'UNERWARTETER FEHLER',
-                        errorTitle: 'Unerwarteter Fehler',
+                return response.json();
+            } else if (response.status === 409 || response.status === 500) {
+                return response.json().then(data => {
+                    const encodedData = encodeURIComponent(JSON.stringify({
+                        message: data.error,
+                        errorCode: data.errorCode,
+                        errorTitle: data.title,
                         routing: '/'  // Example routing, modify as needed
-                    };
-                    const encodedData = encodeURIComponent(JSON.stringify(defaultError));
-                    window.location.href = '/error?message=' + encodedData;
-                }
-            })
-            .then(data => {
-                console.log(data);
-                if(data && data.message === 'SUCCESSFULL REGISTRATION'){
-                    showSuccessRegisterContainer();
-                }
-                
-            })
-            .catch(error => {
-                console.error('Error:', error);
-            });
-
-    }
+                    }));
+                    window.location.href = '/error?data=' + encodedData;
+                });
+            } else {
+                const defaultError = {
+                    message: 'unerwarteter Fehler aufgetreten!',
+                    errorCode: 'UNERWARTETER FEHLER',
+                    errorTitle: 'Unerwarteter Fehler',
+                    routing: '/'  // Example routing, modify as needed
+                };
+                const encodedData = encodeURIComponent(JSON.stringify(defaultError));
+                window.location.href = '/error?message=' + encodedData;
+            }
+        })
+        .then(data => {
+            console.log(data);
+            if (data && data.message === 'SUCCESSFULL REGISTRATION') {
+                showSuccessRegisterContainer();
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
 }
+
 
 function submitLoginForm(event) {
     event.preventDefault();
@@ -147,31 +214,31 @@ function submitLoginForm(event) {
     })
         .then(response => {
             if (response.ok) {
-            // Extract and use the token from the response
-            return response.json();
+                // Extract and use the token from the response
+                return response.json();
             } else if (response.status === 401) {
                 return response.json().then(data => {
-                const encodedData = encodeURIComponent(JSON.stringify({
-                    message: data.error,
-                    errorCode: data.errorCode,
-                    errorTitle: data.title,
-                    routing: '/'  // Example routing, modify as needed
-                }));
-                window.location.href = '/error?data=' + encodedData;
-            });
+                    const encodedData = encodeURIComponent(JSON.stringify({
+                        message: data.error,
+                        errorCode: data.errorCode,
+                        errorTitle: data.title,
+                        routing: '/'  // Example routing, modify as needed
+                    }));
+                    window.location.href = '/error?data=' + encodedData;
+                });
             } else {
-            const defaultError = {
-                message: 'unerwarteter Fehler aufgetreten!',
-                errorCode: 'UNERWARTETER FEHLER',
-                errorTitle: 'Unerwarteter Fehler',
-                routing: '/'  // Example routing, modify as needed
-            };
-            const encodedData = encodeURIComponent(JSON.stringify(defaultError));
-            window.location.href = '/error?message=' + encodedData;
+                const defaultError = {
+                    message: 'unerwarteter Fehler aufgetreten!',
+                    errorCode: 'UNERWARTETER FEHLER',
+                    errorTitle: 'Unerwarteter Fehler',
+                    routing: '/'  // Example routing, modify as needed
+                };
+                const encodedData = encodeURIComponent(JSON.stringify(defaultError));
+                window.location.href = '/error?message=' + encodedData;
             }
         })
         .then(data => {
-            if (data.token){
+            if (data.token) {
                 // Use the token for further actions (e.g., store it in localStorage)
                 const token = data.token;
 
@@ -202,15 +269,16 @@ function fetchOptions(url, containerSelector) {
     $.ajax({
         url: url,
         type: 'GET',
-        success: function(data) {
+        success: function (data) {
             console.log(data)
             var optionsSelect = $(containerSelector);
             optionsSelect.empty();
-            $.each(data.options, function(_, option) {
+            optionsSelect.append('<option value="" disabled selected hidden></option>');
+            $.each(data.options, function (_, option) {
                 optionsSelect.append('<option value="' + option + '">' + option + '</option>');
             });
         },
-        error: function() {
+        error: function () {
             console.error('Error fetching options from the server.');
         }
     });

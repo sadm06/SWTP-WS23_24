@@ -230,6 +230,35 @@ body {
     padding-right: 40px;
 }
 
+.error {
+    border: 2px solid red;
+    box-shadow: 0 0 10px red;
+}
+
+.fa-circle {
+    font-size: 6px;
+}
+
+.fa-check {
+    color: #02b502;
+}
+
+.progress {
+    height: 6px !important;
+}
+
+.progress-bar-danger {
+    background-color: #e90f10;
+}
+
+.progress-bar-warning {
+    background-color: #ffad00;
+}
+
+.progress-bar-success {
+    background-color: #02b502;
+}
+
 /* @keyframes swerveLogo {
     0% {
         transform: translate(-50%, -50%) translateX(0);

@@ -1,12 +1,11 @@
 import backend.logic.constants as const
 
-# function to convert the percentage-points to notes 1 to 5
-# it is implemented according to note conversion table of THM-MNI
+# Function to convert percentage points to grades (notes) ranging from 1 to 5.
+# Implemented based on the note conversion table of THM-MNI.
 
-# percentage poins is input parameter
-# if point >= 95 it corresponds 1
-# if point < 50 it corresponds 5
-# between values is calculated according to table
+# Input: grade_percentage - percentage points to be converted.
+# Output: Corresponding grade (note) according to the conversion rules.
+
 def convert_point(grade_percentage):
     if(grade_percentage >= 95.0):
         return 1.0
@@ -20,24 +19,27 @@ def convert_point(grade_percentage):
     elif(grade_percentage < 50.0):
         return 5.0
 
-# list of values and list of weights input parameters of function
-# if weighted mean of points is calculated, then points parameter 'p' must be entered
-# both lists must be of the same length
+# Function to calculate the weighted mean of values based on provided weights.
+# Input: values - list of values, weights - list of corresponding weights, points - 'p' for mean of points (optional).
+# Output: Weighted mean calculated according to the specified input parameters.
     
 def calculate_weighted_mean(values, weights, points='n'):
+    # Check if the length of values and weights lists match.
     if len(values) != len(weights):
         return const.ERROR
 
+    # Calculate the total weighted sum and total weight.
     total_weighted_sum = sum(value * weight for value, weight in zip(values, weights))
     total_weight = sum(weights)
 
+    # Check if total weight is zero to avoid division by zero.
     if total_weight == 0:
         return const.ERROR
 
+    # Calculate the weighted mean.
     weighted_mean = total_weighted_sum / total_weight
 
-    # if mean of points is calculated, the decimal places are deleted
-    # if mean of notes is calculated, the result is rounded to one decimal place
+    # Adjust the result based on the 'points' parameter.
     if(points == 'p'):
         return int(weighted_mean)
 

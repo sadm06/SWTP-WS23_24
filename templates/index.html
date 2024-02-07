@@ -151,7 +151,7 @@
                             c) Gewährleistung der Sicherheit und Integrität der App.
                             d) Aggregierte, anonymisierte Analyse der Nutzungsdaten zur Verbesserung der App und
                             Erstellung von Statistiken.<br><br>
-                            
+
                             Weitergabe von Daten<br><br>
 
                             Wir geben Ihre Daten nicht ohne Ihre Einwilligung an Dritte weiter, es sei denn, dies ist
@@ -201,11 +201,11 @@
                 <div class="mb-3">
                     <label for="usernamelogin" class="form-label">Benutzername</label>
                     <input type="usernamelogin" class="form-control" id="usernamelogin" name="usernamelogin"
-                        aria-describedby="inputUsername">
+                        aria-describedby="inputUsername" required>
                 </div>
                 <div class="mb-3">
                     <label for="passwordlogin" class="form-label">Passwort</label>
-                    <input type="password" class="form-control" id="passwordlogin" name="passwordlogin">
+                    <input type="password" class="form-control" id="passwordlogin" name="passwordlogin" required>
                 </div>
                 <button type="submit" class="btn btn-primary" onclick="submitLoginForm(event)"
                     id="logButton">Anmelden</button>
@@ -231,15 +231,16 @@
                     <!-- Register form fields go here -->
                     <div class="mb-3">
                         <label for="name" class="form-label">Name</label>
-                        <input type="text" class="form-control" id="name" name="name">
+                        <input type="text" class="form-control" id="name" name="name" required>
                     </div>
                     <div class="mb-3">
                         <label for="vorname" class="form-label">Vorname</label>
-                        <input type="text" class="form-control" id="vorname" name="vorname">
+                        <input type="text" class="form-control" id="vorname" name="vorname" required>
                     </div>
                     <div class="mb-3">
                         <label for="gender" class="form-label">Geschlecht</label>
                         <select id="gender" class="form-control" name="gender">
+                            <option value="" disabled selected hidden></option>
                             <option value="male">Männlich</option>
                             <option value="female">Weiblich</option>
                             <option value="other">Andere</option>
@@ -251,6 +252,7 @@
                     <div class="mb-3">
                         <label for="studieng" class="form-label">Studiengang</label>
                         <select id="studieng" class="form-control" name="studieng">
+                        
 
                         </select>
                     </div>
@@ -258,32 +260,68 @@
                     <div class="mb-3">
                         <label for="username" class="form-label">Benutzername</label>
                         <input type="username" class="form-control" id="username" name="username"
-                            aria-describedby="inputUsername">
+                            aria-describedby="inputUsername" required>
                     </div>
                     <div class="mb-3">
                         <label for="email" class="form-label">E-Mail-Adresse</label>
-                        <input type="email" class="form-control" id="email" name="email" aria-describedby="inputEmail">
+                        <input type="email" class="form-control" id="email" name="email" aria-describedby="inputEmail"
+                            required>
                         <div id="emailHelp" class="form-text">wir geben Ihre E-Mail-Adresse niemals an Dritte weiter.
                         </div>
                     </div>
                     <div class="mb-3 form-control-with-icon">
                         <label for="password" class="form-label">Passwort</label>
                         <div class="d-flex align-items-center">
-                            <input type="password" class="form-control" id="password" name="password">
+                            <input type="password" class="form-control" id="password" name="password" required>
                             <i class="fa-solid fa-eye-slash position-absolute end-0"
                                 style="cursor: pointer; margin-right: 10px;"
                                 onclick="togglePasswordVisibility('password')"></i>
+                        </div>
+                        <div id="popover-password" style="margin-top: 10px;">
+                            <div class="progress">
+                                <div id="password-strength" class="progress-bar" role="progressbar" aria-valuenow="40"
+                                    aria-valuemin="0" aria-valuemax="100" style="width:0%">
+                                </div>
+                            </div>
+                            <ul class="list-unstyled">
+                                <li class="">
+                                    <span class="low-upper-case">
+                                        <i class="fas fa-circle" aria-hidden="true"></i>
+                                        &nbsp;Kleinbuchstaben &amp; Großbuchstaben
+                                    </span>
+                                </li>
+                                <li class="">
+                                    <span class="one-number">
+                                        <i class="fas fa-circle" aria-hidden="true"></i>
+                                        &nbsp;Nummer (0-9)
+                                    </span>
+                                </li>
+                                <li class="">
+                                    <span class="one-special-char">
+                                        <i class="fas fa-circle" aria-hidden="true"></i>
+                                        &nbsp;Sonderzeichen (!@#$%^&*)
+                                    </span>
+                                </li>
+                                <li class="">
+                                    <span class="eight-character">
+                                        <i class="fas fa-circle" aria-hidden="true"></i>
+                                        &nbsp;Mindestens 8 Zeichen
+                                    </span>
+                                </li>
+                            </ul>
+                            <div id="passwordError" class="error-message" style="color: red; margin-top: 10px;"></div>
                         </div>
                     </div>
                     <div class="mb-3">
                         <label for="confirmPassword" class="form-label">Passwort bestätigen</label>
                         <div class="d-flex align-items-center">
-                            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword">
+                            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword"
+                                required>
                             <i class="fa-solid fa-eye-slash position-absolute end-0"
                                 style="cursor: pointer; margin-right: 10px;"
                                 onclick="togglePasswordVisibility('confirmPassword')"></i>
                         </div>
-
+                        <div id="passwordNotSame" class="error-message" style="color: red; margin-top: 10px;"></div>
                     </div>
             </div>
             <button type="submit" class="btn btn-primary" onclick="submitRegistrationForm(event)"

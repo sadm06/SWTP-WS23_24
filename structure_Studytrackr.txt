@@ -1,51 +1,21 @@
 ############################################################
-############# Studytrackr App Structure ################
+############# Studytrackr App Structure ####################
 ############################################################
 
 Studytrackr/
 	app.py
 	static/
 		css/
-			[bootstrap.css]
-			styles.css
 		js/
-			[bootstrap.js]
-			script.js
 		resources/
-			[images]
 	templates/
-		index.html
 	backend/
 		db/
-			__init__.py
-			count_db_tables.py
-			db_create.py
-			insert_User.py
-			json_db_import.py
-			print_all_moduleNames.py
-			print_db_tables_columns.py
-			print_db_tables_keys.py
-			print_table_entrys.py
-			Studytracker.db
 		db_interface/
-			__init__.py
-			check_hash_UserPass.py
-			del_entry_StudyPlan.py
-			ects_sum.py
-			get_all_moduleNames.py
-			get_all_tablenames.py
-			get_module_id.py
-			insert_StudyPlan.py
-			insert_User_pass.py
-			print_prof_module.py
-			print_all_modules_of_prof.py
-			print_sem_Cmodule.py
-		db_interface_test/
-			[tests.py]
 		logic/
-			__init__.py
+			calculation/
+			information/
+			module/
 			password/
-				__init__.py
-				pass_hash.py
-			test/
-				[tests.py]
+			user/
+			constants.py
