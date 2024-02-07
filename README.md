@@ -18,7 +18,7 @@
 - Für den PDF-Export ist wkhtmltopdf zu installieren. {+https://wkhtmltopdf.org/downloads.html+}
 
 ## Nutzung der Anwendung über Server mit Portangabe `8000`
-- Für eine zuverlässige Funktionalität muss Port `8000` angegeben werden, wenn App über den Server genutzt wird. 
+- Für eine korrekte und zuverlässige Funktionalität muss Port `8000` angegeben werden, wenn App über den Server genutzt wird. 
     - {+ studytrackr.mni.thm.de:8000 +}
     - {+ 10.48.16.220:8000 +}
 
