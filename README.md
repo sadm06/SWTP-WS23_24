@@ -18,7 +18,7 @@
 - Für den PDF-Export ist wkhtmltopdf zu installieren. {+https://wkhtmltopdf.org/downloads.html+}
 
 ## Nutzung der Anwendung über Server mit Portangabe `8000`
-- Für eine zuverlässige Funktionalität muss Port `8000` angegeben werden, wenn App über den Server genutzt wird. {+http://studytrackr.mni.thm.de:8000+}/{+http://10.48.16.220:8000+}
+- Für eine zuverlässige Funktionalität muss Port `8000` angegeben werden, wenn App über den Server genutzt wird. {+http://studytrackr.mni.thm.de:8000+} - {+http://10.48.16.220:8000+}
 
 ## Anmelde-Token und Security-Key
 - Diese werden in den Entwicklungsdaten definiert und nicht gehasht. Normalerweise sollte es sich um generierte sichere Schlüssel handeln, die als Umgebungsvariablen gespeichert werden.
