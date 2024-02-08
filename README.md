@@ -8,10 +8,6 @@
 ## Projekt Notenübersicht für Studierende mit Planungsmerkmalen und Modulstrategien 
 - Ziel: Eine browserbasierte Software für den Einsatz im Studium entwickeln
 
-## Blueprint-Phase aktueller Projektstand
-- Auswahl des Frameworks und der Programmiersprache
-- Wahl einer einheitlichen Entwicklungsumgebung
-
 ## Requirements und wk\<html\>topdf
 - Python 3.x Version ist zu installieren.
 - Alle vorausgesetzten Module lokal oder auf den Server zu installieren. Diese sind in der Datei´"requirements.txt"´ aufgelistet. Mit {+pip/pip3 install -r requirements.txt+}
