@@ -51,7 +51,7 @@
           </a>
         </li>
         <li class="sidebar-item">
-          <a href="#" class="sidebar-link" onclick="showModulkatalog()">
+          <a href="#" class="sidebar-link" onclick="showModulkatalog('all')">
             <i class="lni lni-notepad"></i>
             <span>module</span>
           </a>
@@ -123,9 +123,9 @@
                   </h5>
                 </div>
                 <div class="card-body p-0 d-flex flex-fill">
-                  <div class="row g-0 w-100">
-                    <div class="col-6">
-                      <div class="p-3 m-1">
+                  <div class="col-6">
+                    <div class="p-3 m-1">
+                      <div class="table-responsive">
                         <table class="table">
                           <thead>
                             <tr>
@@ -156,12 +156,32 @@
                   </h5>
                 </div>
                 <div class="card-body p-0 d-flex flex-fill">
+                  <style>
+                    /* Default font size */
+                    #ects {
+                      font-size: 2rem;
+                    }
+
+                    /* Adjust font size for smaller screens */
+                    @media (max-width: 768px) {
+                      #ects {
+                        font-size: 1.5rem;
+                      }
+                    }
+
+                    /* Adjust font size for even smaller screens */
+                    @media (max-width: 576px) {
+                      #ects {
+                        font-size: 1rem;
+                      }
+                    }
+                  </style>
                   <div class="row g-0 w-100">
                     <div class="col-6">
                       <div class="p-3 m-1">
                         <!-- TODO: this text is supposed to be filled with actual credit points -->
                         <!-- TODO: Too small, make it bigger -->
-                        <p class="mb-0" style="font-size: 60px; font-weight: 600; color: #2c2e43">{{ects}}/180</p>
+                        <p id="ects" class="mb-0" style="font-weight: 600; color: #2c2e43">{{ects}}/180</p>
                       </div>
                     </div>
                   </div>
@@ -212,45 +232,36 @@
       <main class="content px-3 py-2">
         <div class="container-fluid">
           <div class="search-bar">
-            <input type="text" id="searchInput" placeholder="Suche ein Modul..." oninput="searchModules()"
-              style="margin-bottom: 10px; width: 300px; height: 30px;">
-          </div>
-          <div class="dropdown">
-            <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton"
-              data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="margin-left: 24px;">
-              Semester filtern
-            </button>
-
-            <!-- Dropdown menu -->
-            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-              <a class="dropdown-item" href="#">1. Semester</a>
-              <a class="dropdown-item" href="#">2. Semester</a>
-              <a class="dropdown-item" href="#">3. Semester</a>
-              <a class="dropdown-item" href="#">Pflichtmodule</a>
-              <a class="dropdown-item" href="#">Wahlpflichtmodule</a>
+            <div style="position: relative;">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16"
+                style="position: absolute; top: 50%; left: 30px; transform: translateY(-50%); fill: #888;">
+                <path d="M0 0h24v24H0V0z" fill="none" />
+                <path
+                  d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 0 0 1.48-5.34c-.47-3.53-3.42-6.42-6.97-6.92a7.001 7.001 0 0 0-8.45 8.45c.5 3.55 3.39 6.5 6.92 6.97a7.001 7.001 0 0 0 5.34-1.48l.27.28v.79l4.25 4.25a1 1 0 0 0 1.41-1.41L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+              </svg>
+              <input type="text" id="searchInput" placeholder="" oninput="searchModules()"
+                style="padding-left: 30px; width: 60%; height: 30px; background-color: #AACFDB; border: 0px; border-radius: 5px;" />
             </div>
 
-            <!-- @seyit if you want to use select, here it is:
-            <select id="filter-semester" class="form-control" name="semesterwahl">
-            </select> -->
-
           </div>
+
+          <select id="filter-semester" class="form-control" name="semesterwahl"
+            style="margin-left:25px; margin-bottom: 10px; width: 60%; height: 35px;">
+            <option value="" disabled selected hidden>Filter</option>
+            <option value="all">Alle Modulgruppen</option>
+            <option value="semester1">1. Semester</option>
+            <option value="semester2">2. Semester</option>
+            <option value="semester3">3. Semester</option>
+            <option value="hauptstudium">Hauptstudium (4. & 5. Semester)</option>
+            <option value="abschluss">Abschlusss-Semester</option>
+            <option value="pflichtmodule">Pflichtmodule</option>
+            <option value="wahlpflichtmodule">Wahlpflichtmodule</option>
+            <option value="wahlpflichtpraktika">Wahlpflichtpraktika</option>
+          </select>
+
           <div id="module-container" class="scrollable-container text-light rounded-3">
-            <ul id="moduleList" class="list-unstyled row">
-              <!--
-              <li class="col-md-2">
-                <button type="button" class="btn btn-link text-light module-button custom-size text-truncate"
-                  data-bs-toggle="modal" data-bs-target="#moduleModal">
-                  Module 1
-                </button>
-              </li>
-              <li class="col-md-2">
-                <button type="button" class="btn btn-link text-light module-button custom-size text-truncate"
-                  data-bs-toggle="modal" data-bs-target="#moduleModal">
-                  Module 2 with a very long name that will be truncated
-                </button>
-              </li>
-              -->
+            <ul id="moduleList" class="list-unstyled">
+
             </ul>
           </div>
         </div>
@@ -288,7 +299,12 @@
       <div class="text-center" style="margin-bottom: 24px;">
         <h1>
           studyplan erstellen
+          <!-- Question mark icon with popover -->
+          <h5><!-- Question mark icon with popover -->
+            <i class="lni lni-question-circle" data-bs-toggle="popover" data-bs-trigger="hover" data-bs-placement="left"
+              data-bs-content="Dies ist ein theoretischer Plan. Etwaige Änderungen dieses Plans haben keine Auswirkungen auf die tatsächliche Leistungsübersicht."></i></h5>
         </h1>
+        
       </div>
       <div id="profile-logo" style="cursor: pointer;" onclick="openProfileModal()">
         <!-- New element for the profile logo -->
@@ -302,18 +318,19 @@
             </h6>
             <!-- TODO: Module list goes here.. -->
             <select id="modulenwahl" class="form-control" name="modulenwahl">
-              <!--<option value="" disabled selected hidden>wähl ein Modul aus...</option>-->
+              <!--<option value="" disabled selected>wähl ein Modul aus...</option>-->
               <!-- Add other options here -->
             </select>
           </div>
-          <div class="d-flex">
-            <div class="mb-2">
+          <div class="row">
+            <div class="col-md-6 mb-2">
               <input type="note" class="form-control" id="noteT" name="noteT" aria-describedby="inputNote"
-                style="margin-left: 24px; width: 15rem;" placeholder="Note (0-100) oder (BE/NBE)">
+                style="margin-left: 24px; width: 100%;" placeholder="Note (0-100) oder (BE/NBE)" autocomplete="off">
             </div>
-            <!-- TODO: Add js script here -->
-            <button type="submit" class="btn btn-success ml-2" onclick="addNote(event,1)" id="addButton"
-              style="margin-left: 2em; height: 2.3rem;">Hinzufügen</button>
+            <div class="col-md-6 mb-2">
+              <button type="submit" class="btn btn-success btn-block" onclick="addNote(event,1)" id="addButton"
+                style="margin-left: 2em; height: 2.3rem;">Hinzufügen</button>
+            </div>
           </div>
 
           <!-- Table Element -->
@@ -324,55 +341,58 @@
               </h5>
             </div>
             <div class="card-body">
-              <table class="table">
-                <thead>
-                  <tr>
-                    <th scope="col">Modulcode</th>
-                    <th scope="col">Modulname</th>
-                    <th scope="col">Note</th>
-                    <th scope="col">Punkte</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">ECTS</th>
-                  </tr>
-                </thead>
-                <tbody id="noten_th">
-                  <!-- TODO: Replace with actual note that was entered by user -->
-                  <!--
-                  <tr>
-                    <th scope="row">CS1017</th>
-                    <td>Algorithmen und Datenstrukturen</td>
-                    <td>2,4</td>
-                    <td>81</td>
-                    <td>BE</td>
-                    <td>6</td>
-                    <td>
-                      <button class="btn btn-sm btn-primary" onclick="editRow(this)">Edit</button>
-                      <button class="btn btn-sm btn-danger" onclick="deleteRow(this)">Delete</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row">CS1022</th>
-                    <td>Betriebssysteme</td>
-                    <td>1,3</td>
-                    <td>95</td>
-                    <td>BE</td>
-                    <td>6</td>
-                    <td>
-                      <button class="btn btn-sm btn-primary" onclick="editRow(this)">Edit</button>
-                      <button class="btn btn-sm btn-danger" onclick="deleteRow(this)">Delete</button>
-                    </td>
-                  </tr>
-                -->
-                </tbody>
-                <tbody>
-                  <th scope="row"></th>
-                  <td>Gesamtkonto</td>
-                  <td id="averagePoint_th"></td>
-                  <td id="averagePercent_th"></td>
-                  <td></td>
-                  <td id="ects_th"></td>
-                </tbody>
-              </table>
+              <div class="table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Modulcode</th>
+                      <th scope="col">Modulname</th>
+                      <th scope="col">Note</th>
+                      <th scope="col">Punkte</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">ECTS</th>
+                    </tr>
+                  </thead>
+                  <tbody id="noten_th">
+                    <!-- TODO: Replace with actual note that was entered by user -->
+                    <!--
+                    <tr>
+                      <th scope="row">CS1017</th>
+                      <td>Algorithmen und Datenstrukturen</td>
+                      <td>2,4</td>
+                      <td>81</td>
+                      <td>BE</td>
+                      <td>6</td>
+                      <td>
+                        <button class="btn btn-sm btn-primary" onclick="editRow(this)">Edit</button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteRow(this)">Delete</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">CS1022</th>
+                      <td>Betriebssysteme</td>
+                      <td>1,3</td>
+                      <td>95</td>
+                      <td>BE</td>
+                      <td>6</td>
+                      <td>
+                        <button class="btn btn-sm btn-primary" onclick="editRow(this)">Edit</button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteRow(this)">Delete</button>
+                      </td>
+                    </tr>
+                  -->
+                  </tbody>
+                  <tbody>
+                    <th scope="row"></th>
+                    <td>Gesamtkonto</td>
+                    <td id="averagePoint_th"></td>
+                    <td id="averagePercent_th"></td>
+                    <td></td>
+                    <td id="ects_th"></td>
+                  </tbody>
+                </table>
+              </div>
+
             </div>
           </div>
 
@@ -421,14 +441,15 @@
               <!-- Add other options here -->
             </select>
           </div>
-          <div class="d-flex">
-            <div class="mb-2">
-              <input type="note" class="form-control" id="noteR" name="noteR" aria-describedby="inputNote"
-                style="width: 15rem; margin-left: 24px;" placeholder="Note (0-100) oder (BE/NBE)">
+          <div class="row">
+            <div class="col-md-6 mb-2">
+              <input type="note" class="form-control" id="noteT" name="noteT" aria-describedby="inputNote"
+                style="margin-left: 24px; width: 100%;" placeholder="Note (0-100) oder (BE/NBE)" autocomplete="off">
             </div>
-            <!-- TODO: Add js script here -->
-            <button type="submit" class="btn btn-primary ml-2" onclick="addNote(event,0)" id="addButton"
-              style="margin-left: 2em; height: 2.3rem;">Hinzufügen</button>
+            <div class="col-md-6 mb-2">
+              <button type="submit" class="btn btn-success btn-block" onclick="addNote(event,1)" id="addButton"
+                style="margin-left: 2em; height: 2.3rem;">Hinzufügen</button>
+            </div>
           </div>
 
           <!-- Table Element -->
@@ -439,47 +460,49 @@
               </h5>
             </div>
             <div class="card-body">
-              <table class="table">
-                <thead>
-                  <tr>
-                    <th scope="col">Modulcode</th>
-                    <th scope="col">Modulname</th>
-                    <th scope="col">Note</th>
-                    <th scope="col">Punkte</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">ECTS</th>
-                  </tr>
-                </thead>
-                <tbody id="noten_R">
-                  <!-- TODO: Replace with actual note that was entered by user -->
-                  <!--
-                  <tr>
-                    <th scope="row">CS1017</th>
-                    <td>Algorithmen und Datenstrukturen</td>
-                    <td>2,4</td>
-                    <td>81</td>
-                    <td>BE</td>
-                    <td>6</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">CS1022</th>
-                    <td>Betriebssysteme</td>
-                    <td>1,3</td>
-                    <td>95</td>
-                    <td>BE</td>
-                    <td>6</td>
-                  </tr>
-                  -->
-                </tbody>
-                <tbody>
-                  <th scope="row"></th>
-                  <td>Gesamtkonto</td>
-                  <td id="averagePoint_R"></td>
-                  <td id="averagePercent_R"></td>
-                  <td></td>
-                  <td id="ects_R"></td>
-                </tbody>
-              </table>
+              <div class="table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Modulcode</th>
+                      <th scope="col">Modulname</th>
+                      <th scope="col">Note</th>
+                      <th scope="col">Punkte</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">ECTS</th>
+                    </tr>
+                  </thead>
+                  <tbody id="noten_R">
+                    <!-- TODO: Replace with actual note that was entered by user -->
+                    <!--
+                    <tr>
+                      <th scope="row">CS1017</th>
+                      <td>Algorithmen und Datenstrukturen</td>
+                      <td>2,4</td>
+                      <td>81</td>
+                      <td>BE</td>
+                      <td>6</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">CS1022</th>
+                      <td>Betriebssysteme</td>
+                      <td>1,3</td>
+                      <td>95</td>
+                      <td>BE</td>
+                      <td>6</td>
+                    </tr>
+                    -->
+                  </tbody>
+                  <tbody>
+                    <th scope="row"></th>
+                    <td>Gesamtkonto</td>
+                    <td id="averagePoint_R"></td>
+                    <td id="averagePercent_R"></td>
+                    <td></td>
+                    <td id="ects_R"></td>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
 
@@ -512,7 +535,7 @@
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="profileModalLabel">Profile Information</h5>
+          <h5 class="modal-title" id="profileModalLabel">Profil Information</h5>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close" onclick="closeProfileModal()">
             <span aria-hidden="true">&times;</span>
           </button>
@@ -531,14 +554,15 @@
             </div>
             <div class="form-group">
               <label for="profileGender">Geschlecht</label>
+              <input type="text" class="form-control" id="profileGender" placeholder="" style="margin-bottom: 10px;">
+              <!--
               <select class="form-control" id="profileGender" style="margin-bottom: 10px;">
                 <option id="profileGender" disabled selected></option>
-                <!--
                 <option value="male">Männlich</option>
                 <option value="female">Weiblich</option>
                 <option value="other">Andere</option>
-                -->
               </select>
+               -->
             </div>
             <div class="form-group">
               <label for="profileCourse">Studiengang</label>
