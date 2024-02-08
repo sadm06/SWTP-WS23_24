@@ -1,3 +1,4 @@
+# returns role_id of the corresponding user_id
 import sqlite3
 
 def get_user_roles_by_id(user_id, db_path):
@@ -5,7 +6,7 @@ def get_user_roles_by_id(user_id, db_path):
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
 
-        # SQL-Abfrage, um die Rolleninformationen basierend auf der user_id zu erhalten
+        # sql query to get the user_roles by user_id
         query = '''
             SELECT u.username,
                    r.role_id,
@@ -19,12 +20,12 @@ def get_user_roles_by_id(user_id, db_path):
         '''
         cursor.execute(query, (user_id,))
         user_roles = cursor.fetchall()
-
+        # if no user_roles found, return None
         if user_roles:
             return user_roles
         else:
             return None
-
+    # error handling if connection to database fails
     except sqlite3.Error as e:
         print(f"Fehler beim Zugriff auf die SQLite-Datenbank: {e}")
         return None

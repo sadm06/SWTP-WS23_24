@@ -1,5 +1,4 @@
-# Ermöglicht einen einfachen Zugriff auf die Liste aller Tabellennamen 
-# in der SQLite-Datenbank. 
+# Enables easy access to the list of all table names in the database
 import sqlite3
 
 def print_tables(db_path):
@@ -8,12 +7,12 @@ def print_tables(db_path):
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
 
-        # Tabellen anzeigen lassen
+        # Call up tables
         cursor.execute("SELECT name FROM sqlite_master WHERE type='table';")
         tables = cursor.fetchall()
         tables_list = [table[0] for table in tables]
 
-        # Schließe die Verbindung zur Datenbank
+        # Error handling if connection to database fails
         conn.close()
 
         return tables_list

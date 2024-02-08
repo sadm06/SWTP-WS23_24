@@ -1,6 +1,6 @@
-# Die Funktion check_user_password überprüft die Eingabe eines Passworts für einen bestimmten Benutzer in der Datenbank, 
-# indem es das Passwort hashet und mit dem in der Datenbank gespeicherten gehashten Passwort vergleicht. 
-# Es handelt sich um eine grundlegende Funktion zur Überprüfung von Passwörtern in einer SQLite-Datenbank.
+#The function check_user_password verifies the input of a password for a specific user in the database 
+#by hashing the password and comparing it with the hashed password stored 
+#in the database. It is a fundamental function for password verification in an SQLite database.
 
 import sqlite3
 import hashlib
@@ -9,13 +9,13 @@ from datetime import date
 def check_user_password(password, user_id, db_path):
     
     
-    # Konvertiere das Passwort in Bytes, bevor es gehasht wird
+    # Convert the password to bytes before it is hashed
     password_bytes = password.encode('utf-8')
         
-    # Erstelle den SHA-256-Hash des Passworts
+    # Create the SHA-256 hash of the password
     hashed_password = hashlib.sha256(password_bytes).hexdigest()
     
-    connection = None  # Initialisiere connection außerhalb des try-Blocks
+    connection = None  #Initialize connection outside the try block
     
     try:
         connection = sqlite3.connect(db_path)
@@ -31,19 +31,19 @@ def check_user_password(password, user_id, db_path):
 
         if rows:
             #print("Eintrag gefunden.")
-             #Flag für pass ckeck of Passwort
+             # Flag for pass ckeck of password
             return 0
             
         else:
             #print("Kein entsprechender Eintrag gefunden.")
-             #Flag für pass ckeck of Passwort
+             # Flag for pass ckeck of password
             return -1
              
 
     except sqlite3.Error as error:
         #print("Fehler beim Vergleichen der Einträge:", error)
         return -2
-     
+    # will always be executed, no matter if the try block raises an error or not 
     finally:
         if connection:
             connection.close()

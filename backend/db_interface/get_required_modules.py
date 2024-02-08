@@ -1,4 +1,4 @@
-# gibt die voraussetzten Module eines Moduls aus
+# returns module requirements for the corresponding module_code
 import sqlite3
 
 def get_module_requirements(module_code, db_path):
@@ -6,22 +6,25 @@ def get_module_requirements(module_code, db_path):
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
 
-        # SQL-Abfrage, um Modulanforderungen basierend auf dem Modulcode zu erhalten
+        # sql query to get the module_requirements by module_code
         query = '''
             SELECT module_code, module_required
             FROM Module_requirements
             WHERE module_code = ?
         '''
+        # query execution with parameters
         cursor.execute(query, (module_code,))
         module_requirements = cursor.fetchall()
 
+        # if no module_requirements found, return None
         if module_requirements:
             return module_requirements
         else:
             return None
-
+    # error handling if connection to database fails
     except sqlite3.Error as e:
         print(f"Fehler beim Zugriff auf die SQLite-Datenbank: {e}")
         return False
+    # will always be executed, no matter if the try block raises an error or not
     finally:
         conn.close()

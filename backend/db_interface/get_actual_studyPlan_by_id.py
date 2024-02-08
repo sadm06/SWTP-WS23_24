@@ -1,3 +1,4 @@
+# Function to output the actual StudyPlan of a user using user_id from the StudyPlan table
 import sqlite3
 
 def get_actual_studyplan_by_id(user_id, db_path):
@@ -5,8 +6,8 @@ def get_actual_studyplan_by_id(user_id, db_path):
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
 
-        # SQL-Abfrage, um den Eintrag mit der höchsten studyPlan_id mit is_theoretical_plan_flag = 0 für eine bestimmte user_id zu erhalten
-         #0 = ist tatsächlicher Plan
+        # SQL query to get the entry with the highest studyPlan_id with is_theoretical_plan_flag = 0 for a given user_id
+        # 0 = is actual plan
         query = '''
             SELECT *
             FROM StudyPlan
@@ -18,10 +19,10 @@ def get_actual_studyplan_by_id(user_id, db_path):
         result = cursor.fetchone()
 
         conn.close()
-
-        columns = [description[0] for description in cursor.description]  # Spaltennamen holen
+        # Get column names as Dictionary keys
+        columns = [description[0] for description in cursor.description]  
         return {columns[i]: result[i] for i in range(len(columns))} if result else None
-
+    # Error handling if connection to database fails
     except sqlite3.Error as e:
         #print(f"Fehler beim Zugriff auf die SQLite-Datenbank: {e}")
         return None

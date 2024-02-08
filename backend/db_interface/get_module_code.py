@@ -1,4 +1,4 @@
-# Gibt den module_code eines Moduls aus
+# Returns the module_code of a module
 import sqlite3
 
 def get_module_code_by_name(module_name, db_path):
@@ -6,7 +6,7 @@ def get_module_code_by_name(module_name, db_path):
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
 
-        # SQL-Abfrage, um den module_code basierend auf dem module_name zu erhalten
+        # SQL query to get the module_code based on the module_name
         query = "SELECT module_code FROM Module WHERE module_name = ?"
         cursor.execute(query, (module_name,))
 
@@ -16,12 +16,12 @@ def get_module_code_by_name(module_name, db_path):
         conn.close()
 
         if result:
-            # Der module_code für den module_name wurde gefunden
+            # The module_code for the module_name was found
             return result[0]
         else:
-            # Der module_name wurde nicht gefunden
+            # The module_name was not found
             return None
-
+    # Error handling if connection to database fails
     except sqlite3.Error as e:
         print(f"Fehler beim Abrufen des module_code: {e}")
         return None

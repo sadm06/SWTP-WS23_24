@@ -1,4 +1,4 @@
-# Diese Funktion überprüft, ob eine bestimmte email in der Datenbanktabelle vorhanden ist. 
+# This function checks whether a specific email exists in the database table.
 import sqlite3
 
 def check_email_in_user_table(email, db_path):
@@ -7,24 +7,24 @@ def check_email_in_user_table(email, db_path):
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
 
-        # SQL-Abfrage, um nach der E-Mail-Adresse zu suchen
+        # SQL query to search for the e-mail address
         query = "SELECT * FROM User WHERE user_email = ?"
         cursor.execute(query, (email,))
 
-        # Überprüfen, ob die E-Mail-Adresse vorhanden ist
-        user_data = cursor.fetchone()  # Gibt die erste passende Zeile zurück
-
+        # Check whether the e-mail address exists
+        user_data = cursor.fetchone()  # Returns the first matching line
         conn.close()
 
         if user_data:
-            # Die E-Mail-Adresse existiert in der Tabelle
+            # The e-mail address exists in the table
             #print(f"Die E-Mail-Adresse '{email}' existiert in der Tabelle") 
             return 0  #return True
         else:
-            # Die E-Mail-Adresse existiert nicht in der Tabelle
+            # The e-mail address does not exist in the table
             #print(f"Die E-Mail-Adresse '{email}' existiert nicht in der Tabelle") 
             return -1  #return False
-        
+    
+    # Error handling if database connection fails    
     except sqlite3.Error as e:
         #print(f"Fehler beim Überprüfen der E-Mail-Adresse: {e}")
-        return -2  # Bei einem Fehler wird -2 zurückgegeben
+        return -2  # In the event of an error, -2 is returned

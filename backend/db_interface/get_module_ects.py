@@ -1,22 +1,23 @@
-# Gibt ects fuer ein Modul aus
+# Outputs ects for a module
 import sqlite3
 
 def get_ects(module_code, db_path):
 
-    # Verbindung zur Datenbank herstellen
+    # Connecting to the database
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
 
-    # SQL-Abfrage, um den Eintrag in der Spalte 'ects' basierend auf dem 'module_code' zu erhalten
+    # SQL query to get the entry in the ects column based on the module_code
     query = "SELECT ects FROM Module WHERE module_code = ?"
 
-    # Ausführung der Abfrage
+    # Execution of the query
     cursor.execute(query, (module_code,))
     result = cursor.fetchone()  
 
-    # Verbindung schließen
+    # closing the connection
     conn.close()
-
+    
+    # Returns value otherwise none
     if result:
         return result[0]
     else:

@@ -8,12 +8,12 @@ import os
 
 def delete_from_studyplan(studyPlan_id,db_path):
    
-    connection = None  # Initialisiere connection außerhalb des try-Blocks
+    connection = None  # Initialize connection outside the try block
     try:
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
 
-        # Überprüfen, ob der Eintrag existiert, bevor er gelöscht wird
+        # Check whether the entry exists before deleting it
         cursor.execute("SELECT * FROM Studyplan WHERE studyPlan_id = ?", (studyPlan_id,))
         existing_entry = cursor.fetchone()
 
@@ -25,6 +25,6 @@ def delete_from_studyplan(studyPlan_id,db_path):
         else:
             conn.close()
             raise ValueError(f"Eintrag mit studyPlan_id '{studyPlan_id}' existiert nicht.")
-
+    # Error handling if deletion has failed
     except sqlite3.Error as e:
         print(f"Fehler beim Löschen des Eintrags in der 'Studyplan'-Tabelle: {e}")

@@ -1,3 +1,4 @@
+# update valid flag for user password
 import sqlite3
 
 def update_user_password_info(user_id, valid_flag, db_path):
@@ -5,7 +6,7 @@ def update_user_password_info(user_id, valid_flag, db_path):
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
 
-        # Überprüfe, ob es einen Eintrag für die gegebene user_id gibt
+        # Check whether there is an entry for the given user_id
         cursor.execute('''
             SELECT pass_hash, valid_flag
             FROM User_password
@@ -15,24 +16,26 @@ def update_user_password_info(user_id, valid_flag, db_path):
         existing_entry = cursor.fetchone()
 
         if existing_entry:
-            # Eintrag gefunden, aktualisiere die valid_flag
+            # Entry found, update the valid_flag
             cursor.execute('''
                 UPDATE User_password
                 SET valid_flag = ?
                 WHERE user_id = ?
             ''', (valid_flag, user_id))
 
-            # Commite die Änderungen
+            # Commit the changes
             conn.commit()
 
             #print("Validierungsflag erfolgreich aktualisiert.")
+            # if successful return 0
             return 0
         else:
             #print("Kein Eintrag für die gegebene user_id gefunden.")
+            # if not successful return 1
             return 1
 
         conn.close()
-
+    # Error handling if connection to database fails
     except sqlite3.Error as e:
         return 2
         #print(f"Fehler beim Zugriff auf die SQLite-Datenbank: {e}")

@@ -1,4 +1,4 @@
-# gibt den Notenprozentsatz für ein bestimmtes Modul und studyPlan_id aus
+# returns the grade percentage for a specific module and studyPlan_id
 import sqlite3
 
 def get_grade_percentage_by_module_and_studyplan(module_code, studyplan_id, db_path):
@@ -6,7 +6,7 @@ def get_grade_percentage_by_module_and_studyplan(module_code, studyplan_id, db_p
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
 
-        # SQL-Abfrage, um den Notenprozentsatz für ein bestimmtes Modul und studyPlan_id zu erhalten
+        # SQL query to get the grade percentage for a specific module and studyPlan_id
         query = '''
             SELECT grade_percentage
             FROM StudyPlan_Module
@@ -20,7 +20,7 @@ def get_grade_percentage_by_module_and_studyplan(module_code, studyplan_id, db_p
         conn.close()
 
         return result[0] if result else None
-
+    # Error handling if database connection fails
     except sqlite3.Error as e:
         print(f"Fehler beim Zugriff auf die SQLite-Datenbank: {e}")
         return None
