@@ -1,12 +1,15 @@
-# Erstellt die Datenbank Studytrackr mit den angegebenen Tabellen
+# Creates the database Studytrackr.db with the tables User, StudyPlan, History
+# Course_of_study, Role, Module, Module_requirements, Course_of_study_modules
+# StudyPlan_Module, User_Course_of_study, User_password, User_role, User_module 
+
 import sqlite3
 
-# Verbindung zur Datenbank herstellen (oder eine neue erstellen)
+# Establish connection to database or create it if it doesn't exist
 conn = sqlite3.connect('Studytrackr.db')
 cursor = conn.cursor()
 
 
-# Tabelle User erstellen
+# Create tables User
 cursor.execute('''
     CREATE TABLE IF NOT EXISTS User (
         user_id INTEGER PRIMARY KEY NOT NULL,
@@ -23,7 +26,7 @@ cursor.execute('''
     )
 ''')
 
-# Tabelle StudyPlan erstellen
+# Create tables StudyPlan
 cursor.execute('''
     CREATE TABLE IF NOT EXISTS StudyPlan (
         studyPlan_id INTEGER PRIMARY KEY NOT NULL,
@@ -35,7 +38,7 @@ cursor.execute('''
     )
 ''')
 
-# Tabelle History erstellen
+# Create tables History
 cursor.execute('''
     CREATE TABLE IF NOT EXISTS History (
         history_id INTEGER PRIMARY KEY NOT NULL, 
@@ -50,7 +53,7 @@ cursor.execute('''
     )
 ''')
 
-# Tabelle Role erstellen
+# Create tables Role
 cursor.execute('''
     CREATE TABLE IF NOT EXISTS Role (
         role_id INTEGER PRIMARY KEY NOT NULL,
@@ -60,7 +63,7 @@ cursor.execute('''
     )
 ''')
 
-# Tabelle University erstellen
+# Create tables University
 cursor.execute('''
     CREATE TABLE IF NOT EXISTS University (
         university_id INTEGER PRIMARY KEY NOT NULL,
@@ -72,7 +75,7 @@ cursor.execute('''
 ''')
 
 
-# Tabelle Module erstellen
+# Create tables Module
 cursor.execute('''
     CREATE TABLE IF NOT EXISTS Module (
         module_code CHAR(30) PRIMARY KEY NOT NULL,    
@@ -88,9 +91,9 @@ cursor.execute('''
         profTitle CHAR(30)
     )
 ''')
-# TODO: module_required auch CHAR(30)
 
-# Tabelle Module_requirements erstellen
+
+# Create tables Module_requirements
 cursor.execute('''
     CREATE TABLE IF NOT EXISTS Module_requirements (
         module_code CHAR(30) NOT NULL,
@@ -100,7 +103,7 @@ cursor.execute('''
     )
 ''')
 
-# Tabelle Course_of_study erstellen
+# Create tables Course_of_study
 cursor.execute('''
     CREATE TABLE IF NOT EXISTS Course_of_study (
         course_of_study_id INTEGER PRIMARY KEY NOT NULL,
@@ -114,7 +117,7 @@ cursor.execute('''
     )
 ''')
 
-# Tabelle Course_of_study_module erstellen
+# Create tables Course_of_study_module
 cursor.execute('''
     CREATE TABLE IF NOT EXISTS Course_of_study_module (
         course_of_study_id INTEGER,
@@ -125,7 +128,7 @@ cursor.execute('''
     )
 ''')
 
-# Tabelle User_password erstellen
+# Create tables User_password
 cursor.execute('''
     CREATE TABLE IF NOT EXISTS User_password (
         user_id INT PRIMARY KEY NOT NULL,
@@ -137,7 +140,7 @@ cursor.execute('''
 ''')
 
 
-# Tabelle StudyPlan_Module erstellen
+# Create tables StudyPlan_Module
 cursor.execute('''
     CREATE TABLE IF NOT EXISTS StudyPlan_Module (
         studyplan_id INT NOT NULL,
@@ -151,6 +154,6 @@ cursor.execute('''
     )
 ''')
 
-# Datenbankänderungen speichern und Verbindung schließen
+# close connection
 conn.commit()
 conn.close()

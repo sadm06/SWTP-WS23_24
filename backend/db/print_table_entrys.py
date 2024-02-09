@@ -1,26 +1,26 @@
-# Gibt alle Einträge aus der Tabelle User aus
+# Returns all entries from the User table
 import sqlite3
 
-# Verbindung zur Datenbank herstellen
+# Establishing a connection to the SQLite database
 conn = sqlite3.connect('Studytrackr.db')
 cursor = conn.cursor()
 
-# SQL-Abfrage, um Einträge aus der Tabelle User abzurufen
+# sql query to get all table names
 query = 'SELECT * FROM User'
 
-# Ausführen der Abfrage und Ausgabe der Ergebnisse mit Spaltennamen
+# execute sql query with data and fetch all
 cursor.execute(query)
 rows = cursor.fetchall()
 
-# Spaltennamen extrahieren
+# extract column names
 columns = [description[0] for description in cursor.description]
 
-# Ausgabe der Spaltennamen
+# print column names
 print(", ".join(columns))
 
-# Ausgabe der Einträge
+# print all rows of data from table
 for row in rows:
     print(row)
 
-# Verbindung schließen
+# close connection
 conn.close()

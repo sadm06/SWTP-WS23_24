@@ -1,15 +1,15 @@
-# Gibt alle DB Tabellen und ihrer Spalten aus
+# Outputs all DB tables and their columns
 import sqlite3
 
-# Verbindung zur SQLite-Datenbank herstellen
+# Establishing a connection to the SQLite database
 conn = sqlite3.connect('Studytrackr.db') 
 cursor = conn.cursor()
 
-# SQL-Befehl, um alle Tabellennamen abzurufen
+# sql query to get all table names
 cursor.execute("SELECT name FROM sqlite_master WHERE type='table';")
 tables = cursor.fetchall()
 
-# Ausgabe der Tabellennamen und ihrer Spalten
+# print all table names
 for table in tables:
     print(f"Table: {table[0]}")
     cursor.execute(f"PRAGMA table_info({table[0]});")
@@ -17,5 +17,5 @@ for table in tables:
     for column in columns:
         print(f"  Column: {column[1]}")
 
-# Verbindung schließen
+# close connection
 conn.close()

@@ -1,7 +1,7 @@
-# Schreibt werte in die Tabelle Module_requirements um Abhängikeiten abzubilden
+# Writes values to the Module_requirements table to map dependencies
 import sqlite3
 
-# Verbindung zur SQLite-Datenbank herstellen
+# Establishing a connection to the SQLite database
 db_path = 'Studytrackr.db'
 conn = sqlite3.connect(db_path)
 cursor = conn.cursor()
@@ -19,11 +19,11 @@ def insert_into_module_requirements(module_requirements, conn):
         conn.commit()
 
         print("Werte erfolgreich zur Tabelle 'Module_requirements' hinzugefügt.")
-
+    # error handling if sql query fails
     except sqlite3.Error as e:
         print(f"Fehler beim Hinzufügen von Werten: {e}")
 
-# Wahlpflichtmodule mit sechs vorausgesetzten Modulen
+# Compulsory elective modules with six prerequisite modules
         
 # Objektorientierte Programmierung CS1013
 # Grundlagen der Informatik CS1014 
@@ -358,7 +358,8 @@ module_requirements =  [
     ('II1006', 'MN1009'),
     ('II1006', 'CS1016')    
 ]
+# call function to insert values into table
 insert_into_module_requirements(module_requirements, conn)
 
-# Verbindung schließen
+# close connection
 conn.close()

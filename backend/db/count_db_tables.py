@@ -1,18 +1,19 @@
-# zählt Anzahl der DB Tabellen und gibt die Zahl aus
+# counts the amount of tables
 import sqlite3
 
-# Verbindung zur Datenbank herstellen
+# establish connection to database
 conn = sqlite3.connect('Studytrackr.db')
 
-# Cursor erstellen
+# create cursor for database operation
 cursor = conn.cursor()
 
-# SQL-Abfrage, um alle Tabellen abzurufen
+# sql query to get all table names
 cursor.execute("SELECT name FROM sqlite_master WHERE type='table';")
 
-# Alle Tabellennamen ausgeben
+# fetch all table names as list
 tables = cursor.fetchall()
-print(f"Anzahl der Tabellen: {len(tables)}")
+# print all table names
+print(f"Anzahl der Tabellen: {len(tables)}") 
 
-# Verbindung schließen
+# close connection
 conn.close()

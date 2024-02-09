@@ -1,11 +1,11 @@
 # Gibt alle DB Tabellen und ihren Schlüsseln aus
 import sqlite3
 
-# Verbindung zur SQLite-Datenbank herstellen
+# Establishing a connection to the SQLite database
 conn = sqlite3.connect('Studytrackr.db')  
 cursor = conn.cursor()
 
-# SQL-Befehl, um alle Tabellennamen abzurufen
+# sql query to get all table names
 cursor.execute("SELECT name FROM sqlite_master WHERE type='table';")
 tables = cursor.fetchall()
 
@@ -27,5 +27,5 @@ for table in tables:
         for key in keys:
             print(f"    Foreign key: {key[3]} references {key[2]}({key[4]})")
 
-# Verbindung schließen
+# close connection
 conn.close()

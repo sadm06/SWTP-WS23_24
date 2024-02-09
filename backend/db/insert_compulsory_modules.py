@@ -1,7 +1,7 @@
-# Schreibt werte in die Tabelle Module_requirements um Abhängikeiten abzubilden
+# inserts values into Module_requirements table to build dependencies for compulsory modules
 import sqlite3
 
-# Verbindung zur SQLite-Datenbank herstellen
+# establish connection and cursor for database insert
 db_path = 'Studytrackr.db'
 conn = sqlite3.connect(db_path)
 cursor = conn.cursor()
@@ -10,20 +10,23 @@ def insert_into_module_requirements(module_requirements, conn):
     try:
         # Insert into Module_requirements table
         for module_code, required_module_code in module_requirements:
+            # check if required module exists
             cursor.execute('''
                 INSERT INTO Module_requirements (
                     module_code, module_required
                 ) VALUES (?, ?)
             ''', (module_code, required_module_code))
-
+        # if required module doesn't exist, insert it
         conn.commit()
-
+        
         print("Werte erfolgreich zur Tabelle 'Module_requirements' hinzugefügt.")
-
+    # error handling if sql query fails
     except sqlite3.Error as e:
         print(f"Fehler beim Hinzufügen von Werten: {e}")
 
-# Pflichtmodule und Abhängigkeiten
+# create list of tuples with module code and required module code
+# example:  ('CS1016', 'CS1013')
+# information taken from PO-2010        
 module_requirements = [
     ('CS1016', 'CS1013'),
     ('CS1016', 'CS1014'),
@@ -49,8 +52,8 @@ module_requirements = [
     ('CS3004', 'CS3005'),
     ('CS3005', 'CS3004')
 ]
-
+# call function to insert values
 insert_into_module_requirements(module_requirements, conn)
 
-# Verbindung schließen
+# close connection to database
 conn.close()

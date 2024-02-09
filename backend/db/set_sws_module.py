@@ -1,3 +1,4 @@
+# set the 'sws' for each module
 import sqlite3
 import os
 
@@ -15,22 +16,23 @@ def update_sws_by_module_code(module_data, db_path):
             WHERE module_code = ?
         '''
 
-        # Iteriere über die übergebenen module_data und aktualisiere die 'sws'
+        # Iterate over the passed module_data and update the 'sws'
         for code, sws in module_data:
             cursor.execute(query, (sws, code))
 
-        # Commit der Änderungen
+        # commit changes
         conn.commit()
 
         print("Update erfolgreich durchgeführt.")
-
+    # error handling if sql query fails
     except sqlite3.Error as e:
         print(f"Fehler beim Zugriff auf die SQLite-Datenbank: {e}")
-
+    # allways close connection wether error or not
     finally:
         # Schließe die Verbindung zur Datenbank
         conn.close()
 
+# sws for each module
 module_data_to_update = [
     ("BA1004", 2),
     ("BA1005", 2),
@@ -160,5 +162,5 @@ module_data_to_update = [
     ("SK2037", 2)
 ]
 
-# Funktion aufrufen, um 'sws' zu aktualisieren
+# Call function to update 'sws'
 update_sws_by_module_code(module_data_to_update, db_path)
