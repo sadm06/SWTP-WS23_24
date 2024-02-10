@@ -1,3 +1,4 @@
+# test script to get all module names and ects
 import sys
 import os
 
@@ -13,10 +14,10 @@ sys.path.append(db_interface_path)
 
 from get_all_moduleNames_ects import get_module_info
 
-# Funktion aufrufen und Ergebnisse erhalten
+# call function to get all module names and ects
 module_info = get_module_info(db_path)
 
-
+# process results
 if module_info:
     for module_name, ects in module_info:
         print(f"{module_name} = {ects} ECTS")

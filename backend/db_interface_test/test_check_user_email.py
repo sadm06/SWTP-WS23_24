@@ -1,4 +1,4 @@
-
+# test script check if email is in user table
 import sys
 import os
 
@@ -15,9 +15,9 @@ sys.path.append(db_interface_path)
 
 from check_user_email import check_email_in_user_table
 
-# E-Mail-Adresse, die zu überprüfende E-Mail-Adresse
+# email to check
 email_to_check = 'google@google.com'
 
-# Aufruf der Funktion
+# call function
 email_exists = check_email_in_user_table(email_to_check, db_path)
 

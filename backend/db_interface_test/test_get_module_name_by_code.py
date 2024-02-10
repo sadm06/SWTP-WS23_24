@@ -1,3 +1,4 @@
+# test script to get module_name by module_code
 import sys
 import os
 
@@ -13,10 +14,13 @@ sys.path.append(db_interface_path)
 
 from get_module_name_by_code import retrieve_module_name
 
-# Ein Beispielaufruf der Funktion
-module_codes_to_search = ['BA1004']  # Hier sind die zu suchenden Modulcodes
+# sample module_code for testing
+module_codes_to_search = ['BA1004']  # search for BA1004
+
+# call function to get module_name by module_code
 result = retrieve_module_name (module_codes_to_search, db_path)
 
+# process result
 if result:
     print(f"Gefunden: {result}")
 else:

@@ -1,3 +1,4 @@
+# test script to set valid flag for user password
 import sys
 import os
 
@@ -13,13 +14,14 @@ sys.path.append(db_interface_path)
 
 from set_valid_flag_user_pass import update_user_password_info
 
+# set valid flag for user
 user_id = '102'  
 new_valid_flag = 0  
 
-# Aufruf der Funktion
+# call update_user_password_info function to update valid flag for user
 result = update_user_password_info(user_id, new_valid_flag, db_path)
 
-# Interpretation des Rückgabewerts
+# print result or error message 
 if result == 0:
     print("Validierungsflag erfolgreich aktualisiert.")
 elif result == 1:

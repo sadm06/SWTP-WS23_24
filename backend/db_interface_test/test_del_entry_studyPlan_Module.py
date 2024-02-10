@@ -1,3 +1,4 @@
+# test script for deleting an entry in the studyplan_module table
 import sys
 import os
 
@@ -13,12 +14,14 @@ sys.path.append(db_interface_path)
 
 from del_entry_studyPlan_Module import delete_studyplan_module_entry
 
+# studyplan_id and module_code to delete
 studyplan_id_to_delete = 55
 module_code_to_delete = "BI1017"
 
-# Aufruf der Funktion
+# call function
 delete_success = delete_studyplan_module_entry(studyplan_id_to_delete, module_code_to_delete, db_path)
 
+# print result
 if delete_success:
     print("Eintrag erfolgreich gelöscht.")
 else:

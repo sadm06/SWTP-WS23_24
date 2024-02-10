@@ -1,3 +1,4 @@
+# test script to get ects by module_code
 import sys
 import os
 
@@ -14,10 +15,13 @@ sys.path.append(db_interface_path)
 
 from get_module_ects import get_ects
 
+# sample module_code for testing
 module_code = 'BI1017'
 
+# call function to get ects by module_code
 ects = get_ects(module_code, db_path)
 
+# process result
 if ects is not None:
         print(f"ECTS für Modul {module_code}: {ects}")
 else:

@@ -1,3 +1,4 @@
+# test script to get all table names
 import sys
 import os
 
@@ -13,7 +14,10 @@ sys.path.append(db_interface_path)
 
 from get_all_tablenames import print_tables
 
+# call function to get all table names
 result = print_tables(db_path)
+
+# process results
 if isinstance(result, list):
     print("Tabellen in der Datenbank:")
     for table_name in result:

@@ -1,3 +1,4 @@
+# test script to insert into a new University entry in table University
 import sys
 import os
 
@@ -11,7 +12,7 @@ db_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db', 'Studytrackr.db
 db_interface_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db_interface'))
 sys.path.append(db_interface_path)
 
-
+# sample data for insertion of a new University
 university_data = [
     (1, 'Germany', 'Public', 'Wiesenstraße 14 35390 Gießen', 'Technische Hochsule Mittelhessen'),
     (2, 'Germany', 'Public', 'Max-Planck-Straße 6 21502 Geesthacht', 'Fachhochschule Lübeck'),
@@ -22,4 +23,5 @@ university_data = [
 
 from insert_uni import insert_university
 
+# call insert_university function to insert values into table
 insert_university(university_data, db_path)

@@ -1,3 +1,4 @@
+# test script to retrieve user hashed password from db
 import sys
 import os
 
@@ -13,12 +14,13 @@ sys.path.append(db_interface_path)
 
 from get_user_hashed_pass import get_user_password_info
 
+# sample input for user_id
 user_id = '102'
 
-# Aufruf der Funktion
+# call function to retrieve user hashed password
 result = get_user_password_info(user_id, db_path)
 
-# Überprüfe, ob ein Ergebnis vorliegt
+# check if result is not None and print pass_hash, valid_flag
 if result:
     pass_hash, valid_flag = result
     print(f"Passwort-Hash: {pass_hash}")

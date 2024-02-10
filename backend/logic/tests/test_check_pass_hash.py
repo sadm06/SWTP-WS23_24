@@ -1,3 +1,4 @@
+# test script to check the password hash function
 import sys
 import os
 
@@ -14,9 +15,9 @@ sys.path.append(db_interface_path)
 
 from check_hash_UserPass import check_user_password
 
-#Benutzereingaben, um sie an die Funktion zu übergeben
+# sample test data
 password = "test1"
 user_id = 100
 
-# Aufruf der Funktion mit den Benutzereingaben
+# call the function to check the password 
 check_user_password(password, user_id,db_path)

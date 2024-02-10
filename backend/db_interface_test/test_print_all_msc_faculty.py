@@ -1,4 +1,4 @@
-
+# test script to print all courses with degree "M.Sc."
 import sys
 import os
 
@@ -14,9 +14,10 @@ sys.path.append(db_interface_path)
 
 from print_all_msc_faculty import find_courses_with_degree
 
-# Aufruf der Funktion
+# call the function to find all courses with degree "M.Sc."
 matching_courses = find_courses_with_degree(db_path)
 
+# print the matching courses or print an error message
 if matching_courses:
     print("Die passenden Kurse mit dem Abschlussgrad '(M.Sc.)' sind:")
     for course in matching_courses:

@@ -1,3 +1,4 @@
+# test script to print all modules of a professor
 import sys
 import os
 
@@ -14,7 +15,7 @@ sys.path.append(db_interface_path)
 
 from print_all_modules_of_prof import get_module_info_by_prof_surname
 
-# Beispiel-Array von Professoren-Nachnamen
+# sample data for testing 
 prof_surnames = [
     'Bartsch',
     'Beckmann',
@@ -61,12 +62,12 @@ prof_surnames = [
     'Welzel'
 ]
 
-# Funktionsaufruf, um Informationen zu einem bestimmten Nachnamen abzurufen
+# Function call to retrieve information on a specific surname
 for prof_surname in prof_surnames:
     print(f"Informationen für Professor {prof_surname}:")
     module_info = get_module_info_by_prof_surname(prof_surname, db_path)
 
-    # Ausgabe der abgerufenen Informationen
+    # print the retrieved information for each module with their professor
     for module_name, modules_info in module_info.items():
         print(f"Module Name: {module_name}")
         print("Modules and Professors:")

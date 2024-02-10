@@ -1,3 +1,4 @@
+# test script to get ungraded_flag by module_code
 import sys
 import os
 
@@ -13,11 +14,13 @@ sys.path.append(db_interface_path)
 
 from get_modul_ungraded_flag import get_ungraded_flag_by_module_code
 
-# Beispielwerte für den Modulcode 
+# sample module_code for testing
 module_code = 'CS1025' #Hauptseminar
 
+# call function to get ungraded_flag by module_code 
 ungraded_flag = get_ungraded_flag_by_module_code(module_code, db_path)
 
+# process result
 if ungraded_flag is not None:
     print(f"Ungraded Flag für Modul {module_code}: {ungraded_flag}")
 else:

@@ -1,3 +1,4 @@
+# test script to insert into a new User in table User 
 import sys
 import os
 
@@ -11,8 +12,9 @@ db_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db', 'Studytrackr.db
 db_interface_path = os.path.abspath(os.path.join(basedir, os.pardir, 'db_interface'))
 sys.path.append(db_interface_path)
 
-# reihenfolge:
+# order of insertion for new User
 # course_of_study_id, name, first_name, gender, bachelor_flag, username, user_email, role_id
+# sample data to test the function 
 user_data = [
              (1,'Mustermann', 'Max',  'Male', 1, 'microsoft', 'microsoft@microsoft.com', 99),
              (1,'Mustermann', 'Max',  'Male', 1, 'google', 'google@google.com', 99),
@@ -32,7 +34,7 @@ user_data = [
              (1, 'Müller', 'Sophie', 'Female', 0, 'smuller', 'sophie@muller.com', 99)
              ]
 
-
 from insert_user import insert_users
 
+# call the function insert_user with sample data
 insert_users(user_data, db_path) 

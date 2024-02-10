@@ -1,3 +1,4 @@
+# test script for delition of entry in studyplan
 import sys
 import os
 
@@ -13,9 +14,9 @@ sys.path.append(db_interface_path)
 
 from del_entry_StudyPlan import delete_from_studyplan
 
-# Annahme: Eintrag mit der ID '1' soll gelöscht werden
+# Assumption: Entry with ID '1' is to be deleted
 studyPlan_id = '11'
 
-# Aufruf der Funktion delete_from_studyplan mit der entsprechenden entry_id
+# Call the function delete_from_studyplan with the corresponding entry_id
 delete_from_studyplan(studyPlan_id, db_path)
  

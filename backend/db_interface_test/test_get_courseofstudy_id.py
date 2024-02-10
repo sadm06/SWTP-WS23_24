@@ -1,3 +1,4 @@
+# test script to get the course_id for a given course_name
 import sys
 import os
 
@@ -18,9 +19,10 @@ from get_courseofstudy_id import get_course_id_by_name
 course_name = 'Informatik (B.Sc.)' 
 
 
-# Aufruf der Funktion
+# call function to get course_id by course_name
 course_id = get_course_id_by_name(course_name, db_path)
 
+# process course_id
 if course_id:
     print(f"Die Kurs-ID für '{course_name}' ist: {course_id}")
 else:

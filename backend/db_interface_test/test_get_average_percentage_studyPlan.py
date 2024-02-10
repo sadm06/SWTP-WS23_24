@@ -1,4 +1,4 @@
-
+# test script to retrieve the average percentage of a studyplan
 import sys
 import os
 
@@ -14,9 +14,11 @@ sys.path.append(db_interface_path)
 
 from get_average_percentage_studyPlan import get_average_percentage_by_studyplan_id
 
+# sample usage
 studyplan_id = 21  
 average_percentage = get_average_percentage_by_studyplan_id(studyplan_id, db_path)
 
+# process results
 if average_percentage is not None:
     print(f"Der Durchschnittsprozentsatz für studyPlan {studyplan_id} beträgt: {average_percentage}")
 else:

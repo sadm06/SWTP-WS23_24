@@ -1,3 +1,4 @@
+# test script to get sws value by module code
 import sys
 import os
 
@@ -13,12 +14,13 @@ sys.path.append(db_interface_path)
 
 from get_module_sws import get_sws
 
+# sample module code
 module_code_to_query = "9000001" #Reflexionsgespräch
 
-# Rufe die Funktion auf, um den Wert der 'sws'-Spalte abzurufen
+# Call the function to retrieve the value of the 'sws' column
 sws_value = get_sws(module_code_to_query, db_path)
 
-# Überprüfe, ob ein Wert gefunden wurde
+# check if value if value was found
 if sws_value is not None:
     print(f"SWS für das Modul '{module_code_to_query}' beträgt: {sws_value}")
 else:

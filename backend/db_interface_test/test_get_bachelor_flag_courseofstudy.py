@@ -1,3 +1,4 @@
+# test script to get the bachelor flag of a course of study
 import sys
 import os
 
@@ -13,12 +14,13 @@ sys.path.append(db_interface_path)
 
 from get_bachelor_flag_courseofstudy import get_bachelor_flag
 
-#course_of_study_id = 9  # Beispiel-Wert für die course_of_study_id Bioinformatik B.Sc.
-course_of_study_id = 10 # Beispiel-Wert für die course_of_study_id Bioinformatik M.Sc.
+#course_of_study_id = 9  # Example value for the course_of_study_id Bioinformatics B.Sc.
+course_of_study_id = 10 # Example value for the course_of_study_id Bioinformatics M.Sc.
 
-# Aufruf der Funktion und Speicherung des Ergebnisses
+# call function to get the flag
 bachelor_flag = get_bachelor_flag(course_of_study_id, db_path)
 
+# process results
 if bachelor_flag is not None:
     if bachelor_flag == 1:
         print(f"Course of Study ID {course_of_study_id}: Flag: {bachelor_flag} = Bachelor")

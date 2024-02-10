@@ -1,3 +1,4 @@
+# test script to print all user roles
 import sys
 import os
 
@@ -13,5 +14,6 @@ sys.path.append(db_interface_path)
 
 from print_all_user_roles import get_user_roles
 
-# Aufruf der Funktion
+# call the function to find all user roles and print them or print an error message
+# function atumatically prints all user roles
 get_user_roles(db_path)

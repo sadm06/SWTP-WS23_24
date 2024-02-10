@@ -1,3 +1,4 @@
+# test script to get module_code by module_name
 import sys
 import os
 
@@ -13,10 +14,13 @@ sys.path.append(db_interface_path)
 
 from get_module_code import get_module_code_by_name
 
+# sample module_name for testing
 module_name = 'Algorithmen und Datenstrukturen' #CS1017
 
+# call function to get module_code by module_name
 module_code = get_module_code_by_name(module_name, db_path)
 
+# process result
 if module_code:
     print(f"Der module_code für '{module_name}' ist: {module_code}")
 else:

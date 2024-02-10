@@ -1,3 +1,4 @@
+# test script to retrieve studyplan information by studyplan id
 import sys
 import os
 
@@ -13,12 +14,13 @@ sys.path.append(db_interface_path)
 
 from print_studyPlan import get_studyplan_by_id
 
-# Beispielwert für die studyPlan_id
+# retrieve information for studyplan with id 5
 studyplan_id = 5 
 
-# Aufruf der Funktion und Ausgabe der Werte als Liste
+# call get_studyplan_by_id function to retrieve information
 studyplan_info = get_studyplan_by_id(studyplan_id, db_path)
 
+# print information or error message
 if studyplan_info is not None:
     print(f"StudyPlan Information for StudyPlan ID {studyplan_id}: {studyplan_info}")
 else:

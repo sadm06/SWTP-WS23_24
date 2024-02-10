@@ -1,22 +1,22 @@
+# Function to hash passwords
 import hashlib
 
-# # TODO: Checking password here can lead to server errors, wouldn't it be better to do this from the frontend?
-
 def hash_password(password):
-    # Überprüft ob das Passwort die maximale Länge von 200 Zeichen nicht überschreitet
+    # Checks whether the password does not exceed the maximum length of 200 characters
     if len(password) <= 200:
-        # Konvertiere das Passwort in Bytes, bevor es gehasht wird
+        # Convert the password to bytes before it is hashed
         password_bytes = password.encode('utf-8')
         
-        # Erstelle den SHA-256-Hash des Passworts
+        # Create the SHA-256 hash of the password
         hashed_password = hashlib.sha256(password_bytes).hexdigest()
         
-        # Gebe den gehashten Wert auf der Konsole aus
+        # Output the hashed value on the console
         print("SHA-256 Hash des Passworts:", hashed_password)
         
-        
+        # Return the hashed value
         return hashed_password
     else:
-        
+        # Output an error message if the password exceeds the maximum length
         print("Das Passwort ist zu lang. Bitte geben Sie ein Passwort mit maximal 200 Zeichen ein.")
-        return None  # Oder eine andere geeignete Rückgabe, um einen Fehler anzuzeigen
+        # Return None if the password exceeds the maximum length
+        return None  

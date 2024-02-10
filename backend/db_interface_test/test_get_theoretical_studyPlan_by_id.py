@@ -1,3 +1,4 @@
+# test script to retrieve theoretical studyplan by id
 import sys
 import os
 
@@ -13,12 +14,13 @@ sys.path.append(db_interface_path)
 
 from get_theoretical_studyPlan_by_id import get_actual_studyplan_by_id
 
+# sample input
+user_id = 14777 # ID of user with is_theoretical_plan_flag = 0
 
-user_id = 14777
-
-# Aufruf der Funktion
+# call function to retrieve theoretical studyplan by id
 studyplan = get_actual_studyplan_by_id(user_id, db_path)
 
+# process output 
 if studyplan is not None:
     print(f"Theoretischer StudyPlan für die user_id {user_id} mit is_theoretical_plan_flag = 0:")
     print(studyplan)
